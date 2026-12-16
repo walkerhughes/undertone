@@ -13,20 +13,25 @@ type Props = {
   recording: boolean;
   message: string;
 };
-function changes(before: string, after: string) {
+function changes(before: string, after: string, mode: "live" | "rewind") {
+  if (before === after) return after;
+  const added = (words: string, key: number) =>
+    mode === "live" ? (
+      <span key={key} data-pending>
+        {words}
+      </span>
+    ) : (
+      <mark key={key}>{words}</mark>
+    );
   if (after.startsWith(before))
     return (
       <>
         {before}
-        <mark>{after.slice(before.length)}</mark>
+        {added(after.slice(before.length), 0)}
       </>
     );
   return diffWordsWithSpace(before, after).map((part, i) =>
-    part.removed ? null : part.added ? (
-      <mark key={i}>{part.value}</mark>
-    ) : (
-      part.value
-    ),
+    part.removed ? null : part.added ? added(part.value, i) : part.value,
   );
 }
 
@@ -47,7 +52,7 @@ export function History({
   const previous = points[index - 1];
   const text = versions.at(-1)!;
   const source = current ? versions[current.version] : text;
-  const prefix = source.slice(0, current?.end);
+  const prefix = current ? source.slice(0, current.end) : "";
   // Keep the actual prefix Jev received. Use the final continuation when
   // it shares this prefix, otherwise use the matching provisional version.
   const continuation = text.startsWith(prefix) ? text : source;
@@ -65,14 +70,16 @@ export function History({
     <>
       <div id="speech" ref={box}>
         {following ? (
-          text || (
+          text ? (
+            changes(prefix, text, "live")
+          ) : (
             <span className="text-muted-foreground">
               {recording ? "Start speaking…" : "No speech yet"}
             </span>
           )
         ) : (
           <>
-            <span data-past>{changes(before, prefix)}</span>
+            <span data-past>{changes(before, prefix, "rewind")}</span>
             <span ref={caret} className="boundary" />
             <span data-future>{continuation.slice(current.end)}</span>
           </>

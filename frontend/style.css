@@ -529,6 +529,7 @@ h1 {
   color: inherit;
   border-radius: 3px;
 }
+#speech [data-pending],
 #speech [data-future],
 #lines button[data-future="true"] {
   color: #aaa;

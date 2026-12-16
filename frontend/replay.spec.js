@@ -388,3 +388,60 @@ test("cancel while connecting, then retry after a server error", async ({
   await page.getByRole("button", { name: "Cancel" }).click();
   await expect(page.getByRole("status")).toHaveText("Cancelled");
 });
+
+test("live words stay grey until Jev scores the matching revision", async ({
+  page,
+}) => {
+  const origin = "http://127.0.0.1:8765";
+  await page.route(origin + "/", (route) =>
+    route.fulfill({ path: "dist/index.html", contentType: "text/html" }),
+  );
+  let send;
+  await page.routeWebSocket("ws://127.0.0.1:8765/live", (socket) => {
+    send = (data) => socket.send(JSON.stringify(data));
+    send({ text: "Great,", revision: 1 });
+  });
+  await page.goto(origin + "/#dictation");
+  await page.getByRole("button", { name: "Start dictation" }).click();
+  const speech = page.locator("#speech");
+  const pending = speech.locator("[data-pending]");
+  await expect(speech).toHaveText("Great,");
+  await expect(pending).toHaveText("Great,", { timeout: 1500 });
+  await expect(pending).toHaveCSS("color", "rgb(170, 170, 170)");
+  const score = (revision, state, joy) => {
+    const reading = {
+      state,
+      model: "test",
+      latency_ms: 12,
+      probabilities: {
+        joy,
+        frustration: 0.6,
+        relief: 0.1,
+        fear: 0.1,
+        sadness: 0.1,
+        surprise: 0.1,
+      },
+    };
+    send({ revision, short: reading, long: reading });
+  };
+  const joy = page.getByRole("button", { name: "joy", exact: true }).first();
+  score(1, "Great,", 0.9);
+  await expect(joy).toContainText("90%");
+  await expect(pending).toHaveCount(0);
+  await expect(speech).toHaveCSS("color", "rgb(23, 23, 23)");
+  send({ text: "Great, another", revision: 2 });
+  await expect(pending).toHaveText("another");
+  send({ text: "Great, another delay.", revision: 3 });
+  score(2, "Great, another", 0.4);
+  await expect(pending).toHaveText("another delay.");
+  await expect(joy).toContainText("90%");
+  score(3, "Great, another delay.", 0.05);
+  await expect(joy).toContainText("5%");
+  await expect(pending).toHaveCount(0);
+  send({ text: "Great, another day.", revision: 4 });
+  await expect(pending).toHaveText("day");
+  await expect(speech).toHaveText("Great, another day.");
+  score(4, "Great, another day.", 0.7);
+  await expect(joy).toContainText("70%");
+  await expect(pending).toHaveCount(0);
+});
