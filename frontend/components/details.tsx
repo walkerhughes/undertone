@@ -53,8 +53,8 @@ export function Help() {
           <p>
             Audio goes to OpenAI for transcription. TypeSafe receives up to 80
             recent words. Live sessions stay in memory on this device until you
-            start a new dictation or reload. Switch between Demo and My
-            dictation without clearing your session.
+            start a new dictation or reload. Switching to Demo stops recording
+            and keeps your transcript in Live Dictation.
           </p>
         </div>
       </DialogContent>

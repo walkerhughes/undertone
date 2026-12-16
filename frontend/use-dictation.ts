@@ -60,7 +60,7 @@ export function useDictation() {
   }, [phase]);
 
   function toggle() {
-    if (!local) return location.assign("http://" + serverHost + "/");
+    if (!local) return location.assign("http://" + serverHost + "/#dictation");
     if (stop.current) return stop.current();
     dispatch("reset");
     setElapsed(0);
@@ -90,5 +90,6 @@ export function useDictation() {
     recording,
     local,
     toggle,
+    stop: () => stop.current?.(),
   };
 }

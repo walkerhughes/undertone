@@ -4,6 +4,15 @@ for (const width of [1280, 390, 320]) {
   test("compare and inspect at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 820 });
     await page.goto(url);
+    const nav = page.getByRole("navigation");
+    const demo = nav.getByRole("button", { name: "Demo" });
+    const live = nav.getByRole("button", { name: "Live Dictation" });
+    await expect(demo).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("#mic")).toHaveCount(0);
+    await live.click();
+    await expect(live).toHaveAttribute("aria-current", "page");
+    await expect(page.locator("#mic")).toHaveText("Open dictation");
+    await demo.click();
     await page.waitForSelector("#lines");
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("strong")).toHaveText([
@@ -172,6 +181,7 @@ test("dictate, switch views, and finish without losing the transcript", async ({
       send({ ready: true });
     });
     await page.goto(origin);
+    await page.getByRole("button", { name: "Live Dictation" }).click();
     await page.getByRole("button", { name: "Start dictation" }).click();
     await expect(page.locator("#speech")).toHaveText(state);
     await expect(
@@ -332,12 +342,20 @@ test("dictate, switch views, and finish without losing the transcript", async ({
     await page.getByRole("button", { name: "Demo", exact: true }).click();
     await expect(page.locator("#lines")).toBeVisible();
     await page
-      .getByRole("button", { name: "My dictation", exact: true })
+      .getByRole("button", { name: "Live Dictation", exact: true })
       .click({ timeout: 2000 });
     await expect(page.locator("[data-past]")).toHaveText(jump);
     await expect(page.locator("#speech mark")).toHaveText("I'm scared.");
     await page.getByRole("button", { name: "Latest" }).click();
     await expect(page.locator("#speech")).toHaveText(final);
+
+    // Leaving a recording must stop capture while preserving its last result.
+    await page.getByRole("button", { name: "New dictation" }).click();
+    await expect(page.locator("#speech")).toHaveText(state);
+    await page.getByRole("button", { name: "Demo", exact: true }).click();
+    await page.getByRole("button", { name: "Live Dictation" }).click();
+    await expect(page.getByRole("status")).toHaveText("Dictation complete");
+    await expect(page.locator("#speech")).toHaveText(state);
   } finally {
     await browser.close();
   }
@@ -357,6 +375,7 @@ test("cancel while connecting, then retry after a server error", async ({
       socket.send(JSON.stringify({ error: "Service unavailable" }));
   });
   await page.goto(origin);
+  await page.getByRole("button", { name: "Live Dictation" }).click();
   const start = page.getByRole("button", { name: "Start dictation" });
   await start.click();
   await expect.poll(() => connections).toBe(1);

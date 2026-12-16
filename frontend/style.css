@@ -106,7 +106,6 @@ header {
 }
 .navigation,
 .title-row,
-.title,
 .brand,
 .panel-heading,
 .transport,
@@ -123,14 +122,27 @@ header {
   letter-spacing: -0.045em;
   font-weight: 650;
   gap: 9px;
+}
+.navigation nav {
+  display: flex;
+  gap: 4px;
+  margin-left: 16px;
   margin-right: auto;
+}
+.navigation nav button {
+  color: var(--color-muted-foreground);
+}
+.navigation nav button:not([aria-current]):hover {
+  color: var(--color-foreground);
+  background: transparent;
+}
+.navigation nav [aria-current] {
+  background: var(--color-muted);
+  color: var(--color-foreground);
 }
 .title-row {
   justify-content: space-between;
   padding: 32px 0 24px;
-  gap: 12px;
-}
-.title {
   gap: 12px;
 }
 h1 {
@@ -138,14 +150,6 @@ h1 {
   letter-spacing: -0.05em;
   font-weight: 600;
   line-height: 1.2;
-}
-.demo {
-  color: #525252;
-  font-size: 12px;
-  font-weight: 500;
-  background: #eee;
-  padding: 2px 8px;
-  border-radius: 5px;
 }
 .workspace {
   display: grid;
@@ -419,8 +423,22 @@ h1 {
     padding: 0 12px;
   }
   .navigation {
-    height: 54px;
-    gap: 4px;
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 10px;
+    gap: 8px 4px;
+  }
+  .navigation nav {
+    order: 1;
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .navigation nav button {
+    flex: 1;
+    height: 36px;
+  }
+  .navigation .brand {
+    margin-right: auto;
   }
   .title-row {
     gap: 8px;
@@ -428,12 +446,6 @@ h1 {
   }
   h1 {
     font-size: 19px;
-  }
-  .demo {
-    display: none;
-  }
-  .title {
-    gap: 2px;
   }
   .brand {
     font-size: 17px;

@@ -1,6 +1,6 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { AudioLines, Mic, Square, ArrowLeft } from "lucide-react";
+import { AudioLines, Mic, Square } from "lucide-react";
 import { Button } from "./components/ui/button";
 import {
   Tooltip,
@@ -28,11 +28,16 @@ function microphoneLabel({
   return points.length ? "New dictation" : "Start dictation";
 }
 function App() {
-  const [view, setView] = useState<"demo" | "dictation">("demo");
+  const [view, setView] = useState<"demo" | "dictation">(
+    location.hash === "#dictation" ? "dictation" : "demo",
+  );
   const player = useReplay();
   const session = useDictation();
   const { phase, recording, local } = session;
   const live = view === "dictation";
+  const micHint = local
+    ? "Audio to OpenAI · Transcript to TypeSafe"
+    : "Start the local server with uv run python -m src.server";
   const points = live ? session.points : demo;
   const { index, seek } = live ? session : player;
   const counter = live
@@ -46,6 +51,31 @@ function App() {
             <AudioLines size={23} strokeWidth={2.5} />
             Undertone
           </div>
+          <nav aria-label="Workspace">
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-current={!live ? "page" : undefined}
+              title={recording ? "Stop dictation and view demo" : undefined}
+              onClick={() => {
+                session.stop();
+                setView("demo");
+              }}
+            >
+              Demo
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-current={live ? "page" : undefined}
+              onClick={() => {
+                player.setPlaying(false);
+                setView("dictation");
+              }}
+            >
+              Live Dictation
+            </Button>
+          </nav>
           <Help />
           <Inspector
             reading={points[index]}
@@ -56,50 +86,22 @@ function App() {
       </header>
       <main className="shell">
         <div className="title-row">
-          <div className="title">
-            <h1>{live ? "Dictation" : "A change of plans"}</h1>
-            {!live ? (
-              <span className="demo">Demo</span>
-            ) : phase === "finished" ? (
-              <Button variant="ghost" size="sm" onClick={() => setView("demo")}>
-                <ArrowLeft />
-                Demo
-              </Button>
-            ) : null}
-          </div>
-          {!live && phase === "finished" ? (
-            <Button
-              onClick={() => {
-                player.setPlaying(false);
-                setView("dictation");
-              }}
-            >
-              <ArrowLeft />
-              My dictation
-            </Button>
-          ) : (
+          <h1>{live ? "Dictation" : "A change of plans"}</h1>
+          {live && (
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
                   id="mic"
                   variant={recording ? "destructive" : "default"}
                   disabled={phase === "stopping"}
-                  onClick={() => {
-                    player.setPlaying(false);
-                    if (local) setView("dictation");
-                    session.toggle();
-                  }}
+                  onClick={session.toggle}
                 >
                   {recording ? <Square fill="currentColor" /> : <Mic />}
                   {microphoneLabel(session)}
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                {recording
-                  ? "Finish this transcript"
-                  : local
-                    ? "Audio to OpenAI · Transcript to TypeSafe"
-                    : "Start the local server with uv run python -m src.server"}
+                {recording ? "Finish this transcript" : micHint}
               </TooltipContent>
             </Tooltip>
           )}
@@ -114,7 +116,7 @@ function App() {
               <History
                 points={session.points}
                 versions={session.versions}
-                message={session.message}
+                message={session.message || micHint}
                 selected={session.selected}
                 seek={session.seek}
                 recording={recording}
