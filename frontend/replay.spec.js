@@ -126,9 +126,11 @@ test("dictate, switch views, and finish without losing the transcript", async ({
     };
     const state = "I am delighted.";
     const window = { model: "test", state, latency_ms: 23, probabilities };
+    let sendReading;
     await page.routeWebSocket("ws://127.0.0.1:8765/live", (socket) => {
       let spoken = false;
       const send = (data) => socket.send(JSON.stringify(data));
+      sendReading = send;
       socket.onMessage((message) => {
         if (message === "stop") {
           send({ done: true });
@@ -152,8 +154,81 @@ test("dictate, switch views, and finish without losing the transcript", async ({
     await expect(
       page.getByRole("button", { name: "joy" }).first(),
     ).toContainText("90%");
+    const lists = page.locator(".readings");
+    const labels = async (index) =>
+      lists
+        .nth(index)
+        .locator("button")
+        .evaluateAll((buttons) =>
+          buttons.map((b) => b.getAttribute("aria-label")),
+        );
+    const initial = [
+      "joy",
+      "surprise",
+      "relief",
+      "fear",
+      "sadness",
+      "frustration",
+    ];
+    expect(await labels(0)).toEqual(initial);
+    expect(await labels(1)).toEqual(initial);
+    const fear = lists.first().getByRole("button", { name: "fear" });
+    await fear.click();
+    // Observe real CSS transforms during the next layout animation.
+    await fear.evaluate((button) => {
+      window.movement = [];
+      const sample = () => {
+        window.movement.push(button.getBoundingClientRect().top);
+        if (window.movement.length < 60) requestAnimationFrame(sample);
+      };
+      sample();
+    });
+    const changed = {
+      ...window,
+      probabilities: { ...probabilities, fear: 0.99 },
+    };
+    sendReading({ text: state, revision: 3 });
+    sendReading({ short: changed, long: window, revision: 3 });
+    const next = [
+      "fear",
+      "joy",
+      "surprise",
+      "relief",
+      "sadness",
+      "frustration",
+    ];
+    await expect.poll(() => labels(0)).toEqual(next);
+    expect(await labels(1)).toEqual(initial);
+    await expect(fear).toHaveAttribute("aria-pressed", "true");
+    await expect
+      .poll(() => page.evaluate(() => new Set(window.movement).size))
+      .toBeGreaterThan(2);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const tie = { ...window, probabilities: { ...probabilities, fear: 0.9 } };
+    sendReading({ text: state, revision: 4 });
+    sendReading({ short: tie, long: tie, revision: 4 });
+    await expect(fear).toContainText("90%");
+    expect(await labels(0)).toEqual(next);
+    expect(await labels(1)).toEqual([
+      "joy",
+      "fear",
+      "surprise",
+      "relief",
+      "sadness",
+      "frustration",
+    ]);
     await page.getByRole("tab", { name: "Ribbons" }).click();
-    await expect(page.locator(".ribbons i")).toHaveCount(12);
+    await expect(page.locator(".ribbons i")).toHaveCount(2);
+    expect(await labels(0)).toEqual([
+      "frustration",
+      "joy",
+      "relief",
+      "sadness",
+      "fear",
+      "surprise",
+    ]);
+    await page.getByRole("tab", { name: "Time series" }).click();
+    expect(await labels(0)).toEqual(next);
     await page.getByRole("button", { name: "Stop dictation" }).click();
     await expect(page.getByRole("status")).toHaveText("Dictation complete");
     await expect(page.locator("#speech")).toHaveText(state);

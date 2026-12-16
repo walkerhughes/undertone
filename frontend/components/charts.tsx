@@ -1,4 +1,5 @@
-import { memo, useState, type PointerEvent } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { memo, useMemo, useState, type PointerEvent } from "react";
 import { ChartSpline, Waves } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
 import {
@@ -36,6 +37,19 @@ function ribbon(values: number[], y: number) {
   }
   return "M" + curve(top) + " L" + curve(bottom) + "Z";
 }
+// Break exact ties using the last reading where the two emotions differed.
+// This retains the previous order even after switching chart views.
+function ranked(points: Point[], window: "short" | "long") {
+  return [...emotions].sort((a, b) => {
+    for (let i = points.length - 1; i >= 0; i--) {
+      const probabilities = points[i][window];
+      const delta = probabilities[b] - probabilities[a];
+      if (delta !== 0) return delta;
+    }
+    return 0;
+  });
+}
+
 export const Charts = memo(function Charts({
   points,
   elapsed,
@@ -46,6 +60,14 @@ export const Charts = memo(function Charts({
   const [view, setView] = useState("lines");
   const [focus, setFocus] = useState<Emotion | null>(null);
   const lines = view === "lines";
+  const reduceMotion = useReducedMotion();
+  const order = useMemo(
+    () =>
+      live && lines
+        ? { short: ranked(points, "short"), long: ranked(points, "long") }
+        : { short: emotions, long: emotions },
+    [points, live, lines],
+  );
   const series = live && !lines ? points.slice(-30) : points;
   const current = live ? series.at(-1) : series[index];
   const max = live ? Math.max(5, Math.ceil(elapsed)) : last;
@@ -199,8 +221,12 @@ export const Charts = memo(function Charts({
                   )}
               </div>
               <div className="readings">
-                {emotions.map((e) => (
-                  <button
+                {order[w].map((e) => (
+                  <motion.button
+                    layout={live && lines && !reduceMotion ? "position" : false}
+                    transition={{
+                      layout: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
+                    }}
                     key={e}
                     aria-label={e}
                     aria-pressed={focus === e}
@@ -210,7 +236,7 @@ export const Charts = memo(function Charts({
                     <i style={{ background: colors[e] }} />
                     {e}
                     <strong>{current ? percent(current[w][e]) : "···"}</strong>
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </div>
