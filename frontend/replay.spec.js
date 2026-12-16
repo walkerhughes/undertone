@@ -29,6 +29,25 @@ for (const width of [1280, 390, 320]) {
       fullPage: true,
     });
     await expect(page.locator(".series polyline")).toHaveCount(12);
+    const short = page.locator(".window").first();
+    const long = page.locator(".window").last();
+    await expect(short.locator(".jump")).toHaveCount(3);
+    await short
+      .getByRole("button", { name: "Jump to frustration -88 pp · Line 03" })
+      .click();
+    await expect(page.locator(".counter")).toHaveText("03 / 07");
+    await long.getByRole("button", { name: "Biggest jumps" }).click();
+    const items = page.getByRole("menuitem");
+    await expect(items).toHaveText([
+      /relief.*\+94 pp.*05/i,
+      /frustration.*-75 pp.*06/i,
+      /frustration.*-19 pp.*07/i,
+    ]);
+    await items.nth(1).click();
+    await expect(page.locator('[aria-current="true"]')).toContainText(
+      "telling jokes",
+    );
+
     await page
       .getByRole("button", { name: /^fear$/i })
       .first()
@@ -42,6 +61,10 @@ for (const width of [1280, 390, 320]) {
       .click();
     await page.getByRole("tab", { name: "Ribbons" }).click();
     await expect(page.locator(".ribbons i")).toHaveCount(12);
+    await short
+      .getByRole("button", { name: "Jump to relief +95 pp · Line 05" })
+      .click();
+    await expect(page.locator(".counter")).toHaveText("05 / 07");
     await page.click("#inspect");
     await expect(page.getByRole("dialog")).toContainText("78 words");
     await expect(page.getByRole("dialog")).toContainText(
@@ -303,6 +326,18 @@ test("dictate, switch views, and finish without losing the transcript", async ({
       await page.getByRole("button", { name: "Latest" }).click();
       await expect(page.locator("#speech")).toHaveText(final);
     }
+    await page.getByRole("button", { name: "Biggest jumps" }).first().click();
+    await page.getByRole("menuitem").filter({ hasText: "+84 pp" }).click();
+    await expect(page.locator("#speech mark")).toHaveText("I'm scared.");
+    await page.getByRole("button", { name: "Demo", exact: true }).click();
+    await expect(page.locator("#lines")).toBeVisible();
+    await page
+      .getByRole("button", { name: "My dictation", exact: true })
+      .click({ timeout: 2000 });
+    await expect(page.locator("[data-past]")).toHaveText(jump);
+    await expect(page.locator("#speech mark")).toHaveText("I'm scared.");
+    await page.getByRole("button", { name: "Latest" }).click();
+    await expect(page.locator("#speech")).toHaveText(final);
   } finally {
     await browser.close();
   }

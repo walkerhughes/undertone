@@ -33,6 +33,12 @@ export function Help() {
             all six.
           </p>
           <p>
+            Diamonds mark the three largest rises or drops in each window.
+            Choose one or use Biggest jumps to see the words at that reading.
+            Select an emotion to find its own biggest changes. Changes are in
+            percentage points (pp).
+          </p>
+          <p>
             Jev estimates whether each emotion appears in the words. Several can
             be present at once. Wider ribbons mean higher probability. The
             results describe language, not vocal tone or anyone’s inner state.
@@ -47,7 +53,8 @@ export function Help() {
           <p>
             Audio goes to OpenAI for transcription. TypeSafe receives up to 80
             recent words. Live sessions stay in memory on this device until you
-            restart or reload.
+            start a new dictation or reload. Switch between Demo and My
+            dictation without clearing your session.
           </p>
         </div>
       </DialogContent>

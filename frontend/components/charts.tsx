@@ -1,3 +1,4 @@
+import { biggestJumps, JumpMarker, JumpMenu } from "./jumps";
 import { motion, useReducedMotion } from "motion/react";
 import { memo, useMemo, useState, type PointerEvent } from "react";
 import { ChartSpline, Waves } from "lucide-react";
@@ -70,6 +71,13 @@ export const Charts = memo(function Charts({
         : { short: emotions, long: emotions },
     [points, live, lines, index],
   );
+  const jumps = useMemo(
+    () => ({
+      short: biggestJumps(points, "short", focus),
+      long: biggestJumps(points, "long", focus),
+    }),
+    [points, focus],
+  );
   const current = points[index];
   const max = live ? Math.max(5, Math.ceil(elapsed)) : last;
   const positions = useMemo(
@@ -109,10 +117,13 @@ export const Charts = memo(function Charts({
       <TabsContent value={view} key={view} className="windows">
         {(["short", "long"] as const).map((w) => (
           <section className="window" key={w}>
-            <h3>
-              {w === "short" ? "Short term" : "Long term"}
-              <span>Last {w === "short" ? 20 : 80} words</span>
-            </h3>
+            <div className="window-title">
+              <h3>
+                {w === "short" ? "Short term" : "Long term"}
+                <span>Last {w === "short" ? 20 : 80} words</span>
+              </h3>
+              <JumpMenu live={live} seek={seek} jumps={jumps[w]} />
+            </div>
             <div className="plot">
               <div
                 className={lines ? "graph series" : "graph ribbons"}
@@ -126,7 +137,7 @@ export const Charts = memo(function Charts({
                   if (event.currentTarget.hasPointerCapture(event.pointerId))
                     scrub(event);
                 }}
-                role="img"
+                role="group"
                 aria-label={
                   w +
                   " term probabilities by " +
@@ -224,6 +235,16 @@ export const Charts = memo(function Charts({
                       />
                     ) : null,
                   )}
+                {jumps[w].map((jump) => (
+                  <JumpMarker
+                    key={jump.index}
+                    jump={jump}
+                    live={live}
+                    lines={lines}
+                    left={positions[jump.index]}
+                    seek={seek}
+                  />
+                ))}
               </div>
               <div className="readings">
                 {order[w].map((e) => (

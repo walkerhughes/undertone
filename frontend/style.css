@@ -543,3 +543,37 @@ h1 {
     padding: 5px 12px;
   }
 }
+.window-title {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+.jump {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+}
+.jump::before {
+  content: "";
+  background: currentColor;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 1.5px white;
+}
+.jump:is(:hover, :focus-visible)::before {
+  scale: 1.28;
+}
+@media (max-width: 365px) {
+  .window-title h3 {
+    gap: 5px;
+  }
+  .window-title button {
+    padding-inline: 2px;
+    font-size: 11px;
+  }
+}

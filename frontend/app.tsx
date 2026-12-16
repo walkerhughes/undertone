@@ -59,7 +59,8 @@ function App() {
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState("1");
   const { phase, versions, message, start, points, elapsed } = useDictation();
-  const live = phase !== "demo";
+  const [showDemo, setShowDemo] = useState(false);
+  const live = phase !== "demo" && !showDemo;
   const recording = phase === "listening" || phase === "stopping";
   const [selected, setSelected] = useState<number | null>(null);
   const cursor = selected ?? points.length - 1;
@@ -112,7 +113,9 @@ function App() {
       : recording
         ? "Stop dictation"
         : local
-          ? "Start dictation"
+          ? points.length
+            ? "New dictation"
+            : "Start dictation"
           : "Open dictation";
   return (
     <TooltipProvider>
@@ -143,37 +146,49 @@ function App() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => location.reload()}
+                onClick={() => setShowDemo(true)}
               >
                 <ArrowLeft />
                 Demo
               </Button>
             ) : null}
           </div>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                id="mic"
-                variant={recording ? "destructive" : "default"}
-                disabled={phase === "stopping"}
-                onClick={() => {
-                  setPlaying(false);
-                  if (!recording) setSelected(null);
-                  start();
-                }}
-              >
-                {recording ? <Square fill="currentColor" /> : <Mic />}
-                {action}
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              {recording
-                ? "Finish this transcript"
-                : local
-                  ? "Audio to OpenAI · Transcript to TypeSafe"
-                  : "Start the local server with uv run python live.py"}
-            </TooltipContent>
-          </Tooltip>
+          {showDemo ? (
+            <Button
+              onClick={() => {
+                setPlaying(false);
+                setShowDemo(false);
+              }}
+            >
+              <ArrowLeft />
+              My dictation
+            </Button>
+          ) : (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  id="mic"
+                  variant={recording ? "destructive" : "default"}
+                  disabled={phase === "stopping"}
+                  onClick={() => {
+                    setPlaying(false);
+                    if (!recording) setSelected(null);
+                    start();
+                  }}
+                >
+                  {recording ? <Square fill="currentColor" /> : <Mic />}
+                  {action}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                {recording
+                  ? "Finish this transcript"
+                  : local
+                    ? "Audio to OpenAI · Transcript to TypeSafe"
+                    : "Start the local server with uv run python live.py"}
+              </TooltipContent>
+            </Tooltip>
+          )}
         </div>
         <div className="workspace">
           <section className="panel transcript">
