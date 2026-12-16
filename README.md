@@ -6,7 +6,7 @@ Set OPENAI_API_KEY and TYPESAFE_API_KEY in the ignored .env file. Build the fron
 
 ```sh
 cd frontend && npm ci && npm run build && cd ..
-uv run --locked python live.py
+uv run --locked python -m src.server
 ```
 
 Open [Undertone](http://127.0.0.1:8765/), click **Start dictation**, allow microphone access, speak and click **Stop dictation** to finalize. After stopping, switch to **Demo** and back with **My dictation** to keep your transcript, readings and selected moment. Reloading the page or starting a new dictation clears the previous session. The local app keeps dictation in memory and does not save audio or transcripts to disk. Live requests use paid APIs. The app sends microphone audio to OpenAI [gpt-live-transcribe](https://developers.openai.com/api/docs/guides/realtime-transcription/) and up to 80 recent transcript words to TypeSafe. Keys stay on the local server.
@@ -15,7 +15,7 @@ The browser uses Jev [Noul](https://docs.typesafe.ai/primitives/noul) for joy, f
 
 Diamonds mark up to three distinct readings per window with the largest absolute probability changes from the preceding reading. Each moment is represented by its largest change. Choose a diamond or use **Biggest jumps** to navigate by signed percentage points. Highlight an emotion to see its own jumps. Zero changes and the initial reading are excluded.
 
-**Inspect** pins the reading and shows the exact excerpts sent to Jev, the preceding excerpts and each probability change in percentage points. Changes can reflect multiple added words, corrections or words leaving a window. This comparison does not isolate a single word’s causal effect. Run `uv run python presence.py` to print a fresh scripted probability replay.
+**Inspect** pins the reading and shows the exact excerpts sent to Jev, the preceding excerpts and each probability change in percentage points. Changes can reflect multiple added words, corrections or words leaving a window. This comparison does not isolate a single word’s causal effect. Run `uv run python -m evaluation.presence` to print a fresh scripted probability replay.
 
 
 How soon can we display an emotion expressed in words without constantly changing our minds?
@@ -25,8 +25,8 @@ How soon can we display an emotion expressed in words without constantly changin
 Install [uv](https://docs.astral.sh/uv/) and run these commands from the repo root. The saved results need no API key.
 
 ```sh
-uv run --locked python probe.py --replay samples/branches.jsonl
-uv run --locked python probe.py --replay samples/isolated.jsonl
+uv run --locked python -m evaluation.probe --replay samples/branches.jsonl
+uv run --locked python -m evaluation.probe --replay samples/isolated.jsonl
 ```
 
 Each row adds one word, including its punctuation. Read the three columns independently. Each [Jev Score](https://docs.typesafe.ai/primitives/score) ranges from 0 (no evidence) through 1 (hint) and 2 (clear) to 3 (emphatic). Confidence and per-level probabilities are separate fields in the recordings. These scores describe language, not vocal delivery or private feelings.
@@ -58,12 +58,25 @@ Copy .env.example to .env if missing and fill in TYPESAFE_API_KEY. OpenAI is unu
 
 ```sh
 cp -n .env.example .env
-uv run --locked python probe.py --preview
-uv run --locked python probe.py --live
-uv run --locked python probe.py --live --isolated
+uv run --locked python -m evaluation.probe --preview
+uv run --locked python -m evaluation.probe --live
+uv run --locked python -m evaluation.probe --live --isolated
 ```
 
 The first live command sends 23 requests. The second sends nine without the preceding sentence. Each writes an independent timestamped JSONL file under ignored runs/. Replay prints rows in order with measured SDK latency. Revision numbers are word indices, not audio timestamps.
+
+## Project layout
+
+The live app and evaluation commands share the Jev model and window definitions. Run Python modules from the repository root. Each Python module has a sibling `test_<module>.py` file.
+
+| Location | Responsibility |
+| --- | --- |
+| `src/server.py` | Serve the local UI and open the dictation WebSocket. |
+| `src/transcription.py` | Forward audio, coalesce revisions and discard stale predictions. |
+| `src/scoring.py` | Ask Jev six questions across the two rolling windows. |
+| `evaluation/` | Run prefix probes, compare windows and generate the probability replay. |
+| `samples/` | Store the scripted inputs and recorded answers used by the tests and UI. |
+| `frontend/` | Render transcription, playback, charts and the inspector. |
 
 ## Check the experiment
 
@@ -78,11 +91,11 @@ uv run --locked python -m unittest -v
 Replay a topic change offline or type your own lines with a TypeSafe key.
 
 ```sh
-uv run --locked python windows.py --replay samples/windows.json
-uv run --locked python windows.py --type
+uv run --locked python -m evaluation.windows --replay samples/windows.json
+uv run --locked python -m evaluation.windows --type
 ```
 
-Press Enter to score each line. A blank line quits. Typed mode sends the trailing 20 and 80 whitespace-separated words to TypeSafe and saves no transcript on disk. Each distinct window gets its own request with three independent Score questions. Until word 21 the windows share one answer. To repeat the scripted experiment live, run `uv run --locked python windows.py --demo` (13 requests).
+Press Enter to score each line. A blank line quits. Typed mode sends the trailing 20 and 80 whitespace-separated words to TypeSafe and saves no transcript on disk. Each distinct window gets its own request with three independent Score questions. Until word 21 the windows share one answer. To repeat the scripted experiment live, run `uv run --locked python -m evaluation.windows --demo` (13 requests).
 
 Both scores describe the whole excerpt. In this run the first 20 words described a cancelled train. After 20 words about a park, frustration measured 0.12 over the last 20 words and 2.63 over all 40 available words. After 58 new words, the longer excerpt still scored 2.38 for frustration alongside 2.27 for relief. Once most of the train story left the window, frustration dropped to 0.30.
 

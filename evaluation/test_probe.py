@@ -5,7 +5,9 @@ from unittest.mock import Mock
 
 from typesafe_sdk import ScoreAnswer
 
-import probe
+from src import ROOT
+
+from . import probe
 
 
 class ProbeTests(unittest.TestCase):
@@ -53,10 +55,9 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(rows[0]["answers"]["joy"]["probabilities"]["0"], 1.0)
 
     def test_recordings_match_inputs(self):
-        from pathlib import Path
 
         for name in ("branches", "isolated"):
-            path = Path(__file__).with_name("samples") / f"{name}.jsonl"
+            path = ROOT / "samples" / f"{name}.jsonl"
             rows = map(json.loads, path.read_text().splitlines())
             for row, expected in zip(
                 rows, probe.prefixes(name == "isolated"), strict=True

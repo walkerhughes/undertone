@@ -342,3 +342,30 @@ test("dictate, switch views, and finish without losing the transcript", async ({
     await browser.close();
   }
 });
+
+test("cancel while connecting, then retry after a server error", async ({
+  page,
+}) => {
+  const origin = "http://127.0.0.1:8765";
+  await page.route(origin + "/", (route) =>
+    route.fulfill({ path: "dist/index.html", contentType: "text/html" }),
+  );
+  let connections = 0;
+  await page.routeWebSocket("ws://127.0.0.1:8765/live", (socket) => {
+    connections++;
+    if (connections === 2)
+      socket.send(JSON.stringify({ error: "Service unavailable" }));
+  });
+  await page.goto(origin);
+  const start = page.getByRole("button", { name: "Start dictation" });
+  await start.click();
+  await expect.poll(() => connections).toBe(1);
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("status")).toHaveText("Cancelled");
+  await start.click();
+  await expect(page.getByRole("status")).toHaveText("Service unavailable");
+  await start.click();
+  await expect.poll(() => connections).toBe(3);
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("status")).toHaveText("Cancelled");
+});

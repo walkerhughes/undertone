@@ -8,6 +8,7 @@ import {
 } from "./ui/dropdown-menu";
 import { Tooltip, TooltipTrigger, TooltipContent } from "./ui/tooltip";
 import {
+  lane,
   clock,
   number,
   colors,
@@ -37,8 +38,8 @@ export function biggestJumps(
   for (let index = 1; index < points.length; index++) {
     let peak: Jump | undefined;
     for (const emotion of candidates) {
-      const from = points[index - 1][window][emotion];
-      const to = points[index][window][emotion];
+      const from = points[index - 1][window].probabilities[emotion];
+      const to = points[index][window].probabilities[emotion];
       const delta = Math.round((to - from) * 1000) / 10;
       if (Math.abs(delta) > Math.abs(peak?.delta ?? 0)) {
         peak = { index, emotion, from, to, delta, time: points[index].time };
@@ -105,9 +106,7 @@ export function JumpMarker({
   seek,
 }: { jump: Jump; left: number; lines: boolean } & Navigation) {
   const { emotion, index, from, to } = jump;
-  const top = lines
-    ? 100 * (1 - to)
-    : (100 * (emotions.indexOf(emotion) + 0.5)) / emotions.length;
+  const top = lines ? 100 * (1 - to) : lane(emotion);
   const label = emotion + " " + change(jump) + " · " + stamp(jump, live);
   return (
     <Tooltip>

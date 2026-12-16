@@ -1,9 +1,10 @@
 import type { Reading } from "./session";
-type DictationEvent =
-  | { listening: true }
-  | { stopping: true }
-  | { text: string; revision: number }
-  | (Reading & { revision: number });
+
+export const serverHost = "127.0.0.1:8765";
+export type CapturePhase = "connecting" | "listening" | "stopping" | "finished";
+export type Update =
+  { text: string; revision: number } | (Reading & { revision: number });
+
 // Capture mono PCM in 50 ms chunks at the transcription session's sample rate.
 const processor = `
 class PCM extends AudioWorkletProcessor {
@@ -23,93 +24,106 @@ class PCM extends AudioWorkletProcessor {
 registerProcessor("pcm", PCM)`;
 
 export function dictate(
-  update: (event: DictationEvent) => void,
-  finish: (message: string) => void,
+  onPhase: (phase: CapturePhase, message: string) => void,
+  onUpdate: (update: Update) => void,
 ) {
-  const socket = new WebSocket("ws://127.0.0.1:8765/live");
-  let context: AudioContext | undefined, stream: MediaStream | undefined;
-  let ended = false,
-    recording = false,
-    stopping = false;
-  let timeout = window.setTimeout(
+  const socket = new WebSocket("ws://" + serverHost + "/live");
+  let phase: CapturePhase = "connecting";
+  onPhase(phase, "Allow microphone access to begin.");
+  let context: AudioContext | undefined;
+  let stream: MediaStream | undefined;
+  let timer = window.setTimeout(
     () => close("Connection timed out. Try again."),
     15000,
   );
+
+  // connecting -> listening -> stopping -> finished. Any phase can close.
+  function transition(next: CapturePhase, message: string) {
+    clearTimeout(timer);
+    phase = next;
+    onPhase(next, message);
+  }
   function release() {
     stream?.getTracks().forEach((track) => track.stop());
     if (context && context.state !== "closed") void context.close();
   }
   function close(message: string) {
-    if (ended) return;
-    ended = true;
-    clearTimeout(timeout);
+    if (phase === "finished") return;
+    transition("finished", message);
     release();
     socket.close();
     window.removeEventListener("pagehide", leave);
-    finish(message);
   }
   function leave() {
     close("Stopped");
   }
+
+  function stop() {
+    if (phase === "connecting") return close("Cancelled");
+    if (phase !== "listening") return;
+    transition("stopping", "Finishing transcript…");
+    // Flush the last two PCM chunks before committing the audio turn.
+    timer = window.setTimeout(() => {
+      release();
+      if (socket.readyState === WebSocket.OPEN) socket.send("stop");
+      timer = window.setTimeout(
+        () => close("Final transcript timed out."),
+        22000,
+      );
+    }, 100);
+  }
+
+  async function openMicrophone() {
+    const input = await navigator.mediaDevices.getUserMedia({
+      audio: { channelCount: 1 },
+    });
+    stream = input;
+    if (phase !== "connecting") return release();
+    const audio = new AudioContext({ sampleRate: 24000 });
+    context = audio;
+    await audio.resume();
+    const url = URL.createObjectURL(
+      new Blob([processor], { type: "text/javascript" }),
+    );
+    try {
+      await audio.audioWorklet.addModule(url);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    if (phase !== "connecting") return;
+    const node = new AudioWorkletNode(audio, "pcm");
+    node.port.onmessage = (event) => {
+      if (audio.state === "running" && socket.readyState === WebSocket.OPEN)
+        socket.send(event.data.buffer);
+    };
+    audio
+      .createMediaStreamSource(input)
+      .connect(node)
+      .connect(audio.destination);
+    input.getAudioTracks()[0].onended = stop;
+    transition("listening", "Listening…");
+  }
+
   window.addEventListener("pagehide", leave);
   socket.onclose = () =>
     close("Disconnected. Check the local server and try again.");
   socket.onmessage = async (event) => {
+    if (phase === "finished") return;
     const data = JSON.parse(event.data);
     if (data.error) return close(data.error);
     if (data.done) return close("Dictation complete");
-    if (!data.ready) return update(data);
-    clearTimeout(timeout);
+    if (!data.ready) return onUpdate(data);
+    if (phase !== "connecting") return;
+    clearTimeout(timer);
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: { channelCount: 1 },
-      });
-      if (ended) return release();
-      context = new AudioContext({ sampleRate: 24000 });
-      await context.resume();
-      const url = URL.createObjectURL(
-        new Blob([processor], { type: "text/javascript" }),
-      );
-      try {
-        await context.audioWorklet.addModule(url);
-      } finally {
-        URL.revokeObjectURL(url);
-      }
-      if (ended) return;
-      const node = new AudioWorkletNode(context, "pcm");
-      node.port.onmessage = (e) => {
-        if (recording && socket.readyState === WebSocket.OPEN)
-          socket.send(e.data.buffer);
-      };
-      context
-        .createMediaStreamSource(stream)
-        .connect(node)
-        .connect(context.destination);
-      stream.getAudioTracks()[0].onended = stop;
-      recording = true;
-      update({ listening: true });
-    } catch (e) {
+      await openMicrophone();
+    } catch (error) {
       close(
-        e instanceof DOMException && e.name === "NotAllowedError"
+        error instanceof DOMException && error.name === "NotAllowedError"
           ? "Allow microphone access in your browser and try again."
           : "Could not open the microphone. Check your input device.",
       );
     }
   };
-  function stop() {
-    if (stopping || ended) return;
-    if (!recording) return close("Cancelled");
-    stopping = true;
-    update({ stopping: true });
-    timeout = window.setTimeout(
-      () => close("Final transcript timed out."),
-      22000,
-    );
-    window.setTimeout(() => {
-      recording = false;
-      release();
-      if (socket.readyState === WebSocket.OPEN) socket.send("stop");
-    }, 100);
-  }
   return stop;
 }

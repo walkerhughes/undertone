@@ -9,7 +9,9 @@ from time import perf_counter
 from dotenv import load_dotenv
 from typesafe_sdk import Score, TypeSafeClient
 
-MODEL = "jev-1.14.0"
+from src import ROOT
+from src.scoring import MODEL
+
 EMOTIONS = ("joy", "frustration", "relief")
 STORIES = {
     "delay": (
@@ -119,7 +121,7 @@ def main():
             for line in source:
                 display(json.loads(line))
         return
-    load_dotenv(Path(__file__).with_name(".env"))
+    load_dotenv(ROOT / ".env")
     with TypeSafeClient(timeout=30) as client:
         path = Path("runs") / datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ.jsonl")
         path.parent.mkdir(exist_ok=True)

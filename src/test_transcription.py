@@ -3,30 +3,12 @@ import unittest
 from unittest.mock import AsyncMock, Mock, patch
 
 import aiohttp
+from typesafe_sdk import TypeSafeError
 
-from live import transcribe
-from presence import QUESTIONS, classify
+from .transcription import transcribe
 
 
-class LiveTests(unittest.IsolatedAsyncioTestCase):
-    async def test_independent_probabilities_and_windows(self):
-        self.assertEqual(
-            set(QUESTIONS),
-            {"joy", "relief", "frustration", "fear", "surprise", "sadness"},
-        )
-        client = AsyncMock()
-        client.system_one.return_value.answers = {e: Mock(noul=0.95) for e in QUESTIONS}
-        result = await classify(client, "a single phrase")
-        self.assertEqual(client.system_one.await_count, 1)
-        self.assertEqual(
-            result["short"]["probabilities"], dict.fromkeys(QUESTIONS, 0.95)
-        )
-        words = list(map(str, range(100)))
-        result = await classify(client, " ".join(words))
-        self.assertEqual(client.system_one.await_count, 3)
-        for key, size in (("short", 20), ("long", 80)):
-            self.assertEqual(result[key]["state"], " ".join(words[-size:]))
-
+class TranscriptionTests(unittest.IsolatedAsyncioTestCase):
     async def test_correction_during_request(self):
         started = asyncio.Event()
         release = asyncio.Event()
@@ -52,8 +34,26 @@ class LiveTests(unittest.IsolatedAsyncioTestCase):
             release.set()
             yield message("completed", transcript="I am glad.")
 
-        with patch("live.classify", fake_classify):
+        with patch("src.transcription.classify", fake_classify):
             await asyncio.wait_for(transcribe(browser, events(), None), 3)
         messages = [c.args[0] for c in browser.send_json.await_args_list]
         self.assertEqual([m["short"] for m in messages if "short" in m], ["I am glad."])
         self.assertEqual(messages[-1], {"done": True})
+
+    async def test_final_failure_has_no_success_event(self):
+        browser = AsyncMock()
+        upstream = AsyncMock()
+        final = Mock(type=aiohttp.WSMsgType.TEXT)
+        final.json.return_value = {
+            "type": "conversation.item.input_audio_transcription.completed",
+            "transcript": "I am relieved.",
+        }
+        upstream.__aiter__.return_value = [final]
+        with patch(
+            "src.transcription.classify", side_effect=TypeSafeError("synthetic")
+        ):
+            await transcribe(browser, upstream, None)
+        messages = [c.args[0] for c in browser.send_json.await_args_list]
+        self.assertEqual(len(messages), 2)
+        self.assertIn("error", messages[-1])
+        upstream.close.assert_awaited_once()

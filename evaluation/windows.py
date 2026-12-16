@@ -8,7 +8,10 @@ from time import perf_counter
 from dotenv import load_dotenv
 from typesafe_sdk import Score, TypeSafeClient
 
-from probe import EMOTIONS, MODEL, QUESTIONS
+from src import ROOT
+from src.scoring import MODEL, excerpts
+
+from .probe import EMOTIONS, QUESTIONS
 
 DEMO = (
     "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened.",
@@ -34,8 +37,7 @@ RUBRIC = {
 
 def measure(client, history):
     results = {}
-    for size in (20, 80):
-        state = " ".join(history[-size:])
+    for state in excerpts(history):
         if state not in results:
             start = perf_counter()
             response = client.system_one(model=MODEL, state=state, questions=RUBRIC)
@@ -89,7 +91,7 @@ def main():
         return
     if args.save and args.save.exists():
         parser.error("Choose a new file for the recording")
-    load_dotenv(Path(__file__).with_name(".env"))
+    load_dotenv(ROOT / ".env")
     history = []
     frames = []
     with TypeSafeClient(timeout=30) as client:

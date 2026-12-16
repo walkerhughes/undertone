@@ -7,6 +7,7 @@ import {
   colors,
   emotions,
   last,
+  lane,
   number,
   percent,
   type Emotion,
@@ -42,7 +43,7 @@ function ribbon(values: number[], positions: number[], y: number) {
 function ranked(points: Point[], window: "short" | "long", index: number) {
   return [...emotions].sort((a, b) => {
     for (let i = index; i >= 0; i--) {
-      const probabilities = points[i][window];
+      const probabilities = points[i][window].probabilities;
       const delta = probabilities[b] - probabilities[a];
       if (delta !== 0) return delta;
     }
@@ -172,55 +173,15 @@ export const Charts = memo(function Charts({
                     style={{ left: positions[index] + "%" }}
                   />
                 )}
-                <svg
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  {emotions.map((e, i) => {
-                    const lane = ((i + 0.5) * 100) / 6;
-                    const color = colors[e];
-                    const values = points.map((p) => p[w][e]);
-                    const dim = focus && focus !== e;
-                    return (
-                      <g key={e} opacity={dim ? 0.1 : 1}>
-                        {lines ? (
-                          <polyline
-                            points={points
-                              .map(
-                                (_, j) =>
-                                  positions[j] + "," + (1 - values[j]) * 100,
-                              )
-                              .join(" ")}
-                            stroke={color}
-                            strokeWidth={focus === e ? 2.6 : 1.9}
-                            fill="none"
-                            strokeLinejoin="round"
-                            strokeLinecap="round"
-                            vectorEffect="non-scaling-stroke"
-                          />
-                        ) : (
-                          <>
-                            <path
-                              d={`M0 ${lane}H100`}
-                              stroke={color}
-                              opacity=".2"
-                              vectorEffect="non-scaling-stroke"
-                            />
-                            {values.length > 1 && (
-                              <path
-                                d={ribbon(values, positions, lane)}
-                                fill={color}
-                              />
-                            )}
-                          </>
-                        )}
-                      </g>
-                    );
-                  })}
-                </svg>
+                <Traces
+                  points={points}
+                  positions={positions}
+                  window={w}
+                  focus={focus}
+                  lines={lines}
+                />
                 {current &&
-                  emotions.map((e, i) =>
+                  emotions.map((e) =>
                     !focus || e === focus ? (
                       <i
                         key={e}
@@ -228,8 +189,8 @@ export const Charts = memo(function Charts({
                           left: positions[index] + "%",
                           top:
                             (lines
-                              ? (1 - current[w][e]) * 100
-                              : ((i + 0.5) * 100) / 6) + "%",
+                              ? (1 - current[w].probabilities[e]) * 100
+                              : lane(e)) + "%",
                           background: colors[e],
                         }}
                       />
@@ -261,7 +222,9 @@ export const Charts = memo(function Charts({
                   >
                     <i style={{ background: colors[e] }} />
                     {e}
-                    <strong>{current ? percent(current[w][e]) : "···"}</strong>
+                    <strong>
+                      {current ? percent(current[w].probabilities[e]) : "···"}
+                    </strong>
                   </motion.button>
                 ))}
               </div>
@@ -270,5 +233,60 @@ export const Charts = memo(function Charts({
         ))}
       </TabsContent>
     </Tabs>
+  );
+});
+
+// The playhead moves independently of the underlying chart paths.
+const Traces = memo(function Traces({
+  points,
+  positions,
+  window,
+  focus,
+  lines,
+}: {
+  points: Point[];
+  positions: number[];
+  window: "short" | "long";
+  focus: Emotion | null;
+  lines: boolean;
+}) {
+  return (
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {emotions.map((e) => {
+        const center = lane(e);
+        const color = colors[e];
+        const values = points.map((p) => p[window].probabilities[e]);
+        const dim = focus && focus !== e;
+        return (
+          <g key={e} opacity={dim ? 0.1 : 1}>
+            {lines ? (
+              <polyline
+                points={values
+                  .map((value, j) => positions[j] + "," + (1 - value) * 100)
+                  .join(" ")}
+                stroke={color}
+                strokeWidth={focus === e ? 2.6 : 1.9}
+                fill="none"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                vectorEffect="non-scaling-stroke"
+              />
+            ) : (
+              <>
+                <path
+                  d={`M0 ${center}H100`}
+                  stroke={color}
+                  opacity=".2"
+                  vectorEffect="non-scaling-stroke"
+                />
+                {values.length > 1 && (
+                  <path d={ribbon(values, positions, center)} fill={color} />
+                )}
+              </>
+            )}
+          </g>
+        );
+      })}
+    </svg>
   );
 });
