@@ -69,3 +69,9 @@ Press Enter to score each line. A blank line quits. Typed mode sends the trailin
 Both scores describe the whole excerpt. In this run the first 20 words described a cancelled train. After 20 words about a park, frustration measured 0.12 over the last 20 words and 2.63 over all 40 available words. After 58 new words, the longer excerpt still scored 2.38 for frustration alongside 2.27 for relief. Once most of the train story left the window, frustration dropped to 0.30.
 
 The longer score can preserve a single vivid event. It is neither a moving average nor evidence that frustration colors the current sentence. The two windows can cut through sentences and change abruptly as words drop out. This single scripted replay does not establish an optimal window length.
+
+## Visual replay
+
+From `frontend/`, run `npm ci` and `npm run build`. Open `dist/index.html` directly in a browser. The standalone page embeds the scripted recording and fonts. No server or API key is needed. For development, use `npm run dev`. After building, run `npx playwright install chromium --only-shell` and `npm test` to verify the standalone file.
+
+The page opens at moment 05. Use the circular arrow to replay from the start, select a transcript line or scrub either chart. Inspect shows both exact excerpts and their Jev outputs. Ribbon thickness encodes raw intensity in fixed lanes. Each numbered moment is a recorded observation. The curves between them and playback timing are illustrative.
