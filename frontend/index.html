@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Undertone · Conversation replay</title>
   </head>
-  <body>
+  <body class="series">
     <header>
       <div class="wrap bar">
         <div class="brand">
@@ -39,6 +39,10 @@
         ><span id="status" role="status"
           >Audio goes to OpenAI. Up to 80 recent words go to TypeSafe.</span
         ><button id="demo" hidden>Return to demo</button>
+      </div>
+      <div id="views" role="group" aria-label="Chart view">
+        <button aria-pressed="true" id="series">Time series</button
+        ><button aria-pressed="false" id="ribbons">Ribbons</button>
       </div>
       <div class="board">
         <section class="script">

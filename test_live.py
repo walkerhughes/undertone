@@ -10,6 +10,10 @@ from presence import QUESTIONS, classify
 
 class LiveTests(unittest.IsolatedAsyncioTestCase):
     async def test_independent_probabilities_and_windows(self):
+        self.assertEqual(
+            set(QUESTIONS),
+            {"joy", "relief", "frustration", "fear", "surprise", "sadness"},
+        )
         client = AsyncMock()
         client.system_one.return_value.answers = {e: Mock(noul=0.95) for e in QUESTIONS}
         result = await classify(client, "a single phrase")

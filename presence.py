@@ -7,9 +7,10 @@ from time import perf_counter
 from dotenv import load_dotenv
 from typesafe_sdk import AsyncTypeSafeClient, Noul
 
-from probe import EMOTIONS, MODEL
+from probe import MODEL
 from windows import DEMO
 
+EMOTIONS = ("joy", "frustration", "relief", "sadness", "fear", "surprise")
 QUESTIONS = {
     e: Noul(
         instructions=f"Does the speaker express {e} anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone."

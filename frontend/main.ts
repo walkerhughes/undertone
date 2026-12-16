@@ -4,9 +4,23 @@ import { frames, questions } from "../samples/presence.json";
 
 const percent = (n: number) => Math.round(n * 100) + "%";
 const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
-const emotions = ["frustration", "joy", "relief"] as const;
+const emotions = [
+  "frustration",
+  "joy",
+  "relief",
+  "sadness",
+  "fear",
+  "surprise",
+] as const;
 const windows = ["short", "long"] as const;
-const colors = ["#ec684f", "#e9aa21", "#139c87"];
+const colors = [
+  "#ec684f",
+  "#e9aa21",
+  "#139c87",
+  "#477cce",
+  "#8757c1",
+  "#d64d95",
+];
 const pad = (i: number) => String(i + 1).padStart(2, "0");
 const label = (i: number) =>
   '<i style="background:' + colors[i] + '"></i>' + emotions[i];
@@ -18,7 +32,10 @@ const end = frames.length - 1;
 let index = 4,
   timer = 0;
 $("#legend").innerHTML = emotions
-  .map((_, i) => "<span>" + label(i) + "</span>")
+  .map(
+    (_, i) =>
+      `<button aria-pressed="false" title="Highlight ${emotions[i]}">${label(i)}</button>`,
+  )
   .join("");
 frames.forEach((f, i) => {
   const btn = document.createElement("button");
@@ -82,34 +99,128 @@ for (const w of windows) {
     .join("");
   block.innerHTML = `<h2>${w === "short" ? "Short" : "Long"} term <small>Last ${w === "short" ? 20 : 80} words</small></h2>
  <div class="plot"><div class="graph">
- <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true">
- <defs><clipPath id="${w}"><rect width="0" height="180"/></clipPath></defs>
- ${frames.map((_, i) => `<path d="M${i * 100} 0v180" stroke="#e3e3dc"/>`).join("")}
+ <svg viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true">
+ <defs><clipPath id="${w}"><rect width="0" height="360"/></clipPath></defs>
+ ${frames.map((_, i) => `<path d="M${i * 100} 0v360" stroke="#e3e3dc"/>`).join("")}
  ${emotions.map((_, i) => `<path d="M0 ${30 + i * 60}h600" stroke="${colors[i]}" stroke-opacity=".32" stroke-dasharray="3 4"/>`).join("")}
  <g opacity=".18">${paths}</g><g clip-path="url(#${w})">${paths}</g></svg>
- <div class="cursor">${colors.map((c) => '<em style="border-color:' + c + '"></em>').join("")}</div></div>
- <div class="values"></div></div>`;
+ <div class="cursor">${colors.map((c, i) => `<em style="border-color:${c};top:${((i + 0.5) * 100) / colors.length}%"></em>`).join("")}</div></div>
+ <div class="trend" role="img"></div><div class="values"></div></div>`;
   $("#charts").append(block);
   const graph = block.querySelector<HTMLElement>(".graph")!;
   const scrub = (e: PointerEvent) => {
     if (live) return;
-    const r = graph.getBoundingClientRect();
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
     jump(
       Math.round(
         Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * end,
       ),
     );
   };
-  graph.addEventListener("pointerdown", (e) => {
-    graph.setPointerCapture(e.pointerId);
-    scrub(e as PointerEvent);
+  const trend = block.querySelector<HTMLElement>(".trend")!;
+  for (const surface of [graph, trend]) {
+    surface.addEventListener("pointerdown", (e) => {
+      surface.setPointerCapture(e.pointerId);
+      scrub(e as PointerEvent);
+    });
+    surface.addEventListener("pointermove", (e) => {
+      if (surface.hasPointerCapture(e.pointerId)) scrub(e as PointerEvent);
+    });
+  }
+}
+type Probabilities = Reading["short"]["probabilities"];
+type Point = { time: number; short: Probabilities; long: Probabilities };
+const demoPoints = frames.map((f, i) => ({
+  time: i,
+  short: f.short.probabilities,
+  long: f.long.probabilities,
+}));
+const points: Point[] = [];
+let start = 0,
+  elapsed = 0,
+  tick = 0,
+  highlight = -1;
+const views = $("#views");
+$("#capture").append(views);
+for (const button of Array.from(views.querySelectorAll("button"))) {
+  button.onclick = () => {
+    document.body.classList.toggle("series", button.id === "series");
+    for (const b of Array.from(views.querySelectorAll("button")))
+      b.setAttribute("aria-pressed", String(b === button));
+    drawTrends();
+  };
+}
+$("#legend")
+  .querySelectorAll("button")
+  .forEach((button, i) => {
+    button.onclick = () => {
+      highlight = highlight === i ? -1 : i;
+      $("#legend")
+        .querySelectorAll("button")
+        .forEach((b, j) =>
+          b.setAttribute("aria-pressed", String(j === highlight)),
+        );
+
+      drawTrends();
+    };
   });
-  graph.addEventListener("pointermove", (e) => {
-    if (graph.hasPointerCapture(e.pointerId)) scrub(e as PointerEvent);
+
+function drawTrends() {
+  for (const graph of Array.from(
+    document.querySelectorAll(".graph g,.graph .cursor"),
+  )) {
+    Array.from(graph.children).forEach((el, i) => {
+      if (el instanceof SVGElement || el instanceof HTMLElement)
+        el.style.opacity = highlight < 0 || i === highlight ? "1" : "0.15";
+    });
+  }
+  if (!document.body.classList.contains("series")) return;
+  const data = live ? points : demoPoints;
+  const max = live ? Math.max(5, Math.ceil(elapsed)) : end;
+  const selected = live ? data.at(-1) : data[index];
+  const x = (t: number) => (t / max) * 100;
+  const y = (n: number) => (1 - n) * 100;
+  const divisions = live
+    ? matchMedia("(max-width:600px)").matches
+      ? 2
+      : 4
+    : end;
+  const ticks = Array.from({ length: divisions + 1 }, (_, i) => {
+    const time = live ? Math.round((i * max) / divisions) : i;
+    return `<small style="left:${x(time)}%">${live ? time + "s" : pad(i)}</small>`;
+  }).join("");
+  windows.forEach((w, i) => {
+    const chart =
+      $("#charts").children[i].querySelector<HTMLElement>(".trend")!;
+    chart.setAttribute(
+      "aria-label",
+      (i ? "80" : "20") +
+        " word probabilities by " +
+        (live ? "elapsed seconds" : "replay moment"),
+    );
+    const paths = emotions.map((emotion, j) => {
+      const coords = data
+        .map((p) => x(p.time) + "," + y(p[w][emotion]))
+        .join(" ");
+      return `<polyline points="${coords}" stroke="${colors[j]}" stroke-width="${highlight === j ? 3 : 2}" opacity="${highlight < 0 || highlight === j ? 1 : 0.12}" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`;
+    });
+    const markers = selected
+      ? emotions
+          .map((emotion, j) =>
+            highlight >= 0 && highlight !== j
+              ? ""
+              : `<i style="background:${colors[j]};left:${x(selected.time)}%;top:${y(selected[w][emotion])}%"></i>`,
+          )
+          .join("")
+      : "";
+    chart.innerHTML = `<div class="axis">${[100, 75, 50, 25, 0].map((v) => `<small style="top:${100 - v}%">${v}%</small>`).join("")}</div><div class="ticks">${ticks}</div>
+ ${selected ? `<div class="needle" style="left:${x(selected.time)}%"></div>` : ""}
+ <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths.join("")}</svg>${markers}`;
   });
 }
 function render() {
   if (live) return;
+  drawTrends();
   const pct = (index / end) * 100 + "%";
   seek.value = String(index + 1);
   seek.style.setProperty("--pos", pct);
@@ -175,8 +286,8 @@ function openPanel(title: string, body: string) {
 $("#close").onclick = () => dialog.close();
 $("#help").onclick = () =>
   openPanel(
-    "Reading the ribbons",
-    `<p>Each numbered moment adds one transcript line. Click a line or drag across either chart to compare the last 20 and 80 words available at that point.</p><p>Thicker ribbons mean Jev assigns a higher probability that the words express that emotion. Each question is independent, so percentages can add up to more than 100%. A vivid earlier event can stay visible in the longer window after a topic change.</p><p>The vertical line marks the selected reading. Pale ribbons preview later readings. Curves connect measured points for readability. Spacing and playback speed are illustrative.</p><p>In dictation mode, the right edge shows the latest classified excerpt. The ribbons follow up to 30 recent readings. Jev evaluates words alone, not vocal tone or the speaker’s internal state. Inspect any moment to see the exact inputs.</p>`,
+    "Reading the charts",
+    `<p>Time series shows independent Jev probabilities from 0% to 100%. Tap an emotion above the chart to highlight it, then tap again to reset. Live time starts when listening begins. Points mark when results arrive. Lines connect observations, including across pauses.</p><p>Each numbered moment adds one transcript line. Click a line or drag across either chart to compare the last 20 and 80 words available at that point.</p><p>Thicker ribbons mean Jev assigns a higher probability that the words express that emotion. Each question is independent, so percentages can add up to more than 100%. A vivid earlier event can stay visible in the longer window after a topic change.</p><p>The vertical line marks the selected reading. Pale ribbons preview later readings. Curves connect measured points for readability. Spacing and playback speed are illustrative.</p><p>In dictation mode, the right edge shows the latest classified excerpt. The ribbons follow up to 30 recent readings. Jev evaluates words alone, not vocal tone or the speaker’s internal state. Inspect shows the selected replay moment or latest live reading.</p>`,
   );
 
 type Reading = Pick<(typeof frames)[number], "short" | "long">;
@@ -231,6 +342,7 @@ function drawLive() {
       )
       .join("");
   });
+  drawTrends();
 }
 const mic = $("#mic") as HTMLButtonElement;
 const speech = $("#speech");
@@ -250,6 +362,8 @@ if (location.host !== "127.0.0.1:8765") {
     jump(index);
     live = true;
     history.length = 0;
+    points.length = 0;
+    elapsed = 0;
     document.body.classList.add("live");
     $("#lines").hidden = true;
     speech.hidden = false;
@@ -268,6 +382,11 @@ if (location.host !== "127.0.0.1:8765") {
     stop = dictate(
       (data) => {
         if (data.listening) {
+          start = performance.now();
+          tick = window.setInterval(() => {
+            elapsed = (performance.now() - start) / 1000;
+            drawTrends();
+          }, 1000);
           mic.textContent = "Stop dictation";
           $("#status").textContent =
             "Listening · OpenAI transcription · Jev probabilities";
@@ -280,6 +399,12 @@ if (location.host !== "127.0.0.1:8765") {
           speech.scrollTop = speech.scrollHeight;
           $("#number").textContent = data.text.split(/\s+/).length + " words";
         } else if (data.short && data.revision === revision) {
+          elapsed = (performance.now() - start) / 1000;
+          points.push({
+            time: elapsed,
+            short: data.short.probabilities,
+            long: data.long.probabilities,
+          });
           history.push(data);
           if (history.length > 30) history.shift();
           drawLive();
@@ -287,6 +412,7 @@ if (location.host !== "127.0.0.1:8765") {
         }
       },
       (message) => {
+        clearInterval(tick);
         stop = undefined;
         mic.disabled = false;
         mic.textContent = "Start dictation";

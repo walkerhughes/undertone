@@ -7,11 +7,17 @@ for (const width of [1280, 390, 320]) {
     await page.waitForSelector(".ready");
     await expect(page.locator("strong")).toHaveText([
       "9%",
-      "87%",
+      "86%",
       "99%",
+      "19%",
+      "63%",
+      "22%",
       "99%",
       "93%",
       "99%",
+      "34%",
+      "38%",
+      "36%",
     ]);
     await expect(page.locator("rect").first()).toHaveAttribute(
       "style",
@@ -21,6 +27,12 @@ for (const width of [1280, 390, 320]) {
       path: "test-results/preview" + width + ".png",
       fullPage: true,
     });
+    await expect(page.locator(".trend polyline")).toHaveCount(12);
+    await page.getByRole("button", { name: /^fear$/i }).click();
+    await expect(page.locator('.trend polyline[opacity="1"]')).toHaveCount(2);
+    await page.getByRole("button", { name: /^fear$/i }).click();
+    await page.click("#ribbons");
+    await expect(page.locator(".cursor em")).toHaveCount(12);
     await page.click("#inspect");
     await expect(page.locator("article")).toContainText("78 words");
     await expect(page.locator("article")).toContainText(
@@ -42,11 +54,17 @@ for (const width of [1280, 390, 320]) {
     await page.locator("#lines button").nth(2).click();
     await expect(page.locator("strong")).toHaveText([
       "8%",
-      "15%",
-      "7%",
-      "99%",
-      "12%",
+      "14%",
+      "6%",
+      "5%",
+      "3%",
       "4%",
+      "99%",
+      "11%",
+      "4%",
+      "22%",
+      "3%",
+      "26%",
     ]);
     expect(
       await page.evaluate(() => document.body.scrollWidth <= innerWidth),
