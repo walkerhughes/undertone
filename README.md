@@ -89,3 +89,7 @@ The longer score can preserve a single vivid event. It is neither a moving avera
 From `frontend/`, run `npm ci` and `npm run build`. Open `dist/index.html` directly in a browser. The standalone page embeds the scripted recording and fonts. No server or API key is needed. For development, use `npm run dev`. After building, run `npx playwright install chromium --only-shell` and `npm test` to verify the standalone file.
 
 The page opens at moment 05. Use the circular arrow to replay from the start, select a transcript line or scrub either chart. Inspect shows both exact excerpts and their Jev outputs. Ribbon thickness shows Jev’s independent yes probability for each emotion. The browser uses samples/presence.json. The earlier CLI experiments use intensity scores. Each numbered moment is a recorded observation. The curves between them and playback timing are illustrative.
+
+### UI components
+
+The React interface uses Vercel Geist Sans and Geist Mono, the [Vercel AI Elements Transcription component](https://github.com/vercel/ai-elements/blob/main/packages/elements/src/transcription.tsx) adapted to locally typed segments, and [shadcn/ui](https://ui.shadcn.com/) controls. The interactive SVG charts share one selection across both windows. Click a probability row to highlight that emotion. The browser tests include a simulated microphone and WebSocket so no credentials are required.

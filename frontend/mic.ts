@@ -1,3 +1,9 @@
+import type { Reading } from "./session";
+type DictationEvent =
+  | { listening: true }
+  | { stopping: true }
+  | { text: string; revision: number }
+  | (Reading & { revision: number });
 // Capture mono PCM in 50 ms chunks at the transcription session's sample rate.
 const processor = `
 class PCM extends AudioWorkletProcessor {
@@ -17,7 +23,7 @@ class PCM extends AudioWorkletProcessor {
 registerProcessor("pcm", PCM)`;
 
 export function dictate(
-  update: (event: any) => void,
+  update: (event: DictationEvent) => void,
   finish: (message: string) => void,
 ) {
   const socket = new WebSocket("ws://127.0.0.1:8765/live");

@@ -5,7 +5,9 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "strict": true,
-    "types": ["vite/client"]
+    "types": ["vite/client", "node"],
+    "jsx": "react-jsx",
+    "paths": { "@/*": ["./*"] }
   },
-  "include": ["main.ts"]
+  "include": ["*.ts", "*.tsx", "components", "lib"]
 }

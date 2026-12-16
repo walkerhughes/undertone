@@ -1,110 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Undertone · Conversation replay</title>
+    <title>Undertone</title>
   </head>
-  <body class="series">
-    <header>
-      <div class="wrap bar">
-        <div class="brand">
-          <svg
-            width="38"
-            height="34"
-            viewBox="0 0 38 34"
-            fill="none"
-            stroke-width="4"
-            stroke-linecap="round"
-          >
-            <path stroke="#ed674b" d="M3 12Q9 1 18 8T35 5" />
-            <path stroke="#e6ab27" d="M3 20Q9 9 18 16T35 13" />
-            <path stroke="#139782" d="M3 28Q9 17 18 24T35 21" /></svg
-          >Undertone
-        </div>
-        <span class="model">Jev 1.14.0</span
-        ><button id="help">How to read <span>?</span></button>
-      </div>
-    </header>
-    <main class="wrap">
-      <div class="intro">
-        <div>
-          <div class="tag">Conversation replay &nbsp; / &nbsp; 01</div>
-          <h1>A change of plans</h1>
-        </div>
-        <div id="legend"></div>
-      </div>
-      <div id="capture">
-        <button id="mic">Start dictation</button
-        ><span id="status" role="status"
-          >Audio goes to OpenAI. Up to 80 recent words go to TypeSafe.</span
-        ><button id="demo" hidden>Return to demo</button>
-      </div>
-      <div id="views" role="group" aria-label="Chart view">
-        <button aria-pressed="true" id="series">Time series</button
-        ><button aria-pressed="false" id="ribbons">Ribbons</button>
-      </div>
-      <div class="board">
-        <section class="script">
-          <h2>Transcript <small id="number"></small></h2>
-          <div id="lines"></div>
-          <div id="speech" hidden></div>
-        </section>
-        <section id="charts" aria-label="Probability by window"></section>
-      </div>
-      <div class="player">
-        <button
-          id="restart"
-          aria-label="Replay from start"
-          title="Replay from start"
-        >
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M4 10a8 8 0 1 1 1 7M4 4v6h6"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-          </svg>
-        </button>
-        <button id="play"></button>
-        <div id="track">
-          <input
-            id="seek"
-            type="range"
-            aria-label="Conversation moment"
-            min="1"
-            max="7"
-            value="5"
-          />
-          <div id="ticks"></div>
-        </div>
-        <select id="speed" aria-label="Playback speed">
-          <option>0.5×</option>
-          <option selected>1×</option>
-          <option>2×</option>
-        </select>
-        <button id="inspect">
-          Inspect
-          <svg viewBox="0 0 24 24">
-            <path
-              d="M5 19 19 5M6 5h13v13"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            />
-          </svg>
-        </button>
-      </div>
-      <footer>
-        Jev · Probability of expression
-        <span>7 moments · Scripted text</span>
-      </footer>
-    </main>
-    <dialog>
-      <button id="close" aria-label="Close">×</button>
-      <article></article>
-    </dialog>
-    <script type="module" src="/main.ts"></script>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/app.tsx"></script>
   </body>
 </html>
