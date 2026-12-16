@@ -40,7 +40,9 @@ export function Help() {
           <p>
             Demo numbers mark lines. In live sessions, time starts when the mic
             opens and each reading lands when the result arrives. Lines connect
-            observations across pauses. Ribbons show the latest 30 readings.
+            observations across pauses. Drag either chart to a reading. Yellow
+            marks changes since the preceding reading. Gray text came later. Use
+            the arrows to step through readings and Live or Latest to return.
           </p>
           <p>
             Audio goes to OpenAI for transcription. TypeSafe receives up to 80
@@ -53,11 +55,17 @@ export function Help() {
   );
 }
 
+const deltaFormat = new Intl.NumberFormat("en", {
+  maximumFractionDigits: 1,
+  signDisplay: "exceptZero",
+});
 export function Inspector({
   reading,
+  previous,
   pause,
 }: {
   reading?: Reading;
+  previous?: Reading;
   pause: () => void;
 }) {
   return (
@@ -77,6 +85,8 @@ export function Inspector({
           <DialogTitle>Reading details</DialogTitle>
           <DialogDescription>
             {reading?.short.model} · Probability of expression
+            {previous &&
+              ". Change is measured in percentage points since the previous reading."}
           </DialogDescription>
         </DialogHeader>
         {reading &&
@@ -93,12 +103,23 @@ export function Inspector({
                 <p className="text-sm leading-6 text-muted-foreground wrap-anywhere">
                   {r.state}
                 </p>
+                {previous && (
+                  <details className="text-sm">
+                    <summary className="cursor-pointer text-muted-foreground">
+                      Previous excerpt
+                    </summary>
+                    <p className="mt-2 rounded-md bg-muted p-3 leading-6 wrap-anywhere">
+                      {previous[w].state}
+                    </p>
+                  </details>
+                )}
                 <table className="w-full text-sm">
                   <thead>
                     <tr>
                       <th>Emotion</th>
                       <th>Yes</th>
                       <th>No</th>
+                      {previous && <th>Change</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -110,6 +131,16 @@ export function Inspector({
                         </td>
                         <td>{percent(r.probabilities[e])}</td>
                         <td>{percent(1 - r.probabilities[e])}</td>
+                        {previous && (
+                          <td>
+                            {deltaFormat.format(
+                              100 *
+                                (r.probabilities[e] -
+                                  previous[w].probabilities[e]),
+                            )}{" "}
+                            pp
+                          </td>
+                        )}
                       </tr>
                     ))}
                   </tbody>

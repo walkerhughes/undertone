@@ -229,9 +229,80 @@ test("dictate, switch views, and finish without losing the transcript", async ({
     ]);
     await page.getByRole("tab", { name: "Time series" }).click();
     expect(await labels(0)).toEqual(next);
+    const publish = (revision, text, fear) => {
+      sendReading({ text, revision });
+      const words = text.split(" ");
+      const result = (n) => ({
+        ...window,
+        state: words.slice(-n).join(" "),
+        probabilities: { ...probabilities, fear },
+      });
+      sendReading({ revision, short: result(20), long: result(80) });
+    };
+    const early = "My flight is late.";
+    const jump = early + " I'm scared.";
+    publish(5, early, 0.1);
+    publish(6, jump, 0.94);
+    await expect(fear).toContainText("94%");
+    const previous = page.getByRole("button", { name: "Previous reading" });
+    await previous.click();
+    await expect(page.locator("[data-past]")).toHaveText(early);
+    await expect(page.locator("[data-future]")).toHaveText("I'm scared.");
+    await expect(fear).toContainText("10%");
+    const rest =
+      " But I just got a call from the ticket agent who said they would hold the connecting flight until I get there.";
+    publish(7, jump + rest, 0.25);
+    await expect(page.locator("[data-future]")).toHaveText(
+      "I'm scared." + rest,
+    );
+    await expect(fear).toContainText("10%");
+    await page.getByRole("button", { name: "Next reading" }).click();
+    await expect(page.locator("#speech mark")).toHaveText("I'm scared.");
+    await expect(fear).toContainText("94%");
+    await page.click("#inspect");
+    await expect(
+      page.getByRole("dialog").locator("section p").first(),
+    ).toHaveText(jump);
+    await expect(page.getByRole("dialog")).toContainText("+84 pp");
+    const previousExcerpt = page
+      .getByRole("dialog")
+      .locator("section details")
+      .first();
+    await previousExcerpt.locator("summary").click();
+    await expect(previousExcerpt.locator("p")).toHaveText(early);
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Live", exact: true }).click();
+    await expect(page.locator("[data-future]")).toHaveCount(0);
+    // Reach past the old 30-reading ribbon limit and correct the opening.
+    for (let revision = 8; revision < 40; revision++)
+      publish(revision, jump + rest + " More".repeat(revision - 7), 0.2);
+    const final = "My flight was late. I'm scared." + rest + " More".repeat(32);
+    publish(40, final, 0.02);
+    await expect(fear).toContainText("2%");
     await page.getByRole("button", { name: "Stop dictation" }).click();
     await expect(page.getByRole("status")).toHaveText("Dictation complete");
-    await expect(page.locator("#speech")).toHaveText(state);
+    await expect(page.locator("#speech")).toHaveText(final);
+    for (const tab of ["Time series", "Ribbons"]) {
+      await page.getByRole("tab", { name: tab }).click();
+      const graph = await page.locator(".graph").last().boundingBox();
+      await page.mouse.move(graph.x + graph.width - 1, graph.y + 10);
+      await page.mouse.down();
+      await page.mouse.move(graph.x + 0.1, graph.y + 10, { steps: 5 });
+      await page.mouse.up();
+      await expect(page.locator("[data-past]")).toHaveText(state);
+      await expect(page.locator(".playhead").first()).toHaveAttribute(
+        "style",
+        await page.locator(".playhead").last().getAttribute("style"),
+      );
+      await page.getByRole("slider").press("ArrowRight");
+      await expect(fear).toContainText("99%");
+      await page.getByRole("slider").press("End");
+      await expect(page.locator("#speech mark")).toHaveText("was");
+      await previous.click();
+      await expect(page.locator("[data-past]")).toContainText(early);
+      await page.getByRole("button", { name: "Latest" }).click();
+      await expect(page.locator("#speech")).toHaveText(final);
+    }
   } finally {
     await browser.close();
   }

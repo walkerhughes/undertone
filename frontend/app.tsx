@@ -2,7 +2,6 @@ import {
   useState,
   useEffect,
   useLayoutEffect,
-  useRef,
   useCallback,
   StrictMode,
 } from "react";
@@ -37,8 +36,17 @@ import {
   TranscriptionSegment,
 } from "./components/transcription";
 import { Inspector, Help } from "./components/details";
+import { History } from "./components/history";
 import { Charts } from "./components/charts";
-import { demo, frames, last, local, number, useDictation } from "./session";
+import {
+  clock,
+  demo,
+  frames,
+  last,
+  local,
+  number,
+  useDictation,
+} from "./session";
 import "./style.css";
 
 const segments = frames.map((frame, i) => ({
@@ -50,11 +58,13 @@ function App() {
   const [index, setIndex] = useState(4);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState("1");
-  const { phase, text, message, start, points, reading, elapsed } =
-    useDictation();
+  const { phase, versions, message, start, points, elapsed } = useDictation();
   const live = phase !== "demo";
   const recording = phase === "listening" || phase === "stopping";
-  const speech = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<number | null>(null);
+  const cursor = selected ?? points.length - 1;
+  const stamp = selected === null ? elapsed : points[cursor].time;
+
   const seek = useCallback((i: number) => {
     setPlaying(false);
     setIndex(i);
@@ -72,11 +82,7 @@ function App() {
     return () => clearTimeout(timer);
   }, [index, speed, playing]);
   useLayoutEffect(() => {
-    if (live) {
-      if (speech.current)
-        speech.current.scrollTop = speech.current.scrollHeight;
-      return;
-    }
+    if (live) return;
     const el = document.querySelector<HTMLElement>(
       '[data-active="true"][data-index]',
     );
@@ -99,7 +105,7 @@ function App() {
       observer.observe(el);
       return () => observer.disconnect();
     }
-  }, [index, live, text]);
+  }, [index, live]);
   const action =
     phase === "connecting"
       ? "Cancel"
@@ -118,8 +124,12 @@ function App() {
           </div>
           <Help />
           <Inspector
-            reading={live ? reading : frames[index]}
-            pause={() => setPlaying(false)}
+            reading={live ? points[cursor]?.reading : frames[index]}
+            previous={live ? points[cursor - 1]?.reading : frames[index - 1]}
+            pause={() => {
+              setPlaying(false);
+              if (live && cursor >= 0) setSelected(cursor);
+            }}
           />
         </div>
       </header>
@@ -148,6 +158,7 @@ function App() {
                 disabled={phase === "stopping"}
                 onClick={() => {
                   setPlaying(false);
+                  if (!recording) setSelected(null);
                   start();
                 }}
               >
@@ -170,26 +181,19 @@ function App() {
               <h2>Transcript</h2>
               <span className="counter">
                 {live
-                  ? number(Math.floor(elapsed / 60)) +
-                    ":" +
-                    number(Math.floor(elapsed) % 60)
+                  ? clock(stamp)
                   : number(index + 1) + " / " + number(frames.length)}
               </span>
             </div>
             {live ? (
-              <>
-                <div id="speech" ref={speech}>
-                  {text || (
-                    <span className="text-muted-foreground">
-                      {recording ? "Start speaking…" : "No speech yet"}
-                    </span>
-                  )}
-                </div>
-                <div className="status" id="status" role="status">
-                  {recording && <i />}
-                  {message}
-                </div>
-              </>
+              <History
+                points={points}
+                selected={selected}
+                seek={setSelected}
+                versions={versions}
+                recording={recording}
+                message={message}
+              />
             ) : (
               <>
                 <Transcription
@@ -205,6 +209,7 @@ function App() {
                       index={i}
                       segment={segment}
                       aria-current={i === index}
+                      data-future={i > index}
                       data-number={number(i + 1)}
                     />
                   )}
@@ -277,8 +282,8 @@ function App() {
             points={live ? points : demo}
             live={live}
             elapsed={elapsed}
-            index={index}
-            seek={seek}
+            index={live ? cursor : index}
+            seek={live ? setSelected : seek}
           />
         </div>
       </main>

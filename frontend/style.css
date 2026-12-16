@@ -512,3 +512,34 @@ h1 {
     transition-duration: 0s !important;
   }
 }
+#speech mark {
+  background: #fff0b7;
+  color: inherit;
+  border-radius: 3px;
+}
+#speech [data-future],
+#lines button[data-future="true"] {
+  color: #aaa;
+}
+.boundary {
+  border-left: 2px solid #222;
+}
+.status span {
+  margin-left: auto;
+}
+.history {
+  padding: 8px 12px;
+  gap: 4px;
+}
+.history + .status {
+  padding: 8px 16px;
+  font-size: 12px;
+}
+@media (max-width: 820px) {
+  .transcript:has(.history) {
+    height: 285px;
+  }
+  .history + .status {
+    padding: 5px 12px;
+  }
+}

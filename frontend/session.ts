@@ -9,6 +9,21 @@ export type Point = {
   short: Reading["short"]["probabilities"];
   long: Reading["long"]["probabilities"];
 };
+export type Snapshot = Point & {
+  reading: Reading;
+  end: number;
+  version: number;
+};
+export const clock = (time: number) => {
+  const tenths = Math.floor(time * 10);
+  return (
+    number(Math.floor(tenths / 600)) +
+    ":" +
+    number(Math.floor(tenths / 10) % 60) +
+    "." +
+    (tenths % 10)
+  );
+};
 export const emotions: Emotion[] = [
   "frustration",
   "joy",
@@ -39,9 +54,10 @@ export function useDictation() {
     "demo" | "connecting" | "listening" | "stopping" | "finished"
   >("demo");
   const [message, setMessage] = useState("");
-  const [text, setText] = useState("");
-  const [reading, setReading] = useState<Reading>();
-  const [points, setPoints] = useState<Point[]>([]);
+  // Each run of appended deltas shares one string. A correction starts
+  // another version so earlier offsets still resolve to the original words.
+  const [versions, setVersions] = useState<string[]>([""]);
+  const [points, setPoints] = useState<Snapshot[]>([]);
   const [elapsed, setElapsed] = useState(0);
   const stop = useRef<(() => void) | undefined>(undefined);
   const startTime = useRef(0);
@@ -63,12 +79,14 @@ export function useDictation() {
       return;
     }
     setPhase("connecting");
-    setText("");
+    setVersions([""]);
     setPoints([]);
-    setReading(undefined);
+
     setElapsed(0);
     setMessage("Allow microphone access to begin.");
-    let revision = 0;
+    let revision = 0,
+      version = 0,
+      transcript = "";
     stop.current = dictate(
       (data) => {
         if ("listening" in data) {
@@ -80,15 +98,22 @@ export function useDictation() {
           setMessage("Finishing transcript…");
         } else if ("text" in data) {
           revision = data.revision;
-          setText(data.text);
+          if (!data.text.startsWith(transcript)) version++;
+          transcript = data.text;
+          const currentVersion = version;
+          setVersions((prev) => [...prev.slice(0, currentVersion), data.text]);
         } else if (data.revision === revision) {
           const time = (performance.now() - startTime.current) / 1000;
           setElapsed(time);
-          setReading(data);
+          const end = transcript.length,
+            currentVersion = version;
           setPoints((prev) => [
             ...prev,
             {
               time,
+              end,
+              version: currentVersion,
+              reading: data,
               short: data.short.probabilities,
               long: data.long.probabilities,
             },
@@ -102,5 +127,5 @@ export function useDictation() {
       },
     );
   }
-  return { phase, message, text, reading, points, elapsed, start };
+  return { phase, message, versions, points, elapsed, start };
 }

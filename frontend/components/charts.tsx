@@ -19,10 +19,9 @@ type Props = {
   live: boolean;
   seek: (i: number) => void;
 };
-function ribbon(values: number[], y: number) {
-  const width = 100 / Math.max(1, values.length - 1);
+function ribbon(values: number[], positions: number[], y: number) {
   const side = (sign: number) =>
-    values.map((n, i) => [width * i, y + sign * 7 * n]);
+    values.map((n, i) => [positions[i], y + sign * 7 * n]);
   const top = side(-1),
     bottom = side(1).reverse();
   function curve(coords: number[][]) {
@@ -39,9 +38,9 @@ function ribbon(values: number[], y: number) {
 }
 // Break exact ties using the last reading where the two emotions differed.
 // This retains the previous order even after switching chart views.
-function ranked(points: Point[], window: "short" | "long") {
+function ranked(points: Point[], window: "short" | "long", index: number) {
   return [...emotions].sort((a, b) => {
-    for (let i = points.length - 1; i >= 0; i--) {
+    for (let i = index; i >= 0; i--) {
       const probabilities = points[i][window];
       const delta = probabilities[b] - probabilities[a];
       if (delta !== 0) return delta;
@@ -64,33 +63,33 @@ export const Charts = memo(function Charts({
   const order = useMemo(
     () =>
       live && lines
-        ? { short: ranked(points, "short"), long: ranked(points, "long") }
+        ? {
+            short: ranked(points, "short", index),
+            long: ranked(points, "long", index),
+          }
         : { short: emotions, long: emotions },
-    [points, live, lines],
+    [points, live, lines, index],
   );
-  const series = live && !lines ? points.slice(-30) : points;
-  const current = live ? series.at(-1) : series[index];
+  const current = points[index];
   const max = live ? Math.max(5, Math.ceil(elapsed)) : last;
-  const x = (p: Point, i: number) =>
-    lines
-      ? (p.time / max) * 100
-      : series.length === 1
-        ? 100
-        : (i / (series.length - 1)) * 100;
-  const position = current ? x(current, live ? series.length - 1 : index) : 0;
+  const positions = useMemo(
+    () => points.map((p) => (100 * p.time) / max),
+    [points, max],
+  );
   const steps = live ? 4 : last;
   function scrub(event: PointerEvent<HTMLDivElement>) {
-    if (live) return;
+    if (!points.length) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    seek(
-      Math.max(
-        0,
-        Math.min(
-          last,
-          Math.round((last * (event.clientX - rect.left)) / rect.width),
-        ),
-      ),
-    );
+    const target = ((event.clientX - rect.left) / rect.width) * max;
+    // Snap to actual Jev readings, including irregularly spaced updates.
+    let lo = 0,
+      hi = points.length - 1;
+    while (lo < hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      if (target < (points[mid].time + points[mid + 1].time) / 2) hi = mid;
+      else lo = mid + 1;
+    }
+    seek(lo);
   }
   return (
     <Tabs value={view} onValueChange={setView} className="panel charts">
@@ -118,7 +117,7 @@ export const Charts = memo(function Charts({
               <div
                 className={lines ? "graph series" : "graph ribbons"}
                 onPointerDown={(event) => {
-                  if (!live) {
+                  if (points.length) {
                     event.currentTarget.setPointerCapture(event.pointerId);
                     scrub(event);
                   }
@@ -131,7 +130,7 @@ export const Charts = memo(function Charts({
                 aria-label={
                   w +
                   " term probabilities by " +
-                  (live ? (lines ? "elapsed second" : "reading") : "moment")
+                  (live ? "elapsed second" : "moment")
                 }
               >
                 {lines &&
@@ -144,21 +143,23 @@ export const Charts = memo(function Charts({
                       <span>{v}%</span>
                     </div>
                   ))}
-                {(lines || !live) &&
-                  Array.from({ length: steps + 1 }, (_, i) => {
-                    const t = live ? Math.round((max * i) / steps) : i;
-                    return (
-                      <span
-                        className="tick"
-                        key={i}
-                        style={{ left: (t / max) * 100 + "%" }}
-                      >
-                        {live ? t + "s" : number(i + 1)}
-                      </span>
-                    );
-                  })}
+                {Array.from({ length: steps + 1 }, (_, i) => {
+                  const t = live ? Math.round((max * i) / steps) : i;
+                  return (
+                    <span
+                      className="tick"
+                      key={i}
+                      style={{ left: (t / max) * 100 + "%" }}
+                    >
+                      {live ? t + "s" : number(i + 1)}
+                    </span>
+                  );
+                })}
                 {current && (
-                  <div className="playhead" style={{ left: position + "%" }} />
+                  <div
+                    className="playhead"
+                    style={{ left: positions[index] + "%" }}
+                  />
                 )}
                 <svg
                   viewBox="0 0 100 100"
@@ -168,15 +169,16 @@ export const Charts = memo(function Charts({
                   {emotions.map((e, i) => {
                     const lane = ((i + 0.5) * 100) / 6;
                     const color = colors[e];
-                    const values = series.map((p) => p[w][e]);
+                    const values = points.map((p) => p[w][e]);
                     const dim = focus && focus !== e;
                     return (
                       <g key={e} opacity={dim ? 0.1 : 1}>
                         {lines ? (
                           <polyline
-                            points={series
+                            points={points
                               .map(
-                                (p, j) => x(p, j) + "," + (1 - values[j]) * 100,
+                                (_, j) =>
+                                  positions[j] + "," + (1 - values[j]) * 100,
                               )
                               .join(" ")}
                             stroke={color}
@@ -195,7 +197,10 @@ export const Charts = memo(function Charts({
                               vectorEffect="non-scaling-stroke"
                             />
                             {values.length > 1 && (
-                              <path d={ribbon(values, lane)} fill={color} />
+                              <path
+                                d={ribbon(values, positions, lane)}
+                                fill={color}
+                              />
                             )}
                           </>
                         )}
@@ -209,7 +214,7 @@ export const Charts = memo(function Charts({
                       <i
                         key={e}
                         style={{
-                          left: position + "%",
+                          left: positions[index] + "%",
                           top:
                             (lines
                               ? (1 - current[w][e]) * 100
