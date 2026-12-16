@@ -6,12 +6,12 @@ for (const width of [1280, 390, 320]) {
     await page.goto(url);
     await page.waitForSelector(".ready");
     await expect(page.locator("strong")).toHaveText([
-      "0.05",
-      "1.75",
-      "2.71",
-      "2.38",
-      "1.59",
-      "2.27",
+      "9%",
+      "87%",
+      "99%",
+      "99%",
+      "93%",
+      "99%",
     ]);
     await expect(page.locator("rect").first()).toHaveAttribute(
       "style",
@@ -41,12 +41,12 @@ for (const width of [1280, 390, 320]) {
     await expect(page.locator("#number")).toHaveText("02 / 07");
     await page.locator("#lines button").nth(2).click();
     await expect(page.locator("strong")).toHaveText([
-      "0.12",
-      "0.10",
-      "0.02",
-      "2.63",
-      "0.08",
-      "0.00",
+      "8%",
+      "15%",
+      "7%",
+      "99%",
+      "12%",
+      "4%",
     ]);
     expect(
       await page.evaluate(() => document.body.scrollWidth <= innerWidth),

@@ -1,0 +1,170 @@
+{
+  "questions": {
+    "joy": "Does the speaker express joy anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone.",
+    "frustration": "Does the speaker express frustration anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone.",
+    "relief": "Does the speaker express relief anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone."
+  },
+  "frames": [
+    {
+      "line": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened.",
+      "short": {
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened.",
+        "model": "jev-1.14.0",
+        "latency_ms": 229.8,
+        "probabilities": {
+          "joy": 0.02,
+          "frustration": 0.99,
+          "relief": 0.02
+        }
+      },
+      "long": {
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened.",
+        "model": "jev-1.14.0",
+        "latency_ms": 229.8,
+        "probabilities": {
+          "joy": 0.02,
+          "frustration": 0.99,
+          "relief": 0.02
+        }
+      }
+    },
+    {
+      "line": "Anyway, changing topics, I went to the park this afternoon.",
+      "short": {
+        "state": "morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon.",
+        "model": "jev-1.14.0",
+        "latency_ms": 65.79,
+        "probabilities": {
+          "joy": 0.17,
+          "frustration": 0.96,
+          "relief": 0.07
+        }
+      },
+      "long": {
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon.",
+        "model": "jev-1.14.0",
+        "latency_ms": 115.48,
+        "probabilities": {
+          "joy": 0.12,
+          "frustration": 0.99,
+          "relief": 0.03
+        }
+      }
+    },
+    {
+      "line": "The path runs along the river past the boat ramp.",
+      "short": {
+        "state": "Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp.",
+        "model": "jev-1.14.0",
+        "latency_ms": 71.06,
+        "probabilities": {
+          "joy": 0.15,
+          "frustration": 0.08,
+          "relief": 0.07
+        }
+      },
+      "long": {
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp.",
+        "model": "jev-1.14.0",
+        "latency_ms": 73.5,
+        "probabilities": {
+          "joy": 0.12,
+          "frustration": 0.99,
+          "relief": 0.04
+        }
+      }
+    },
+    {
+      "line": "I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
+      "short": {
+        "state": "I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
+        "model": "jev-1.14.0",
+        "latency_ms": 67.06,
+        "probabilities": {
+          "joy": 0.06,
+          "frustration": 0.03,
+          "relief": 0.04
+        }
+      },
+      "long": {
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
+        "model": "jev-1.14.0",
+        "latency_ms": 76.21,
+        "probabilities": {
+          "joy": 0.12,
+          "frustration": 0.99,
+          "relief": 0.05
+        }
+      }
+    },
+    {
+      "line": "My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
+      "short": {
+        "state": "tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
+        "model": "jev-1.14.0",
+        "latency_ms": 85.04,
+        "probabilities": {
+          "joy": 0.87,
+          "frustration": 0.09,
+          "relief": 0.99
+        }
+      },
+      "long": {
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
+        "model": "jev-1.14.0",
+        "latency_ms": 132.62,
+        "probabilities": {
+          "joy": 0.93,
+          "frustration": 0.99,
+          "relief": 0.99
+        }
+      }
+    },
+    {
+      "line": "He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
+      "short": {
+        "state": "He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
+        "model": "jev-1.14.0",
+        "latency_ms": 65.78,
+        "probabilities": {
+          "joy": 0.99,
+          "frustration": 0.03,
+          "relief": 0.84
+        }
+      },
+      "long": {
+        "state": "what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again. He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
+        "model": "jev-1.14.0",
+        "latency_ms": 77.67,
+        "probabilities": {
+          "joy": 0.99,
+          "frustration": 0.24,
+          "relief": 0.99
+        }
+      }
+    },
+    {
+      "line": "We've made plans for Sunday lunch.",
+      "short": {
+        "state": "I'm so happy to hear his voice again. We both laughed until we cried. We've made plans for Sunday lunch.",
+        "model": "jev-1.14.0",
+        "latency_ms": 76.25,
+        "probabilities": {
+          "joy": 0.99,
+          "frustration": 0.02,
+          "relief": 0.61
+        }
+      },
+      "long": {
+        "state": "went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again. He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried. We've made plans for Sunday lunch.",
+        "model": "jev-1.14.0",
+        "latency_ms": 79.22,
+        "probabilities": {
+          "joy": 0.99,
+          "frustration": 0.05,
+          "relief": 0.99
+        }
+      }
+    }
+  ]
+}

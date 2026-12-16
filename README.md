@@ -1,5 +1,19 @@
 # Undertone
 
+## Live dictation
+
+Set OPENAI_API_KEY and TYPESAFE_API_KEY in the ignored .env file. Build the frontend once and start the local server from the repository root.
+
+```sh
+cd frontend && npm ci && npm run build && cd ..
+uv run --locked python live.py
+```
+
+Open [Undertone](http://127.0.0.1:8765/), click **Start dictation**, allow microphone access, speak and click **Stop dictation** to finalize. Starting again clears the previous session. The local app keeps dictation in memory and does not save audio or transcripts to disk. Live requests use paid APIs. The app sends microphone audio to OpenAI [gpt-live-transcribe](https://developers.openai.com/api/docs/guides/realtime-transcription/) and up to 80 recent transcript words to TypeSafe. Keys stay on the local server.
+
+The browser uses Jev [Noul](https://docs.typesafe.ai/primitives/noul) for joy, frustration and relief. A percentage answers whether that emotion appears anywhere in the excerpt. The three percentages can all be high. The first 20 words share one request. After that, distinct windows run concurrently. Readings are coalesced during speech and the final transcript replaces provisional text. Live ribbons show up to 30 readings in order, with the latest at the right. Inspect shows the latest classified text, which may trail live dictation. Run `uv run python presence.py` to print a fresh scripted probability replay.
+
+
 How soon can we display an emotion expressed in words without constantly changing our minds?
 
 ## Replay the first experiment
@@ -74,4 +88,4 @@ The longer score can preserve a single vivid event. It is neither a moving avera
 
 From `frontend/`, run `npm ci` and `npm run build`. Open `dist/index.html` directly in a browser. The standalone page embeds the scripted recording and fonts. No server or API key is needed. For development, use `npm run dev`. After building, run `npx playwright install chromium --only-shell` and `npm test` to verify the standalone file.
 
-The page opens at moment 05. Use the circular arrow to replay from the start, select a transcript line or scrub either chart. Inspect shows both exact excerpts and their Jev outputs. Ribbon thickness encodes raw intensity in fixed lanes. Each numbered moment is a recorded observation. The curves between them and playback timing are illustrative.
+The page opens at moment 05. Use the circular arrow to replay from the start, select a transcript line or scrub either chart. Inspect shows both exact excerpts and their Jev outputs. Ribbon thickness shows Jev’s independent yes probability for each emotion. The browser uses samples/presence.json. The earlier CLI experiments use intensity scores. Each numbered moment is a recorded observation. The curves between them and playback timing are illustrative.
