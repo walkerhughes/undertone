@@ -54,3 +54,18 @@ uv run --locked ruff check
 uv run --locked ruff format --check
 uv run --locked python -m unittest -v
 ```
+
+## Two rolling windows
+
+Replay a topic change offline or type your own lines with a TypeSafe key.
+
+```sh
+uv run --locked python windows.py --replay samples/windows.json
+uv run --locked python windows.py --type
+```
+
+Press Enter to score each line. A blank line quits. Typed mode sends the trailing 20 and 80 whitespace-separated words to TypeSafe and saves no transcript on disk. Each distinct window gets its own request with three independent Score questions. Until word 21 the windows share one answer. To repeat the scripted experiment live, run `uv run --locked python windows.py --demo` (13 requests).
+
+Both scores describe the whole excerpt. In this run the first 20 words described a cancelled train. After 20 words about a park, frustration measured 0.12 over the last 20 words and 2.63 over all 40 available words. After 58 new words, the longer excerpt still scored 2.38 for frustration alongside 2.27 for relief. Once most of the train story left the window, frustration dropped to 0.30.
+
+The longer score can preserve a single vivid event. It is neither a moving average nor evidence that frustration colors the current sentence. The two windows can cut through sentences and change abruptly as words drop out. This single scripted replay does not establish an optimal window length.

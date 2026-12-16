@@ -1,0 +1,869 @@
+{
+  "questions": {
+    "joy": {
+      "type": "score",
+      "instructions": "How strongly does the speaker express joy across this entire excerpt? Consider both intensity and how much of the excerpt expresses it. Exclude emotions attributed to others.",
+      "criteria": [
+        "No evidence of joy",
+        "Faint or indirect hint of joy",
+        "Clear expression of joy",
+        "Strong, emphatic expression of joy"
+      ]
+    },
+    "frustration": {
+      "type": "score",
+      "instructions": "How strongly does the speaker express frustration across this entire excerpt? Consider both intensity and how much of the excerpt expresses it. Exclude emotions attributed to others.",
+      "criteria": [
+        "No evidence of frustration",
+        "Faint or indirect hint of frustration",
+        "Clear expression of frustration",
+        "Strong, emphatic expression of frustration"
+      ]
+    },
+    "relief": {
+      "type": "score",
+      "instructions": "How strongly does the speaker express relief across this entire excerpt? Consider both intensity and how much of the excerpt expresses it. Exclude emotions attributed to others.",
+      "criteria": [
+        "No evidence of relief",
+        "Faint or indirect hint of relief",
+        "Clear expression of relief",
+        "Strong, emphatic expression of relief"
+      ]
+    }
+  },
+  "frames": [
+    {
+      "line": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened.",
+      "short": {
+        "model": "jev-1.14.0",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened.",
+        "latency_ms": 158.42,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 2.99,
+            "confidence": 0.99,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.01,
+              "3": 0.99
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          }
+        }
+      },
+      "long": {
+        "model": "jev-1.14.0",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened.",
+        "latency_ms": 158.42,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 2.99,
+            "confidence": 0.99,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.01,
+              "3": 0.99
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "line": "Anyway, changing topics, I went to the park this afternoon.",
+      "short": {
+        "model": "jev-1.14.0",
+        "state": "morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon.",
+        "latency_ms": 74.47,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 0.1,
+            "confidence": 0.9,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.9,
+              "1": 0.1,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 1.83,
+            "confidence": 0.83,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.17,
+              "2": 0.83,
+              "3": 0.0
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 0.03,
+            "confidence": 0.97,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 0.97,
+              "1": 0.03,
+              "2": 0.0,
+              "3": 0.0
+            }
+          }
+        }
+      },
+      "long": {
+        "model": "jev-1.14.0",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon.",
+        "latency_ms": 72.31,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 0.08,
+            "confidence": 0.92,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.92,
+              "1": 0.08,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 2.75,
+            "confidence": 0.76,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.24,
+              "3": 0.76
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "line": "The path runs along the river past the boat ramp.",
+      "short": {
+        "model": "jev-1.14.0",
+        "state": "Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp.",
+        "latency_ms": 69.38,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 0.1,
+            "confidence": 0.9,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.9,
+              "1": 0.1,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 0.12,
+            "confidence": 0.88,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.88,
+              "1": 0.12,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 0.02,
+            "confidence": 0.99,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01,
+              "2": 0.0,
+              "3": 0.0
+            }
+          }
+        }
+      },
+      "long": {
+        "model": "jev-1.14.0",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp.",
+        "latency_ms": 70.12,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 0.08,
+            "confidence": 0.92,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.92,
+              "1": 0.08,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 2.63,
+            "confidence": 0.63,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.37,
+              "3": 0.63
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "line": "I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
+      "short": {
+        "model": "jev-1.14.0",
+        "state": "I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
+        "latency_ms": 76.28,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 0.01,
+            "confidence": 0.99,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          }
+        }
+      },
+      "long": {
+        "model": "jev-1.14.0",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
+        "latency_ms": 62.07,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 0.09,
+            "confidence": 0.91,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.91,
+              "1": 0.09,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 2.52,
+            "confidence": 0.53,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.47,
+              "3": 0.53
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 0.02,
+            "confidence": 0.98,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 0.98,
+              "1": 0.02,
+              "2": 0.0,
+              "3": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "line": "My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
+      "short": {
+        "model": "jev-1.14.0",
+        "state": "tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
+        "latency_ms": 66.65,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 1.75,
+            "confidence": 0.66,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.02,
+              "1": 0.25,
+              "2": 0.68,
+              "3": 0.05
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 0.05,
+            "confidence": 0.96,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.96,
+              "1": 0.04,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 2.71,
+            "confidence": 0.72,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.28,
+              "3": 0.72
+            }
+          }
+        }
+      },
+      "long": {
+        "model": "jev-1.14.0",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
+        "latency_ms": 66.71,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 1.59,
+            "confidence": 0.56,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.02,
+              "1": 0.39,
+              "2": 0.58,
+              "3": 0.01
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 2.38,
+            "confidence": 0.6,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.01,
+              "2": 0.6,
+              "3": 0.39
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 2.27,
+            "confidence": 0.71,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.01,
+              "2": 0.71,
+              "3": 0.28
+            }
+          }
+        }
+      }
+    },
+    {
+      "line": "He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
+      "short": {
+        "model": "jev-1.14.0",
+        "state": "He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
+        "latency_ms": 378.65,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 2.91,
+            "confidence": 0.92,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.08,
+              "3": 0.92
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 2.06,
+            "confidence": 0.37,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 0.04,
+              "1": 0.21,
+              "2": 0.41,
+              "3": 0.34
+            }
+          }
+        }
+      },
+      "long": {
+        "model": "jev-1.14.0",
+        "state": "what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again. He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
+        "latency_ms": 79.3,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 2.8,
+            "confidence": 0.81,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.02,
+              "2": 0.15,
+              "3": 0.83
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 0.3,
+            "confidence": 0.71,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.71,
+              "1": 0.29,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 2.81,
+            "confidence": 0.82,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.18,
+              "3": 0.82
+            }
+          }
+        }
+      }
+    },
+    {
+      "line": "We've made plans for Sunday lunch.",
+      "short": {
+        "model": "jev-1.14.0",
+        "state": "I'm so happy to hear his voice again. We both laughed until we cried. We've made plans for Sunday lunch.",
+        "latency_ms": 86.8,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 2.91,
+            "confidence": 0.92,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.08,
+              "3": 0.92
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 0.0,
+            "confidence": 1.0,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 1.0,
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 1.21,
+            "confidence": 0.45,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 0.17,
+              "1": 0.51,
+              "2": 0.26,
+              "3": 0.06
+            }
+          }
+        }
+      },
+      "long": {
+        "model": "jev-1.14.0",
+        "state": "went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again. He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried. We've made plans for Sunday lunch.",
+        "latency_ms": 67.99,
+        "answers": {
+          "joy": {
+            "type": "score",
+            "score": 2.74,
+            "confidence": 0.75,
+            "legend": {
+              "0": "No evidence of joy",
+              "1": "Faint or indirect hint of joy",
+              "2": "Clear expression of joy",
+              "3": "Strong, emphatic expression of joy"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.02,
+              "2": 0.21,
+              "3": 0.77
+            }
+          },
+          "frustration": {
+            "type": "score",
+            "score": 0.01,
+            "confidence": 0.99,
+            "legend": {
+              "0": "No evidence of frustration",
+              "1": "Faint or indirect hint of frustration",
+              "2": "Clear expression of frustration",
+              "3": "Strong, emphatic expression of frustration"
+            },
+            "probabilities": {
+              "0": 0.99,
+              "1": 0.01,
+              "2": 0.0,
+              "3": 0.0
+            }
+          },
+          "relief": {
+            "type": "score",
+            "score": 2.69,
+            "confidence": 0.7,
+            "legend": {
+              "0": "No evidence of relief",
+              "1": "Faint or indirect hint of relief",
+              "2": "Clear expression of relief",
+              "3": "Strong, emphatic expression of relief"
+            },
+            "probabilities": {
+              "0": 0.0,
+              "1": 0.0,
+              "2": 0.3,
+              "3": 0.7
+            }
+          }
+        }
+      }
+    }
+  ]
+}
