@@ -17,12 +17,12 @@ import { useDictation } from "./use-dictation";
 import "./style.css";
 
 function microphoneLabel({
-  local,
+  available,
   phase,
   recording,
   points,
 }: ReturnType<typeof useDictation>) {
-  if (!local) return "Open dictation";
+  if (!available) return "Open dictation";
   if (phase === "connecting") return "Cancel";
   if (recording) return "Stop dictation";
   return points.length ? "New dictation" : "Start dictation";
@@ -33,11 +33,11 @@ function App() {
   );
   const player = useReplay();
   const session = useDictation();
-  const { phase, recording, local } = session;
+  const { phase, recording, available } = session;
   const live = view === "dictation";
-  const micHint = local
-    ? "Audio to OpenAI · Transcript to TypeSafe"
-    : "Start the local server with uv run python -m src.server";
+  const micHint = available
+    ? "60s max · Audio to OpenAI · Transcript to TypeSafe"
+    : "Open the local dictation app";
   const points = live ? session.points : demo;
   const { index, seek } = live ? session : player;
   const counter = live

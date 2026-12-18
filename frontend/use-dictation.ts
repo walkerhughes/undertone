@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from "react";
-import { dictate, serverHost, type CapturePhase, type Update } from "./mic";
+import { dictate, hosted, type CapturePhase, type Update } from "./mic";
 import type { Snapshot } from "./session";
 
 type Transcript = { revision: number; versions: string[]; points: Snapshot[] };
@@ -46,7 +46,7 @@ export function useDictation() {
   const [selected, seek] = useState<number | null>(null);
   const stop = useRef<(() => void) | undefined>(undefined);
   const started = useRef(0);
-  const local = location.host === serverHost;
+  const available = hosted || location.hostname === "127.0.0.1";
   const recording = phase === "listening" || phase === "stopping";
   const index = selected ?? points.length - 1;
 
@@ -60,7 +60,7 @@ export function useDictation() {
   }, [phase]);
 
   function toggle() {
-    if (!local) return location.assign("http://" + serverHost + "/#dictation");
+    if (!available) return location.assign("http://127.0.0.1:5173/#dictation");
     if (stop.current) return stop.current();
     dispatch("reset");
     setElapsed(0);
@@ -88,7 +88,7 @@ export function useDictation() {
     index,
     seek,
     recording,
-    local,
+    available,
     toggle,
     stop: () => stop.current?.(),
   };

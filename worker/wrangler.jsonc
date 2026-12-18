@@ -1,0 +1,16 @@
+{
+  "name": "undertone-local",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "vars": { "APP_ORIGIN": "http://127.0.0.1:5173" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "SESSIONS", "class_name": "Dictation" },
+      { "name": "LIMITS", "class_name": "Limits" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Dictation"] },
+    { "tag": "v2", "new_sqlite_classes": ["Limits"] },
+  ],
+}

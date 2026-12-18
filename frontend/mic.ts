@@ -1,6 +1,12 @@
 import type { Reading } from "./session";
 
-export const serverHost = "127.0.0.1:8765";
+const endpoint = import.meta.env.VITE_LIVE_URL;
+export const hosted = Boolean(endpoint);
+const liveUrl =
+  endpoint ||
+  (location.port === "5173"
+    ? "ws://127.0.0.1:8787/live"
+    : "ws://127.0.0.1:8765/live");
 export type CapturePhase = "connecting" | "listening" | "stopping" | "finished";
 export type Update =
   { text: string; revision: number } | (Reading & { revision: number });
@@ -27,7 +33,7 @@ export function dictate(
   onPhase: (phase: CapturePhase, message: string) => void,
   onUpdate: (update: Update) => void,
 ) {
-  const socket = new WebSocket("ws://" + serverHost + "/live");
+  const socket = new WebSocket(liveUrl);
   let phase: CapturePhase = "connecting";
   onPhase(phase, "Allow microphone access to begin.");
   let context: AudioContext | undefined;
@@ -101,12 +107,12 @@ export function dictate(
       .connect(node)
       .connect(audio.destination);
     input.getAudioTracks()[0].onended = stop;
-    transition("listening", "Listening…");
+    transition("listening", "Listening… · 60s max");
+    timer = window.setTimeout(stop, 60_000);
   }
 
   window.addEventListener("pagehide", leave);
-  socket.onclose = () =>
-    close("Disconnected. Check the local server and try again.");
+  socket.onclose = () => close("Disconnected. Please try again.");
   socket.onmessage = async (event) => {
     if (phase === "finished") return;
     const data = JSON.parse(event.data);

@@ -384,6 +384,35 @@ test("cancel while connecting, then retry after a server error", async ({
   await expect(page.getByRole("status")).toHaveText("Cancelled");
 });
 
+if (process.env.VITE_LIVE_URL) {
+  test("hosted access reports rate limits before microphone setup", async ({
+    page,
+  }) => {
+    const origin = "https://undertone.example";
+    await page.setViewportSize({ width: 320, height: 820 });
+    await page.route(origin + "/", (route) =>
+      route.fulfill({
+        path: "dist/hosted/index.html",
+        contentType: "text/html",
+      }),
+    );
+    const endpoint = new URL(process.env.VITE_LIVE_URL);
+    expect(endpoint.protocol).toBe("wss:");
+    expect(endpoint.pathname).toBe("/live");
+    await page.routeWebSocket(endpoint.href, (socket) => {
+      socket.send(JSON.stringify({ error: "Session limit reached." }));
+    });
+    await page.goto(origin);
+    await page.getByRole("button", { name: "Live Dictation" }).click();
+    const start = page.getByRole("button", { name: "Start dictation" });
+    await expect(start).toBeEnabled();
+    await expect(page.getByLabel("Access code")).toHaveCount(0);
+    expect(await page.evaluate(() => document.body.scrollWidth)).toBe(320);
+    await start.click();
+    await expect(page.getByRole("status")).toHaveText("Session limit reached.");
+  });
+}
+
 test("live words stay grey until Jev scores the matching revision", async ({
   page,
 }) => {

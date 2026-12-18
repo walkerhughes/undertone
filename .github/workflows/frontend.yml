@@ -1,0 +1,57 @@
+name: Frontend
+on:
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - 'samples/presence.json'
+      - '.github/workflows/frontend.yml'
+  push:
+    branches: [deploy]
+    paths:
+      - 'frontend/**'
+      - '!frontend/**/*.spec.js'
+      - '!frontend/**/*.md'
+      - '!frontend/.gitignore'
+      - 'samples/presence.json'
+      - '.github/workflows/frontend.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    concurrency: frontend-${{ github.ref }}
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run build && npm test
+      - name: Build and verify hosted app
+        env:
+          VITE_LIVE_URL: ${{ vars.VITE_LIVE_URL || 'wss://undertone.example/live' }}
+        run: |
+          npm run build -- --outDir dist/hosted
+          npx playwright test --grep "hosted access"
+      - name: Publish tested static files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/deploy'
+        env:
+          VITE_LIVE_URL: ${{ vars.VITE_LIVE_URL }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -eu
+          : "${VERCEL_ORG_ID:?}" "${VERCEL_PROJECT_ID:?}" "${VERCEL_TOKEN:?}" "${VITE_LIVE_URL:?}"
+          mkdir -p .vercel/output/static
+          cp dist/hosted/index.html .vercel/output/static/
+          echo '{"version":3,"routes":[{"src":"/","dest":"/index.html","headers":{"X-Frame-Options":"DENY"}}]}' > .vercel/output/config.json
+          npx --yes vercel@69.2.0 deploy --prebuilt --prod --yes --token="$VERCEL_TOKEN"

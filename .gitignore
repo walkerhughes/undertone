@@ -6,3 +6,9 @@ __pycache__/
 .ruff_cache/
 runs/
 .DS_Store
+
+node_modules/
+.alchemy/
+.wrangler/
+.dev.vars*
+.vercel/
