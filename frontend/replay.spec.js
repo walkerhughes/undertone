@@ -5,7 +5,10 @@ for (const width of [1280, 390, 320]) {
     await page.setViewportSize({ width, height: 820 });
     await page.goto(url);
     await expect(page.locator("header h1")).toHaveText(
-      "Real-time topic modeling in live conversation",
+      "OpenAI’s Realtime API transcribes your conversation, and Jev labels the emotions present over time.",
+    );
+    await expect(page.locator(".title-row p")).toHaveText(
+      "Click to see it in action!",
     );
     await expect(page.locator(".title-row p")).toHaveCSS("font-weight", "400");
     await expect(page.locator(".transcript h2")).toHaveText("Transcript");
@@ -53,7 +56,7 @@ test("replay synchronizes words, readings and both chart styles", async ({
   await page.clock.install();
   await page.goto(url);
   const transcript = await page.locator("#speech").textContent();
-  await page.click("#play");
+  await expect(page.locator("#play")).toHaveAccessibleName("Pause");
   await page.clock.fastForward(2000);
   await page.click("#play");
   const word = page.locator("#speech mark");
@@ -75,6 +78,12 @@ test("replay synchronizes words, readings and both chart styles", async ({
   await page.clock.fastForward(65000);
   await expect(page.locator("[data-future]")).toHaveCount(0);
   await expect(page.locator("#play")).toHaveAccessibleName("Play");
+  await page.reload();
+  await expect(page.locator("#play")).toHaveAccessibleName("Pause");
+  await page.clock.fastForward(1200);
+  await expect(word).toHaveText(/^\S+$/);
+  await expect(page.locator("[data-future]")).toBeVisible();
+  await expect(page.locator(".counter")).toHaveText(/^00:01/);
 });
 test("dictate, rewind, replay and revisit the example without losing the transcript", async ({
   browserName,

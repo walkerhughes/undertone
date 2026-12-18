@@ -15,8 +15,8 @@ export function useReplay({ points, words }: Transcript) {
   // A selected reading shows the exact Jev prefix. A time cursor follows
   // incoming words independently of the most recent classification.
   const [selected, select] = useState<number | null>(null);
-  const [cursor, setCursor] = useState<number | null>(null);
-  const [playing, setPlaying] = useState(false);
+  const [cursor, setCursor] = useState<number | null>(0);
+  const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState("1");
   const duration = Math.max(points.at(-1)?.time ?? 0, words.at(-1)?.time ?? 0);
   const time =

@@ -1,335 +1,513 @@
 {
+  "timing": "Estimated word times based on the original recording duration",
   "versions": [
-    "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See how the two charts change? Now press Start dictation and try it yourself."
+    "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. \n\nI don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in an hour!\n\nHappy chatting!"
   ],
   "words": [
     {
-      "time": 0.39,
-      "end": 3,
-      "version": 0
+      "end": 8,
+      "version": 0,
+      "time": 0.4981
     },
     {
-      "time": 0.78,
-      "end": 11,
-      "version": 0
+      "end": 12,
+      "version": 0,
+      "time": 1.2497
     },
     {
-      "time": 1.17,
-      "end": 14,
-      "version": 0
-    },
-    {
-      "time": 1.56,
       "end": 20,
-      "version": 0
+      "version": 0,
+      "time": 1.7151
     },
     {
-      "time": 1.95,
-      "end": 25,
-      "version": 0
+      "end": 23,
+      "version": 0,
+      "time": 2.0172
     },
     {
-      "time": 2.34,
-      "end": 33,
-      "version": 0
+      "end": 29,
+      "version": 0,
+      "time": 2.4172
     },
     {
-      "time": 2.73,
-      "end": 38,
-      "version": 0
+      "end": 34,
+      "version": 0,
+      "time": 2.7846
     },
     {
-      "time": 3.12,
       "end": 43,
-      "version": 0
+      "version": 0,
+      "time": 3.2827
     },
     {
-      "time": 3.51,
-      "end": 45,
-      "version": 0
+      "end": 48,
+      "version": 0,
+      "time": 4.067
     },
     {
-      "time": 3.9,
-      "end": 49,
-      "version": 0
+      "end": 53,
+      "version": 0,
+      "time": 4.4344
     },
     {
-      "time": 4.29,
-      "end": 57,
-      "version": 0
+      "end": 58,
+      "version": 0,
+      "time": 4.8017
     },
     {
-      "time": 4.68,
-      "end": 63,
-      "version": 0
+      "end": 69,
+      "version": 0,
+      "time": 5.3652
     },
     {
-      "time": 5.07,
-      "end": 71,
-      "version": 0
+      "end": 72,
+      "version": 0,
+      "time": 5.6672
     },
     {
-      "time": 5.46,
-      "end": 74,
-      "version": 0
+      "end": 78,
+      "version": 0,
+      "time": 6.0673
     },
     {
-      "time": 5.85,
-      "end": 80,
-      "version": 0
+      "end": 81,
+      "version": 0,
+      "time": 6.3693
     },
     {
-      "time": 6.24,
-      "end": 85,
-      "version": 0
+      "end": 84,
+      "version": 0,
+      "time": 6.6713
     },
     {
-      "time": 6.63,
-      "end": 87,
-      "version": 0
+      "end": 90,
+      "version": 0,
+      "time": 7.0713
     },
     {
-      "time": 7.02,
-      "end": 91,
-      "version": 0
+      "end": 100,
+      "version": 0,
+      "time": 7.6021
     },
     {
-      "time": 7.41,
-      "end": 95,
-      "version": 0
+      "end": 114,
+      "version": 0,
+      "time": 8.2636
     },
     {
-      "time": 7.8,
-      "end": 101,
-      "version": 0
+      "end": 118,
+      "version": 0,
+      "time": 8.7899
     },
     {
-      "time": 8.19,
-      "end": 107,
-      "version": 0
+      "end": 127,
+      "version": 0,
+      "time": 9.2879
     },
     {
-      "time": 8.58,
-      "end": 115,
-      "version": 0
-    },
-    {
-      "time": 8.97,
-      "end": 119,
-      "version": 0
-    },
-    {
-      "time": 9.36,
-      "end": 124,
-      "version": 0
-    },
-    {
-      "time": 9.75,
-      "end": 126,
-      "version": 0
-    },
-    {
-      "time": 10.14,
       "end": 134,
-      "version": 0
+      "version": 0,
+      "time": 9.7207
     },
     {
-      "time": 10.53,
-      "end": 137,
-      "version": 0
-    },
-    {
-      "time": 10.92,
       "end": 139,
-      "version": 0
+      "version": 0,
+      "time": 10.0881
     },
     {
-      "time": 11.31,
-      "end": 146,
-      "version": 0
+      "end": 143,
+      "version": 0,
+      "time": 10.4227
     },
     {
-      "time": 11.7,
-      "end": 153,
-      "version": 0
+      "end": 148,
+      "version": 0,
+      "time": 10.7901
     },
     {
-      "time": 12.09,
-      "end": 165,
-      "version": 0
+      "end": 151,
+      "version": 0,
+      "time": 11.0921
     },
     {
-      "time": 12.48,
-      "end": 168,
-      "version": 0
+      "end": 156,
+      "version": 0,
+      "time": 11.4595
     },
     {
-      "time": 12.87,
-      "end": 174,
-      "version": 0
+      "end": 159,
+      "version": 0,
+      "time": 11.7615
     },
     {
-      "time": 13.26,
-      "end": 178,
-      "version": 0
+      "end": 162,
+      "version": 0,
+      "time": 12.0635
     },
     {
-      "time": 13.65,
-      "end": 182,
-      "version": 0
+      "end": 167,
+      "version": 0,
+      "time": 12.4309
     },
     {
-      "time": 14.04,
-      "end": 192,
-      "version": 0
+      "end": 173,
+      "version": 0,
+      "time": 12.8309
     },
     {
-      "time": 14.43,
-      "end": 198,
-      "version": 0
+      "end": 179,
+      "version": 0,
+      "time": 13.6479
     },
     {
-      "time": 14.82,
-      "end": 207,
-      "version": 0
+      "end": 183,
+      "version": 0,
+      "time": 13.9826
     },
     {
-      "time": 15.21,
-      "end": 212,
-      "version": 0
+      "end": 189,
+      "version": 0,
+      "time": 14.3827
     },
     {
-      "time": 15.6,
-      "end": 221,
-      "version": 0
+      "end": 199,
+      "version": 0,
+      "time": 14.9135
     },
     {
-      "time": 15.99,
-      "end": 225,
-      "version": 0
+      "end": 206,
+      "version": 0,
+      "time": 15.3462
     },
     {
-      "time": 16.38,
-      "end": 234,
-      "version": 0
+      "end": 210,
+      "version": 0,
+      "time": 15.6809
     },
     {
-      "time": 16.77,
-      "end": 238,
-      "version": 0
+      "end": 214,
+      "version": 0,
+      "time": 16.0156
     },
     {
-      "time": 17.16,
-      "end": 244,
-      "version": 0
+      "end": 224,
+      "version": 0,
+      "time": 16.5463
     },
     {
-      "time": 17.55,
-      "end": 249,
-      "version": 0
+      "end": 228,
+      "version": 0,
+      "time": 17.0726
     },
     {
-      "time": 17.94,
+      "end": 232,
+      "version": 0,
+      "time": 17.4073
+    },
+    {
+      "end": 241,
+      "version": 0,
+      "time": 17.9054
+    },
+    {
+      "end": 247,
+      "version": 0,
+      "time": 18.3054
+    },
+    {
       "end": 252,
-      "version": 0
+      "version": 0,
+      "time": 18.6728
     },
     {
-      "time": 18.33,
-      "end": 256,
-      "version": 0
+      "end": 260,
+      "version": 0,
+      "time": 19.1382
     },
     {
-      "time": 18.72,
-      "end": 261,
-      "version": 0
+      "end": 264,
+      "version": 0,
+      "time": 19.4729
     },
     {
-      "time": 19.11,
-      "end": 270,
-      "version": 0
+      "end": 269,
+      "version": 0,
+      "time": 19.8403
     },
     {
-      "time": 19.5,
-      "end": 274,
-      "version": 0
+      "end": 279,
+      "version": 0,
+      "time": 20.3711
     },
     {
-      "time": 19.89,
-      "end": 278,
-      "version": 0
+      "end": 288,
+      "version": 0,
+      "time": 20.8691
     },
     {
-      "time": 20.28,
-      "end": 282,
-      "version": 0
+      "end": 291,
+      "version": 0,
+      "time": 21.1712
     },
     {
-      "time": 20.67,
-      "end": 286,
-      "version": 0
+      "end": 296,
+      "version": 0,
+      "time": 21.5385
     },
     {
-      "time": 21.06,
-      "end": 293,
-      "version": 0
+      "end": 302,
+      "version": 0,
+      "time": 21.9386
     },
     {
-      "time": 21.45,
-      "end": 301,
-      "version": 0
-    },
-    {
-      "time": 21.84,
       "end": 305,
-      "version": 0
+      "version": 0,
+      "time": 22.2406
     },
     {
-      "time": 22.23,
-      "end": 311,
-      "version": 0
+      "end": 310,
+      "version": 0,
+      "time": 22.608
     },
     {
-      "time": 22.62,
-      "end": 317,
-      "version": 0
+      "end": 314,
+      "version": 0,
+      "time": 22.9427
     },
     {
-      "time": 23.01,
       "end": 327,
-      "version": 0
+      "version": 0,
+      "time": 23.5715
     },
     {
-      "time": 23.4,
       "end": 331,
-      "version": 0
+      "version": 0,
+      "time": 24.5733
     },
     {
-      "time": 23.79,
-      "end": 335,
-      "version": 0
+      "end": 337,
+      "version": 0,
+      "time": 24.9733
     },
     {
-      "time": 24.18,
-      "end": 338,
-      "version": 0
+      "end": 344,
+      "version": 0,
+      "time": 25.4061
     },
     {
-      "time": 24.57,
-      "end": 348,
-      "version": 0
+      "end": 349,
+      "version": 0,
+      "time": 25.7734
+    },
+    {
+      "end": 352,
+      "version": 0,
+      "time": 26.0754
+    },
+    {
+      "end": 357,
+      "version": 0,
+      "time": 26.4428
+    },
+    {
+      "end": 365,
+      "version": 0,
+      "time": 26.9082
+    },
+    {
+      "end": 368,
+      "version": 0,
+      "time": 27.2102
+    },
+    {
+      "end": 374,
+      "version": 0,
+      "time": 27.6103
+    },
+    {
+      "end": 383,
+      "version": 0,
+      "time": 28.1084
+    },
+    {
+      "end": 386,
+      "version": 0,
+      "time": 28.602
+    },
+    {
+      "end": 391,
+      "version": 0,
+      "time": 28.9693
+    },
+    {
+      "end": 397,
+      "version": 0,
+      "time": 29.3694
+    },
+    {
+      "end": 399,
+      "version": 0,
+      "time": 29.6387
+    },
+    {
+      "end": 404,
+      "version": 0,
+      "time": 30.0061
+    },
+    {
+      "end": 412,
+      "version": 0,
+      "time": 30.4715
+    },
+    {
+      "end": 415,
+      "version": 0,
+      "time": 30.7735
+    },
+    {
+      "end": 420,
+      "version": 0,
+      "time": 31.1409
+    },
+    {
+      "end": 426,
+      "version": 0,
+      "time": 31.5409
+    },
+    {
+      "end": 429,
+      "version": 0,
+      "time": 32.2599
+    },
+    {
+      "end": 433,
+      "version": 0,
+      "time": 32.5946
+    },
+    {
+      "end": 437,
+      "version": 0,
+      "time": 32.9293
+    },
+    {
+      "end": 439,
+      "version": 0,
+      "time": 33.1986
+    },
+    {
+      "end": 446,
+      "version": 0,
+      "time": 33.6313
+    },
+    {
+      "end": 452,
+      "version": 0,
+      "time": 34.223
+    },
+    {
+      "end": 458,
+      "version": 0,
+      "time": 34.623
+    },
+    {
+      "end": 461,
+      "version": 0,
+      "time": 34.925
+    },
+    {
+      "end": 464,
+      "version": 0,
+      "time": 35.227
+    },
+    {
+      "end": 470,
+      "version": 0,
+      "time": 35.6271
+    },
+    {
+      "end": 477,
+      "version": 0,
+      "time": 36.7596
+    },
+    {
+      "end": 487,
+      "version": 0,
+      "time": 37.2904
     }
   ],
   "points": [
     {
-      "time": 0.78,
-      "end": 11,
+      "end": 8,
       "version": 0,
+      "time": 0.4981,
       "short": {
-        "state": "I’m excited",
+        "state": "Welcome!",
         "model": "jev-1.14.0",
-        "latency_ms": 233,
+        "latency_ms": 228,
         "probabilities": {
-          "joy": 0.96,
+          "joy": 0.43,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.01,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome!",
+        "model": "jev-1.14.0",
+        "latency_ms": 228,
+        "probabilities": {
+          "joy": 0.12,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      }
+    },
+    {
+      "end": 12,
+      "version": 0,
+      "time": 1.2497,
+      "short": {
+        "state": "Welcome! I’m",
+        "model": "jev-1.14.0",
+        "latency_ms": 208,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m",
+        "model": "jev-1.14.0",
+        "latency_ms": 208,
+        "probabilities": {
+          "joy": 0.09,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      }
+    },
+    {
+      "end": 20,
+      "version": 0,
+      "time": 1.7151,
+      "short": {
+        "state": "Welcome! I’m excited",
+        "model": "jev-1.14.0",
+        "latency_ms": 232,
+        "probabilities": {
+          "joy": 0.94,
           "annoyance": 0.01,
           "relief": 0.03,
           "sadness": 0.01,
@@ -338,42 +516,73 @@
         }
       },
       "long": {
-        "state": "I’m excited",
+        "state": "Welcome! I’m excited",
         "model": "jev-1.14.0",
-        "latency_ms": 233,
+        "latency_ms": 232,
         "probabilities": {
-          "joy": 0.22,
+          "joy": 0.32,
           "annoyance": 0.02,
           "relief": 0.02,
-          "sadness": 0.01,
+          "sadness": 0.02,
           "fear": 0.01,
-          "surprise": 0.03
+          "surprise": 0.04
         }
       }
     },
     {
-      "time": 2.34,
-      "end": 33,
+      "end": 23,
       "version": 0,
+      "time": 2.0172,
       "short": {
-        "state": "I’m excited to share this project",
+        "state": "Welcome! I’m excited to",
         "model": "jev-1.14.0",
-        "latency_ms": 357,
+        "latency_ms": 88,
         "probabilities": {
-          "joy": 0.95,
+          "joy": 0.91,
+          "annoyance": 0.01,
+          "relief": 0.03,
+          "sadness": 0.01,
+          "fear": 0.01,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to",
+        "model": "jev-1.14.0",
+        "latency_ms": 88,
+        "probabilities": {
+          "joy": 0.24,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      }
+    },
+    {
+      "end": 29,
+      "version": 0,
+      "time": 2.4172,
+      "short": {
+        "state": "Welcome! I’m excited to share",
+        "model": "jev-1.14.0",
+        "latency_ms": 77,
+        "probabilities": {
+          "joy": 0.92,
           "annoyance": 0.01,
           "relief": 0.03,
           "sadness": 0.01,
           "fear": 0.02,
-          "surprise": 0.02
+          "surprise": 0.03
         }
       },
       "long": {
-        "state": "I’m excited to share this project",
+        "state": "Welcome! I’m excited to share",
         "model": "jev-1.14.0",
-        "latency_ms": 357,
+        "latency_ms": 77,
         "probabilities": {
-          "joy": 0.21,
+          "joy": 0.26,
           "annoyance": 0.01,
           "relief": 0.02,
           "sadness": 0.02,
@@ -383,13 +592,106 @@
       }
     },
     {
-      "time": 3.9,
-      "end": 49,
+      "end": 34,
       "version": 0,
+      "time": 2.7846,
       "short": {
-        "state": "I’m excited to share this project with you. I was",
+        "state": "Welcome! I’m excited to share this",
         "model": "jev-1.14.0",
-        "latency_ms": 71,
+        "latency_ms": 66,
+        "probabilities": {
+          "joy": 0.91,
+          "annoyance": 0.01,
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this",
+        "model": "jev-1.14.0",
+        "latency_ms": 66,
+        "probabilities": {
+          "joy": 0.25,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 43,
+      "version": 0,
+      "time": 3.2827,
+      "short": {
+        "state": "Welcome! I’m excited to share this project.",
+        "model": "jev-1.14.0",
+        "latency_ms": 89,
+        "probabilities": {
+          "joy": 0.93,
+          "annoyance": 0.01,
+          "relief": 0.03,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project.",
+        "model": "jev-1.14.0",
+        "latency_ms": 89,
+        "probabilities": {
+          "joy": 0.28,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.01,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 48,
+      "version": 0,
+      "time": 4.067,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve",
+        "model": "jev-1.14.0",
+        "latency_ms": 66,
+        "probabilities": {
+          "joy": 0.82,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve",
+        "model": "jev-1.14.0",
+        "latency_ms": 66,
+        "probabilities": {
+          "joy": 0.26,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 53,
+      "version": 0,
+      "time": 4.4344,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
         "probabilities": {
           "joy": 0.83,
           "annoyance": 0.02,
@@ -400,11 +702,600 @@
         }
       },
       "long": {
-        "state": "I’m excited to share this project with you. I was",
+        "state": "Welcome! I’m excited to share this project. I’ve long",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 58,
+      "version": 0,
+      "time": 4.8017,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.84,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 69,
+      "version": 0,
+      "time": 5.3652,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested",
+        "model": "jev-1.14.0",
+        "latency_ms": 80,
+        "probabilities": {
+          "joy": 0.82,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested",
+        "model": "jev-1.14.0",
+        "latency_ms": 80,
+        "probabilities": {
+          "joy": 0.33,
+          "annoyance": 0.01,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 72,
+      "version": 0,
+      "time": 5.6672,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in",
+        "model": "jev-1.14.0",
+        "latency_ms": 107,
+        "probabilities": {
+          "joy": 0.82,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in",
+        "model": "jev-1.14.0",
+        "latency_ms": 107,
+        "probabilities": {
+          "joy": 0.28,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 78,
+      "version": 0,
+      "time": 6.0673,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using",
+        "model": "jev-1.14.0",
+        "latency_ms": 84,
+        "probabilities": {
+          "joy": 0.8,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using",
+        "model": "jev-1.14.0",
+        "latency_ms": 84,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 81,
+      "version": 0,
+      "time": 6.3693,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI",
+        "model": "jev-1.14.0",
+        "latency_ms": 73,
+        "probabilities": {
+          "joy": 0.74,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI",
+        "model": "jev-1.14.0",
+        "latency_ms": 73,
+        "probabilities": {
+          "joy": 0.33,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 84,
+      "version": 0,
+      "time": 6.6713,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to",
+        "model": "jev-1.14.0",
+        "latency_ms": 97,
+        "probabilities": {
+          "joy": 0.8,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to",
+        "model": "jev-1.14.0",
+        "latency_ms": 97,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 90,
+      "version": 0,
+      "time": 7.0713,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label",
+        "model": "jev-1.14.0",
+        "latency_ms": 88,
+        "probabilities": {
+          "joy": 0.78,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label",
+        "model": "jev-1.14.0",
+        "latency_ms": 88,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 100,
+      "version": 0,
+      "time": 7.6021,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time",
+        "model": "jev-1.14.0",
+        "latency_ms": 83,
+        "probabilities": {
+          "joy": 0.73,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time",
+        "model": "jev-1.14.0",
+        "latency_ms": 83,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 114,
+      "version": 0,
+      "time": 8.2636,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions,",
+        "model": "jev-1.14.0",
+        "latency_ms": 107,
+        "probabilities": {
+          "joy": 0.79,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions,",
+        "model": "jev-1.14.0",
+        "latency_ms": 107,
+        "probabilities": {
+          "joy": 0.34,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 118,
+      "version": 0,
+      "time": 8.7899,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and",
+        "model": "jev-1.14.0",
+        "latency_ms": 76,
+        "probabilities": {
+          "joy": 0.7,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and",
+        "model": "jev-1.14.0",
+        "latency_ms": 76,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 127,
+      "version": 0,
+      "time": 9.2879,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision",
+        "model": "jev-1.14.0",
+        "latency_ms": 78,
+        "probabilities": {
+          "joy": 0.51,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision",
+        "model": "jev-1.14.0",
+        "latency_ms": 78,
+        "probabilities": {
+          "joy": 0.29,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 134,
+      "version": 0,
+      "time": 9.7207,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.57,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 139,
+      "version": 0,
+      "time": 10.0881,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like",
+        "model": "jev-1.14.0",
+        "latency_ms": 74,
+        "probabilities": {
+          "joy": 0.61,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like",
+        "model": "jev-1.14.0",
+        "latency_ms": 74,
+        "probabilities": {
+          "joy": 0.29,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 143,
+      "version": 0,
+      "time": 10.4227,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev",
+        "model": "jev-1.14.0",
+        "latency_ms": 89,
+        "probabilities": {
+          "joy": 0.55,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev",
+        "model": "jev-1.14.0",
+        "latency_ms": 89,
+        "probabilities": {
+          "joy": 0.29,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 148,
+      "version": 0,
+      "time": 10.7901,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make",
         "model": "jev-1.14.0",
         "latency_ms": 71,
         "probabilities": {
-          "joy": 0.25,
+          "joy": 0.63,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make",
+        "model": "jev-1.14.0",
+        "latency_ms": 71,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 151,
+      "version": 0,
+      "time": 11.0921,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.62,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.36,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 156,
+      "version": 0,
+      "time": 11.4595,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy",
+        "model": "jev-1.14.0",
+        "latency_ms": 78,
+        "probabilities": {
+          "joy": 0.65,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy",
+        "model": "jev-1.14.0",
+        "latency_ms": 78,
+        "probabilities": {
+          "joy": 0.35,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 159,
+      "version": 0,
+      "time": 11.7615,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to",
+        "model": "jev-1.14.0",
+        "latency_ms": 129,
+        "probabilities": {
+          "joy": 0.65,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to",
+        "model": "jev-1.14.0",
+        "latency_ms": 129,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 162,
+      "version": 0,
+      "time": 12.0635,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do",
+        "model": "jev-1.14.0",
+        "latency_ms": 66,
+        "probabilities": {
+          "joy": 0.73,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.01,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do",
+        "model": "jev-1.14.0",
+        "latency_ms": 66,
+        "probabilities": {
+          "joy": 0.34,
           "annoyance": 0.02,
           "relief": 0.03,
           "sadness": 0.02,
@@ -414,436 +1305,1800 @@
       }
     },
     {
-      "time": 5.46,
-      "end": 74,
+      "end": 167,
       "version": 0,
+      "time": 12.4309,
       "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just",
         "model": "jev-1.14.0",
-        "latency_ms": 82,
+        "latency_ms": 83,
         "probabilities": {
-          "joy": 0.72,
+          "joy": 0.68,
           "annoyance": 0.02,
-          "relief": 0.1,
-          "sadness": 0.04,
-          "fear": 0.18,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.02,
           "surprise": 0.03
         }
       },
       "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just",
         "model": "jev-1.14.0",
-        "latency_ms": 82,
-        "probabilities": {
-          "joy": 0.31,
-          "annoyance": 0.02,
-          "relief": 0.07,
-          "sadness": 0.04,
-          "fear": 0.16,
-          "surprise": 0.03
-        }
-      }
-    },
-    {
-      "time": 7.02,
-      "end": 91,
-      "version": 0,
-      "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw",
-        "model": "jev-1.14.0",
-        "latency_ms": 87,
-        "probabilities": {
-          "joy": 0.41,
-          "annoyance": 0.02,
-          "relief": 0.16,
-          "sadness": 0.03,
-          "fear": 0.07,
-          "surprise": 0.14
-        }
-      },
-      "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw",
-        "model": "jev-1.14.0",
-        "latency_ms": 87,
-        "probabilities": {
-          "joy": 0.28,
-          "annoyance": 0.02,
-          "relief": 0.08,
-          "sadness": 0.03,
-          "fear": 0.11,
-          "surprise": 0.06
-        }
-      }
-    },
-    {
-      "time": 8.58,
-      "end": 115,
-      "version": 0,
-      "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear,",
-        "model": "jev-1.14.0",
-        "latency_ms": 72,
-        "probabilities": {
-          "joy": 0.44,
-          "annoyance": 0.02,
-          "relief": 0.3,
-          "sadness": 0.03,
-          "fear": 0.07,
-          "surprise": 0.15
-        }
-      },
-      "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear,",
-        "model": "jev-1.14.0",
-        "latency_ms": 72,
+        "latency_ms": 83,
         "probabilities": {
           "joy": 0.34,
           "annoyance": 0.02,
-          "relief": 0.12,
-          "sadness": 0.03,
-          "fear": 0.1,
-          "surprise": 0.07
-        }
-      }
-    },
-    {
-      "time": 10.14,
-      "end": 134,
-      "version": 0,
-      "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief!",
-        "model": "jev-1.14.0",
-        "latency_ms": 72,
-        "probabilities": {
-          "joy": 0.77,
-          "annoyance": 0.02,
-          "relief": 0.93,
-          "sadness": 0.01,
+          "relief": 0.03,
+          "sadness": 0.02,
           "fear": 0.02,
-          "surprise": 0.24
-        }
-      },
-      "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief!",
-        "model": "jev-1.14.0",
-        "latency_ms": 72,
-        "probabilities": {
-          "joy": 0.35,
-          "annoyance": 0.02,
-          "relief": 0.11,
-          "sadness": 0.02,
-          "fear": 0.08,
-          "surprise": 0.07
+          "surprise": 0.03
         }
       }
     },
     {
-      "time": 11.7,
-      "end": 153,
+      "end": 173,
       "version": 0,
+      "time": 12.8309,
       "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that.",
         "model": "jev-1.14.0",
-        "latency_ms": 90,
+        "latency_ms": 81,
         "probabilities": {
-          "joy": 0.39,
-          "annoyance": 0.02,
-          "relief": 0.37,
+          "joy": 0.78,
+          "annoyance": 0.01,
+          "relief": 0.03,
           "sadness": 0.02,
-          "fear": 0.04,
-          "surprise": 0.12
+          "fear": 0.02,
+          "surprise": 0.02
         }
       },
       "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that.",
         "model": "jev-1.14.0",
-        "latency_ms": 90,
+        "latency_ms": 81,
         "probabilities": {
           "joy": 0.38,
           "annoyance": 0.02,
-          "relief": 0.12,
+          "relief": 0.03,
           "sadness": 0.02,
-          "fear": 0.08,
-          "surprise": 0.08
+          "fear": 0.02,
+          "surprise": 0.03
         }
       }
     },
     {
-      "time": 13.26,
-      "end": 178,
+      "end": 179,
       "version": 0,
+      "time": 13.6479,
       "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click",
         "model": "jev-1.14.0",
-        "latency_ms": 80,
+        "latency_ms": 82,
         "probabilities": {
-          "joy": 0.5,
+          "joy": 0.64,
           "annoyance": 0.02,
-          "relief": 0.49,
-          "sadness": 0.02,
-          "fear": 0.04,
-          "surprise": 0.26
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.02
         }
       },
       "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click",
         "model": "jev-1.14.0",
-        "latency_ms": 80,
-        "probabilities": {
-          "joy": 0.3,
-          "annoyance": 0.03,
-          "relief": 0.12,
-          "sadness": 0.02,
-          "fear": 0.08,
-          "surprise": 0.08
-        }
-      }
-    },
-    {
-      "time": 14.82,
-      "end": 207,
-      "version": 0,
-      "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions",
-        "model": "jev-1.14.0",
-        "latency_ms": 71,
-        "probabilities": {
-          "joy": 0.51,
-          "annoyance": 0.03,
-          "relief": 0.44,
-          "sadness": 0.03,
-          "fear": 0.07,
-          "surprise": 0.16
-        }
-      },
-      "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions",
-        "model": "jev-1.14.0",
-        "latency_ms": 71,
-        "probabilities": {
-          "joy": 0.37,
-          "annoyance": 0.03,
-          "relief": 0.14,
-          "sadness": 0.03,
-          "fear": 0.09,
-          "surprise": 0.07
-        }
-      }
-    },
-    {
-      "time": 16.38,
-      "end": 234,
-      "version": 0,
-      "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging",
-        "model": "jev-1.14.0",
-        "latency_ms": 83,
-        "probabilities": {
-          "joy": 0.56,
-          "annoyance": 0.04,
-          "relief": 0.39,
-          "sadness": 0.04,
-          "fear": 0.07,
-          "surprise": 0.14
-        }
-      },
-      "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging",
-        "model": "jev-1.14.0",
-        "latency_ms": 83,
-        "probabilities": {
-          "joy": 0.46,
-          "annoyance": 0.03,
-          "relief": 0.14,
-          "sadness": 0.03,
-          "fear": 0.1,
-          "surprise": 0.07
-        }
-      }
-    },
-    {
-      "time": 17.94,
-      "end": 252,
-      "version": 0,
-      "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to",
-        "model": "jev-1.14.0",
-        "latency_ms": 67,
-        "probabilities": {
-          "joy": 0.48,
-          "annoyance": 0.04,
-          "relief": 0.4,
-          "sadness": 0.05,
-          "fear": 0.08,
-          "surprise": 0.13
-        }
-      },
-      "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to",
-        "model": "jev-1.14.0",
-        "latency_ms": 67,
-        "probabilities": {
-          "joy": 0.43,
-          "annoyance": 0.03,
-          "relief": 0.15,
-          "sadness": 0.03,
-          "fear": 0.1,
-          "surprise": 0.08
-        }
-      }
-    },
-    {
-      "time": 19.5,
-      "end": 274,
-      "version": 0,
-      "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See",
-        "model": "jev-1.14.0",
-        "latency_ms": 66,
-        "probabilities": {
-          "joy": 0.37,
-          "annoyance": 0.04,
-          "relief": 0.39,
-          "sadness": 0.06,
-          "fear": 0.11,
-          "surprise": 0.18
-        }
-      },
-      "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See",
-        "model": "jev-1.14.0",
-        "latency_ms": 66,
-        "probabilities": {
-          "joy": 0.27,
-          "annoyance": 0.04,
-          "relief": 0.18,
-          "sadness": 0.04,
-          "fear": 0.15,
-          "surprise": 0.08
-        }
-      }
-    },
-    {
-      "time": 21.06,
-      "end": 293,
-      "version": 0,
-      "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See how the two charts",
-        "model": "jev-1.14.0",
-        "latency_ms": 79,
+        "latency_ms": 82,
         "probabilities": {
           "joy": 0.35,
-          "annoyance": 0.04,
-          "relief": 0.34,
-          "sadness": 0.06,
-          "fear": 0.11,
-          "surprise": 0.14
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 183,
+      "version": 0,
+      "time": 13.9826,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the",
+        "model": "jev-1.14.0",
+        "latency_ms": 96,
+        "probabilities": {
+          "joy": 0.54,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
         }
       },
       "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See how the two charts",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the",
+        "model": "jev-1.14.0",
+        "latency_ms": 96,
+        "probabilities": {
+          "joy": 0.34,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 189,
+      "version": 0,
+      "time": 14.3827,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start",
         "model": "jev-1.14.0",
         "latency_ms": 79,
         "probabilities": {
-          "joy": 0.26,
-          "annoyance": 0.03,
-          "relief": 0.16,
-          "sadness": 0.04,
-          "fear": 0.15,
-          "surprise": 0.09
-        }
-      }
-    },
-    {
-      "time": 22.62,
-      "end": 317,
-      "version": 0,
-      "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See how the two charts change? Now press Start",
-        "model": "jev-1.14.0",
-        "latency_ms": 66,
-        "probabilities": {
-          "joy": 0.39,
-          "annoyance": 0.04,
-          "relief": 0.25,
-          "sadness": 0.06,
-          "fear": 0.11,
-          "surprise": 0.11
+          "joy": 0.63,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.02
         }
       },
       "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See how the two charts change? Now press Start",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start",
         "model": "jev-1.14.0",
-        "latency_ms": 66,
+        "latency_ms": 79,
         "probabilities": {
-          "joy": 0.29,
-          "annoyance": 0.03,
-          "relief": 0.14,
-          "sadness": 0.03,
-          "fear": 0.14,
-          "surprise": 0.08
+          "joy": 0.32,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
         }
       }
     },
     {
-      "time": 24.18,
-      "end": 338,
+      "end": 199,
       "version": 0,
+      "time": 14.9135,
       "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See how the two charts change? Now press Start dictation and try it",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation",
+        "model": "jev-1.14.0",
+        "latency_ms": 84,
+        "probabilities": {
+          "joy": 0.28,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation",
+        "model": "jev-1.14.0",
+        "latency_ms": 84,
+        "probabilities": {
+          "joy": 0.36,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 206,
+      "version": 0,
+      "time": 15.3462,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button",
+        "model": "jev-1.14.0",
+        "latency_ms": 134,
+        "probabilities": {
+          "joy": 0.38,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button",
+        "model": "jev-1.14.0",
+        "latency_ms": 134,
+        "probabilities": {
+          "joy": 0.38,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.01,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 210,
+      "version": 0,
+      "time": 15.6809,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.44,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.36,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 214,
+      "version": 0,
+      "time": 16.0156,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get",
+        "model": "jev-1.14.0",
+        "latency_ms": 104,
+        "probabilities": {
+          "joy": 0.35,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get",
+        "model": "jev-1.14.0",
+        "latency_ms": 104,
+        "probabilities": {
+          "joy": 0.37,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 224,
+      "version": 0,
+      "time": 16.5463,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting,",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.47,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.01,
+          "fear": 0.01,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting,",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.37,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      }
+    },
+    {
+      "end": 228,
+      "version": 0,
+      "time": 17.0726,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and",
+        "model": "jev-1.14.0",
+        "latency_ms": 81,
+        "probabilities": {
+          "joy": 0.41,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and",
+        "model": "jev-1.14.0",
+        "latency_ms": 81,
+        "probabilities": {
+          "joy": 0.35,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.01,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 232,
+      "version": 0,
+      "time": 17.4073,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the",
+        "model": "jev-1.14.0",
+        "latency_ms": 97,
+        "probabilities": {
+          "joy": 0.42,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the",
+        "model": "jev-1.14.0",
+        "latency_ms": 97,
+        "probabilities": {
+          "joy": 0.36,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 241,
+      "version": 0,
+      "time": 17.9054,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision",
+        "model": "jev-1.14.0",
+        "latency_ms": 70,
+        "probabilities": {
+          "joy": 0.34,
+          "annoyance": 0.03,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision",
+        "model": "jev-1.14.0",
+        "latency_ms": 70,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 247,
+      "version": 0,
+      "time": 18.3054,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model",
+        "model": "jev-1.14.0",
+        "latency_ms": 80,
+        "probabilities": {
+          "joy": 0.33,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model",
+        "model": "jev-1.14.0",
+        "latency_ms": 80,
+        "probabilities": {
+          "joy": 0.33,
+          "annoyance": 0.01,
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 252,
+      "version": 0,
+      "time": 18.6728,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will",
         "model": "jev-1.14.0",
         "latency_ms": 135,
+        "probabilities": {
+          "joy": 0.43,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will",
+        "model": "jev-1.14.0",
+        "latency_ms": 135,
+        "probabilities": {
+          "joy": 0.34,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.01,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 260,
+      "version": 0,
+      "time": 19.1382,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display",
+        "model": "jev-1.14.0",
+        "latency_ms": 138,
+        "probabilities": {
+          "joy": 0.38,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display",
+        "model": "jev-1.14.0",
+        "latency_ms": 138,
+        "probabilities": {
+          "joy": 0.3,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.01,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 264,
+      "version": 0,
+      "time": 19.4729,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the",
+        "model": "jev-1.14.0",
+        "latency_ms": 67,
+        "probabilities": {
+          "joy": 0.34,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the",
+        "model": "jev-1.14.0",
+        "latency_ms": 67,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 269,
+      "version": 0,
+      "time": 19.8403,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.34,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.02
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.3,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.01,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 279,
+      "version": 0,
+      "time": 20.3711,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent",
+        "model": "jev-1.14.0",
+        "latency_ms": 68,
+        "probabilities": {
+          "joy": 0.35,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent",
+        "model": "jev-1.14.0",
+        "latency_ms": 68,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.02,
+          "relief": 0.02,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 288,
+      "version": 0,
+      "time": 20.8691,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions",
+        "model": "jev-1.14.0",
+        "latency_ms": 90,
+        "probabilities": {
+          "joy": 0.66,
+          "annoyance": 0.03,
+          "relief": 0.05,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions",
+        "model": "jev-1.14.0",
+        "latency_ms": 90,
+        "probabilities": {
+          "joy": 0.37,
+          "annoyance": 0.03,
+          "relief": 0.03,
+          "sadness": 0.03,
+          "fear": 0.02,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 291,
+      "version": 0,
+      "time": 21.1712,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in",
+        "model": "jev-1.14.0",
+        "latency_ms": 78,
+        "probabilities": {
+          "joy": 0.61,
+          "annoyance": 0.03,
+          "relief": 0.05,
+          "sadness": 0.03,
+          "fear": 0.04,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in",
+        "model": "jev-1.14.0",
+        "latency_ms": 78,
+        "probabilities": {
+          "joy": 0.39,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 296,
+      "version": 0,
+      "time": 21.5385,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your",
+        "model": "jev-1.14.0",
+        "latency_ms": 68,
+        "probabilities": {
+          "joy": 0.62,
+          "annoyance": 0.03,
+          "relief": 0.05,
+          "sadness": 0.04,
+          "fear": 0.03,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your",
+        "model": "jev-1.14.0",
+        "latency_ms": 68,
+        "probabilities": {
+          "joy": 0.37,
+          "annoyance": 0.02,
+          "relief": 0.03,
+          "sadness": 0.03,
+          "fear": 0.02,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 302,
+      "version": 0,
+      "time": 21.9386,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words",
+        "model": "jev-1.14.0",
+        "latency_ms": 86,
+        "probabilities": {
+          "joy": 0.68,
+          "annoyance": 0.03,
+          "relief": 0.08,
+          "sadness": 0.04,
+          "fear": 0.04,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words",
+        "model": "jev-1.14.0",
+        "latency_ms": 86,
+        "probabilities": {
+          "joy": 0.41,
+          "annoyance": 0.03,
+          "relief": 0.03,
+          "sadness": 0.02,
+          "fear": 0.03,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 305,
+      "version": 0,
+      "time": 22.2406,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as",
+        "model": "jev-1.14.0",
+        "latency_ms": 72,
+        "probabilities": {
+          "joy": 0.65,
+          "annoyance": 0.05,
+          "relief": 0.07,
+          "sadness": 0.05,
+          "fear": 0.05,
+          "surprise": 0.07
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as",
+        "model": "jev-1.14.0",
+        "latency_ms": 72,
+        "probabilities": {
+          "joy": 0.39,
+          "annoyance": 0.03,
+          "relief": 0.05,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 310,
+      "version": 0,
+      "time": 22.608,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they",
+        "model": "jev-1.14.0",
+        "latency_ms": 73,
+        "probabilities": {
+          "joy": 0.64,
+          "annoyance": 0.04,
+          "relief": 0.07,
+          "sadness": 0.05,
+          "fear": 0.05,
+          "surprise": 0.08
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they",
+        "model": "jev-1.14.0",
+        "latency_ms": 73,
+        "probabilities": {
+          "joy": 0.39,
+          "annoyance": 0.03,
+          "relief": 0.04,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 314,
+      "version": 0,
+      "time": 22.9427,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are",
+        "model": "jev-1.14.0",
+        "latency_ms": 84,
+        "probabilities": {
+          "joy": 0.65,
+          "annoyance": 0.04,
+          "relief": 0.08,
+          "sadness": 0.05,
+          "fear": 0.04,
+          "surprise": 0.06
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are",
+        "model": "jev-1.14.0",
+        "latency_ms": 84,
+        "probabilities": {
+          "joy": 0.42,
+          "annoyance": 0.03,
+          "relief": 0.04,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 327,
+      "version": 0,
+      "time": 23.5715,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed.",
+        "model": "jev-1.14.0",
+        "latency_ms": 74,
+        "probabilities": {
+          "joy": 0.72,
+          "annoyance": 0.04,
+          "relief": 0.07,
+          "sadness": 0.04,
+          "fear": 0.04,
+          "surprise": 0.06
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed.",
+        "model": "jev-1.14.0",
+        "latency_ms": 74,
+        "probabilities": {
+          "joy": 0.41,
+          "annoyance": 0.03,
+          "relief": 0.03,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 331,
+      "version": 0,
+      "time": 24.5733,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I",
+        "model": "jev-1.14.0",
+        "latency_ms": 66,
+        "probabilities": {
+          "joy": 0.55,
+          "annoyance": 0.04,
+          "relief": 0.07,
+          "sadness": 0.05,
+          "fear": 0.04,
+          "surprise": 0.06
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I",
+        "model": "jev-1.14.0",
+        "latency_ms": 66,
+        "probabilities": {
+          "joy": 0.4,
+          "annoyance": 0.03,
+          "relief": 0.03,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 337,
+      "version": 0,
+      "time": 24.9733,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t",
+        "model": "jev-1.14.0",
+        "latency_ms": 78,
+        "probabilities": {
+          "joy": 0.5,
+          "annoyance": 0.07,
+          "relief": 0.06,
+          "sadness": 0.05,
+          "fear": 0.05,
+          "surprise": 0.06
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t",
+        "model": "jev-1.14.0",
+        "latency_ms": 78,
         "probabilities": {
           "joy": 0.4,
           "annoyance": 0.04,
-          "relief": 0.24,
-          "sadness": 0.04,
-          "fear": 0.1,
-          "surprise": 0.09
-        }
-      },
-      "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See how the two charts change? Now press Start dictation and try it",
-        "model": "jev-1.14.0",
-        "latency_ms": 135,
-        "probabilities": {
-          "joy": 0.31,
-          "annoyance": 0.03,
-          "relief": 0.14,
+          "relief": 0.03,
           "sadness": 0.03,
-          "fear": 0.13,
-          "surprise": 0.08
+          "fear": 0.03,
+          "surprise": 0.04
         }
       }
     },
     {
-      "time": 24.57,
-      "end": 348,
+      "end": 344,
       "version": 0,
+      "time": 25.4061,
       "short": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See how the two charts change? Now press Start dictation and try it yourself.",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really",
         "model": "jev-1.14.0",
-        "latency_ms": 69,
+        "latency_ms": 65,
         "probabilities": {
-          "joy": 0.45,
-          "annoyance": 0.03,
-          "relief": 0.2,
-          "sadness": 0.04,
-          "fear": 0.09,
-          "surprise": 0.08
+          "joy": 0.48,
+          "annoyance": 0.08,
+          "relief": 0.06,
+          "sadness": 0.06,
+          "fear": 0.04,
+          "surprise": 0.06
         }
       },
       "long": {
-        "state": "I’m excited to share this project with you. I was nervous about showing it live. Then I saw the first words appear, and what a relief! As I speak, OpenAI transcribes my words and Jev estimates which emotions they express. Try dragging the chart back to the word nervous. See how the two charts change? Now press Start dictation and try it yourself.",
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really",
+        "model": "jev-1.14.0",
+        "latency_ms": 65,
+        "probabilities": {
+          "joy": 0.35,
+          "annoyance": 0.04,
+          "relief": 0.04,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 349,
+      "version": 0,
+      "time": 25.7734,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.38,
+          "annoyance": 0.26,
+          "relief": 0.06,
+          "sadness": 0.17,
+          "fear": 0.05,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.34,
+          "annoyance": 0.07,
+          "relief": 0.03,
+          "sadness": 0.05,
+          "fear": 0.04,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 352,
+      "version": 0,
+      "time": 26.0754,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to",
+        "model": "jev-1.14.0",
+        "latency_ms": 72,
+        "probabilities": {
+          "joy": 0.38,
+          "annoyance": 0.3,
+          "relief": 0.06,
+          "sadness": 0.22,
+          "fear": 0.06,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to",
+        "model": "jev-1.14.0",
+        "latency_ms": 72,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.08,
+          "relief": 0.03,
+          "sadness": 0.05,
+          "fear": 0.03,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 357,
+      "version": 0,
+      "time": 26.4428,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn",
+        "model": "jev-1.14.0",
+        "latency_ms": 97,
+        "probabilities": {
+          "joy": 0.42,
+          "annoyance": 0.21,
+          "relief": 0.08,
+          "sadness": 0.09,
+          "fear": 0.18,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn",
+        "model": "jev-1.14.0",
+        "latency_ms": 97,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.07,
+          "relief": 0.04,
+          "sadness": 0.06,
+          "fear": 0.09,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 365,
+      "version": 0,
+      "time": 26.9082,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through",
+        "model": "jev-1.14.0",
+        "latency_ms": 117,
+        "probabilities": {
+          "joy": 0.54,
+          "annoyance": 0.26,
+          "relief": 0.11,
+          "sadness": 0.08,
+          "fear": 0.1,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through",
+        "model": "jev-1.14.0",
+        "latency_ms": 117,
+        "probabilities": {
+          "joy": 0.33,
+          "annoyance": 0.09,
+          "relief": 0.05,
+          "sadness": 0.05,
+          "fear": 0.06,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 368,
+      "version": 0,
+      "time": 27.2102,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my",
+        "model": "jev-1.14.0",
+        "latency_ms": 117,
+        "probabilities": {
+          "joy": 0.45,
+          "annoyance": 0.25,
+          "relief": 0.08,
+          "sadness": 0.1,
+          "fear": 0.08,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my",
+        "model": "jev-1.14.0",
+        "latency_ms": 117,
+        "probabilities": {
+          "joy": 0.34,
+          "annoyance": 0.08,
+          "relief": 0.05,
+          "sadness": 0.05,
+          "fear": 0.06,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 374,
+      "version": 0,
+      "time": 27.6103,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model",
+        "model": "jev-1.14.0",
+        "latency_ms": 84,
+        "probabilities": {
+          "joy": 0.53,
+          "annoyance": 0.22,
+          "relief": 0.1,
+          "sadness": 0.07,
+          "fear": 0.19,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model",
+        "model": "jev-1.14.0",
+        "latency_ms": 84,
+        "probabilities": {
+          "joy": 0.36,
+          "annoyance": 0.09,
+          "relief": 0.05,
+          "sadness": 0.05,
+          "fear": 0.1,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 383,
+      "version": 0,
+      "time": 28.1084,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits,",
+        "model": "jev-1.14.0",
+        "latency_ms": 74,
+        "probabilities": {
+          "joy": 0.44,
+          "annoyance": 0.31,
+          "relief": 0.18,
+          "sadness": 0.08,
+          "fear": 0.1,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits,",
+        "model": "jev-1.14.0",
+        "latency_ms": 74,
+        "probabilities": {
+          "joy": 0.34,
+          "annoyance": 0.11,
+          "relief": 0.06,
+          "sadness": 0.04,
+          "fear": 0.08,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 386,
+      "version": 0,
+      "time": 28.602,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so",
+        "model": "jev-1.14.0",
+        "latency_ms": 89,
+        "probabilities": {
+          "joy": 0.45,
+          "annoyance": 0.25,
+          "relief": 0.15,
+          "sadness": 0.05,
+          "fear": 0.05,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so",
+        "model": "jev-1.14.0",
+        "latency_ms": 89,
+        "probabilities": {
+          "joy": 0.36,
+          "annoyance": 0.08,
+          "relief": 0.06,
+          "sadness": 0.04,
+          "fear": 0.07,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 391,
+      "version": 0,
+      "time": 28.9693,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.5,
+          "annoyance": 0.18,
+          "relief": 0.15,
+          "sadness": 0.06,
+          "fear": 0.05,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.35,
+          "annoyance": 0.08,
+          "relief": 0.06,
+          "sadness": 0.04,
+          "fear": 0.06,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 397,
+      "version": 0,
+      "time": 29.3694,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added",
+        "model": "jev-1.14.0",
+        "latency_ms": 127,
+        "probabilities": {
+          "joy": 0.55,
+          "annoyance": 0.19,
+          "relief": 0.14,
+          "sadness": 0.06,
+          "fear": 0.05,
+          "surprise": 0.06
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added",
+        "model": "jev-1.14.0",
+        "latency_ms": 127,
+        "probabilities": {
+          "joy": 0.37,
+          "annoyance": 0.1,
+          "relief": 0.06,
+          "sadness": 0.03,
+          "fear": 0.05,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 399,
+      "version": 0,
+      "time": 29.6387,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a",
+        "model": "jev-1.14.0",
+        "latency_ms": 73,
+        "probabilities": {
+          "joy": 0.52,
+          "annoyance": 0.14,
+          "relief": 0.13,
+          "sadness": 0.06,
+          "fear": 0.06,
+          "surprise": 0.06
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a",
+        "model": "jev-1.14.0",
+        "latency_ms": 73,
+        "probabilities": {
+          "joy": 0.36,
+          "annoyance": 0.09,
+          "relief": 0.06,
+          "sadness": 0.04,
+          "fear": 0.05,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 404,
+      "version": 0,
+      "time": 30.0061,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate",
+        "model": "jev-1.14.0",
+        "latency_ms": 81,
+        "probabilities": {
+          "joy": 0.4,
+          "annoyance": 0.19,
+          "relief": 0.09,
+          "sadness": 0.06,
+          "fear": 0.06,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate",
+        "model": "jev-1.14.0",
+        "latency_ms": 81,
+        "probabilities": {
+          "joy": 0.37,
+          "annoyance": 0.09,
+          "relief": 0.05,
+          "sadness": 0.03,
+          "fear": 0.04,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 412,
+      "version": 0,
+      "time": 30.4715,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter",
+        "model": "jev-1.14.0",
+        "latency_ms": 169,
+        "probabilities": {
+          "joy": 0.42,
+          "annoyance": 0.17,
+          "relief": 0.1,
+          "sadness": 0.05,
+          "fear": 0.05,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter",
+        "model": "jev-1.14.0",
+        "latency_ms": 169,
+        "probabilities": {
+          "joy": 0.35,
+          "annoyance": 0.09,
+          "relief": 0.05,
+          "sadness": 0.04,
+          "fear": 0.05,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 415,
+      "version": 0,
+      "time": 30.7735,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to",
+        "model": "jev-1.14.0",
+        "latency_ms": 162,
+        "probabilities": {
+          "joy": 0.48,
+          "annoyance": 0.17,
+          "relief": 0.14,
+          "sadness": 0.05,
+          "fear": 0.05,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to",
+        "model": "jev-1.14.0",
+        "latency_ms": 162,
+        "probabilities": {
+          "joy": 0.36,
+          "annoyance": 0.08,
+          "relief": 0.05,
+          "sadness": 0.03,
+          "fear": 0.06,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 420,
+      "version": 0,
+      "time": 31.1409,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this",
+        "model": "jev-1.14.0",
+        "latency_ms": 162,
+        "probabilities": {
+          "joy": 0.48,
+          "annoyance": 0.15,
+          "relief": 0.1,
+          "sadness": 0.05,
+          "fear": 0.05,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this",
+        "model": "jev-1.14.0",
+        "latency_ms": 162,
+        "probabilities": {
+          "joy": 0.33,
+          "annoyance": 0.09,
+          "relief": 0.04,
+          "sadness": 0.04,
+          "fear": 0.05,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 426,
+      "version": 0,
+      "time": 31.5409,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site.",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.67,
+          "annoyance": 0.11,
+          "relief": 0.1,
+          "sadness": 0.05,
+          "fear": 0.04,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site.",
+        "model": "jev-1.14.0",
+        "latency_ms": 82,
+        "probabilities": {
+          "joy": 0.37,
+          "annoyance": 0.07,
+          "relief": 0.05,
+          "sadness": 0.03,
+          "fear": 0.05,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 429,
+      "version": 0,
+      "time": 32.2599,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If",
+        "model": "jev-1.14.0",
+        "latency_ms": 80,
+        "probabilities": {
+          "joy": 0.47,
+          "annoyance": 0.12,
+          "relief": 0.08,
+          "sadness": 0.05,
+          "fear": 0.05,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If",
+        "model": "jev-1.14.0",
+        "latency_ms": 80,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.07,
+          "relief": 0.05,
+          "sadness": 0.03,
+          "fear": 0.05,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 433,
+      "version": 0,
+      "time": 32.5946,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you",
+        "model": "jev-1.14.0",
+        "latency_ms": 133,
+        "probabilities": {
+          "joy": 0.47,
+          "annoyance": 0.11,
+          "relief": 0.05,
+          "sadness": 0.06,
+          "fear": 0.04,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you",
+        "model": "jev-1.14.0",
+        "latency_ms": 133,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.07,
+          "relief": 0.05,
+          "sadness": 0.03,
+          "fear": 0.04,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 437,
+      "version": 0,
+      "time": 32.9293,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit",
+        "model": "jev-1.14.0",
+        "latency_ms": 81,
+        "probabilities": {
+          "joy": 0.43,
+          "annoyance": 0.16,
+          "relief": 0.06,
+          "sadness": 0.05,
+          "fear": 0.05,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit",
+        "model": "jev-1.14.0",
+        "latency_ms": 81,
+        "probabilities": {
+          "joy": 0.33,
+          "annoyance": 0.08,
+          "relief": 0.04,
+          "sadness": 0.03,
+          "fear": 0.04,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 439,
+      "version": 0,
+      "time": 33.1986,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a",
+        "model": "jev-1.14.0",
+        "latency_ms": 70,
+        "probabilities": {
+          "joy": 0.47,
+          "annoyance": 0.15,
+          "relief": 0.06,
+          "sadness": 0.06,
+          "fear": 0.05,
+          "surprise": 0.06
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a",
+        "model": "jev-1.14.0",
+        "latency_ms": 70,
+        "probabilities": {
+          "joy": 0.31,
+          "annoyance": 0.09,
+          "relief": 0.04,
+          "sadness": 0.04,
+          "fear": 0.06,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 446,
+      "version": 0,
+      "time": 33.6313,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit,",
+        "model": "jev-1.14.0",
+        "latency_ms": 90,
+        "probabilities": {
+          "joy": 0.46,
+          "annoyance": 0.15,
+          "relief": 0.06,
+          "sadness": 0.06,
+          "fear": 0.05,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit,",
+        "model": "jev-1.14.0",
+        "latency_ms": 90,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.09,
+          "relief": 0.04,
+          "sadness": 0.03,
+          "fear": 0.05,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 452,
+      "version": 0,
+      "time": 34.223,
+      "short": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check",
+        "model": "jev-1.14.0",
+        "latency_ms": 76,
+        "probabilities": {
+          "joy": 0.47,
+          "annoyance": 0.11,
+          "relief": 0.07,
+          "sadness": 0.06,
+          "fear": 0.05,
+          "surprise": 0.05
+        }
+      },
+      "long": {
+        "state": "Welcome! I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check",
+        "model": "jev-1.14.0",
+        "latency_ms": 76,
+        "probabilities": {
+          "joy": 0.33,
+          "annoyance": 0.07,
+          "relief": 0.04,
+          "sadness": 0.03,
+          "fear": 0.04,
+          "surprise": 0.04
+        }
+      }
+    },
+    {
+      "end": 458,
+      "version": 0,
+      "time": 34.623,
+      "short": {
+        "state": "I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again",
+        "model": "jev-1.14.0",
+        "latency_ms": 79,
+        "probabilities": {
+          "joy": 0.42,
+          "annoyance": 0.15,
+          "relief": 0.07,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "I’m excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again",
+        "model": "jev-1.14.0",
+        "latency_ms": 79,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.07,
+          "relief": 0.05,
+          "sadness": 0.03,
+          "fear": 0.03,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 461,
+      "version": 0,
+      "time": 34.925,
+      "short": {
+        "state": "excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in",
+        "model": "jev-1.14.0",
+        "latency_ms": 92,
+        "probabilities": {
+          "joy": 0.32,
+          "annoyance": 0.1,
+          "relief": 0.05,
+          "sadness": 0.04,
+          "fear": 0.04,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "excited to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in",
+        "model": "jev-1.14.0",
+        "latency_ms": 92,
+        "probabilities": {
+          "joy": 0.3,
+          "annoyance": 0.07,
+          "relief": 0.04,
+          "sadness": 0.03,
+          "fear": 0.04,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 464,
+      "version": 0,
+      "time": 35.227,
+      "short": {
+        "state": "to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in an",
         "model": "jev-1.14.0",
         "latency_ms": 69,
         "probabilities": {
-          "joy": 0.31,
-          "annoyance": 0.03,
-          "relief": 0.14,
-          "sadness": 0.03,
-          "fear": 0.13,
-          "surprise": 0.08
+          "joy": 0.13,
+          "annoyance": 0.16,
+          "relief": 0.05,
+          "sadness": 0.06,
+          "fear": 0.06,
+          "surprise": 0.04
+        }
+      },
+      "long": {
+        "state": "to share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in an",
+        "model": "jev-1.14.0",
+        "latency_ms": 69,
+        "probabilities": {
+          "joy": 0.13,
+          "annoyance": 0.1,
+          "relief": 0.04,
+          "sadness": 0.05,
+          "fear": 0.06,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 470,
+      "version": 0,
+      "time": 35.6271,
+      "short": {
+        "state": "share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in an hour!",
+        "model": "jev-1.14.0",
+        "latency_ms": 87,
+        "probabilities": {
+          "joy": 0.18,
+          "annoyance": 0.19,
+          "relief": 0.08,
+          "sadness": 0.05,
+          "fear": 0.04,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "share this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in an hour!",
+        "model": "jev-1.14.0",
+        "latency_ms": 87,
+        "probabilities": {
+          "joy": 0.14,
+          "annoyance": 0.12,
+          "relief": 0.06,
+          "sadness": 0.06,
+          "fear": 0.05,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 477,
+      "version": 0,
+      "time": 36.7596,
+      "short": {
+        "state": "this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in an hour! Happy",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.6,
+          "annoyance": 0.11,
+          "relief": 0.09,
+          "sadness": 0.05,
+          "fear": 0.04,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "this project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in an hour! Happy",
+        "model": "jev-1.14.0",
+        "latency_ms": 75,
+        "probabilities": {
+          "joy": 0.23,
+          "annoyance": 0.1,
+          "relief": 0.06,
+          "sadness": 0.04,
+          "fear": 0.04,
+          "surprise": 0.03
+        }
+      }
+    },
+    {
+      "end": 487,
+      "version": 0,
+      "time": 37.2904,
+      "short": {
+        "state": "project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in an hour! Happy chatting!",
+        "model": "jev-1.14.0",
+        "latency_ms": 69,
+        "probabilities": {
+          "joy": 0.55,
+          "annoyance": 0.12,
+          "relief": 0.1,
+          "sadness": 0.05,
+          "fear": 0.04,
+          "surprise": 0.03
+        }
+      },
+      "long": {
+        "state": "project. I’ve long been interested in using AI to label real-time interactions, and decision models like Jev make it easy to do just that. Click the start dictation button and get chatting, and the decision model will display the most prominent emotions in your words as they are transcribed. I don’t really want to burn through my model credits, so I’ve added a rate limiter to this site. If you hit a limit, check again in an hour! Happy chatting!",
+        "model": "jev-1.14.0",
+        "latency_ms": 69,
+        "probabilities": {
+          "joy": 0.27,
+          "annoyance": 0.09,
+          "relief": 0.05,
+          "sadness": 0.04,
+          "fear": 0.05,
+          "surprise": 0.03
         }
       }
     }

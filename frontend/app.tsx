@@ -55,7 +55,8 @@ function App() {
       <header>
         <div className="shell navigation">
           <h1 className="brand">
-            Real-time topic modeling in live conversation
+            OpenAI’s Realtime API transcribes your conversation, and Jev labels
+            the emotions present over time.
           </h1>
           <Help />
           <Inspector
@@ -69,7 +70,7 @@ function App() {
       </header>
       <main className="shell">
         <div className="title-row">
-          <p>Click start to see it in action! No data is retained.</p>
+          <p>Click to see it in action!</p>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button
