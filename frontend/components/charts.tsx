@@ -6,9 +6,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "./ui/tabs";
 import {
   colors,
   emotions,
-  last,
   lane,
-  number,
   percent,
   type Emotion,
   type Point,
@@ -18,7 +16,7 @@ type Props = {
   points: Point[];
   elapsed: number;
   index: number;
-  live: boolean;
+  cursor: number | null;
   seek: (i: number) => void;
 };
 function ribbon(values: number[], positions: number[], y: number) {
@@ -55,7 +53,7 @@ export const Charts = memo(function Charts({
   points,
   elapsed,
   index,
-  live,
+  cursor,
   seek,
 }: Props) {
   const [view, setView] = useState("lines");
@@ -64,13 +62,13 @@ export const Charts = memo(function Charts({
   const reduceMotion = useReducedMotion();
   const order = useMemo(
     () =>
-      live && lines
+      lines
         ? {
             short: ranked(points, "short", index),
             long: ranked(points, "long", index),
           }
         : { short: emotions, long: emotions },
-    [points, live, lines, index],
+    [points, lines, index],
   );
   const jumps = useMemo(
     () => ({
@@ -80,12 +78,13 @@ export const Charts = memo(function Charts({
     [points, focus],
   );
   const current = points[index];
-  const max = live ? Math.max(5, Math.ceil(elapsed)) : last;
+  const max = Math.max(5, Math.ceil(elapsed));
   const positions = useMemo(
     () => points.map((p) => (100 * p.time) / max),
     [points, max],
   );
-  const steps = live ? 4 : last;
+  const steps = 4;
+  const head = cursor === null ? positions[index] : (100 * cursor) / max;
   function scrub(event: PointerEvent<HTMLDivElement>) {
     if (!points.length) return;
     const rect = event.currentTarget.getBoundingClientRect();
@@ -123,7 +122,7 @@ export const Charts = memo(function Charts({
                 {w === "short" ? "Current" : "Sustained"}
                 <span>{w === "short" ? "Latest words" : "Ongoing themes"}</span>
               </h3>
-              <JumpMenu live={live} seek={seek} jumps={jumps[w]} />
+              <JumpMenu seek={seek} jumps={jumps[w]} />
             </div>
             <div className="plot">
               <div
@@ -141,8 +140,7 @@ export const Charts = memo(function Charts({
                 role="group"
                 aria-label={
                   (w === "short" ? "Current" : "Sustained") +
-                  " probabilities by " +
-                  (live ? "elapsed second" : "moment")
+                  " probabilities by elapsed second"
                 }
               >
                 {lines &&
@@ -156,30 +154,37 @@ export const Charts = memo(function Charts({
                     </div>
                   ))}
                 {Array.from({ length: steps + 1 }, (_, i) => {
-                  const t = live ? Math.round((max * i) / steps) : i;
+                  const t = Math.round((max * i) / steps);
                   return (
                     <span
                       className="tick"
                       key={i}
                       style={{ left: (t / max) * 100 + "%" }}
                     >
-                      {live ? t + "s" : number(i + 1)}
+                      {t + "s"}
                     </span>
                   );
                 })}
-                {current && (
-                  <div
-                    className="playhead"
-                    style={{ left: positions[index] + "%" }}
-                  />
+                {head !== undefined && (
+                  <div className="playhead" style={{ left: head + "%" }} />
                 )}
-                <Traces
-                  points={points}
-                  positions={positions}
-                  window={w}
-                  focus={focus}
-                  lines={lines}
-                />
+                <div
+                  className="traces"
+                  style={{
+                    maskImage:
+                      head === undefined
+                        ? undefined
+                        : `linear-gradient(to right, black ${head}%, rgb(0 0 0 / 18%) ${head}%)`,
+                  }}
+                >
+                  <Traces
+                    points={points}
+                    positions={positions}
+                    window={w}
+                    focus={focus}
+                    lines={lines}
+                  />
+                </div>
                 {current &&
                   emotions.map((e) =>
                     !focus || e === focus ? (
@@ -199,8 +204,9 @@ export const Charts = memo(function Charts({
                 {jumps[w].map((jump) => (
                   <JumpMarker
                     key={jump.index}
+                    future={jump.index > index}
                     jump={jump}
-                    live={live}
+
                     lines={lines}
                     left={positions[jump.index]}
                     seek={seek}
@@ -210,7 +216,7 @@ export const Charts = memo(function Charts({
               <div className="readings">
                 {order[w].map((e) => (
                   <motion.button
-                    layout={live && lines && !reduceMotion ? "position" : false}
+                    layout={lines && !reduceMotion ? "position" : false}
                     transition={{
                       layout: { duration: 0.24, ease: [0.22, 1, 0.36, 1] },
                     }}

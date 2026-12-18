@@ -1,14 +1,14 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { dictate, hosted, type CapturePhase, type Update } from "./mic";
-import type { Snapshot } from "./session";
+import type { Transcript } from "./session";
 
-type Transcript = { revision: number; versions: string[]; points: Snapshot[] };
-const empty: Transcript = { revision: 0, versions: [""], points: [] };
+type Capture = Transcript & { revision: number };
+const empty: Capture = { revision: 0, versions: [""], points: [], words: [] };
 
 function transcript(
-  state: Transcript,
+  state: Capture,
   event: { update: Update; time: number } | "reset",
-): Transcript {
+): Capture {
   if (event === "reset") return empty;
   const { update, time } = event;
   const { revision, versions, points } = state;
@@ -17,11 +17,26 @@ function transcript(
     if (update.revision <= revision) return state;
     // Deltas extend a shared string. Only corrections need a new version,
     // so earlier offsets still resolve to the words Jev actually received.
-    const history = update.text.startsWith(text)
-      ? versions.slice(0, -1)
-      : versions;
+    const extendsText = update.text.startsWith(text);
+    const history = extendsText ? versions.slice(0, -1) : versions;
+    // Preserve arrival times. Space bundled words within the last second
+    // of the update so a pause stays a pause.
+    // A correction replaces a provisional version in one update.
+    // Replaying its entire prefix would wind the playhead back.
+    const start = extendsText
+      ? text.length
+      : update.text.trimEnd().lastIndexOf(" ") + 1;
+    const matches = [...update.text.slice(start).matchAll(/\S+/g)];
+    const previous = state.words.at(-1)?.time ?? 0;
+    const span = Math.min(time - previous, 1);
+    const words = matches.map((match, i) => ({
+      version: history.length,
+      end: start + match.index! + match[0].length,
+      time: time - (span * (matches.length - 1 - i)) / matches.length,
+    }));
     return {
       ...state,
+      words: [...state.words, ...words],
       revision: update.revision,
       versions: [...history, update.text],
     };
@@ -41,14 +56,13 @@ export function useDictation() {
     phase: CapturePhase | "idle";
     message: string;
   }>({ phase: "idle", message: "" });
-  const [{ versions, points }, dispatch] = useReducer(transcript, empty);
+  const [capture, dispatch] = useReducer(transcript, empty);
   const [elapsed, setElapsed] = useState(0);
-  const [selected, seek] = useState<number | null>(null);
+
   const stop = useRef<(() => void) | undefined>(undefined);
   const started = useRef(0);
   const available = hosted || location.hostname === "127.0.0.1";
   const recording = phase === "listening" || phase === "stopping";
-  const index = selected ?? points.length - 1;
 
   useEffect(() => {
     if (phase !== "listening") return;
@@ -62,18 +76,26 @@ export function useDictation() {
   function toggle() {
     if (!available) return location.assign("http://127.0.0.1:5173/#dictation");
     if (stop.current) return stop.current();
-    dispatch("reset");
-    setElapsed(0);
-    seek(null);
+    started.current = performance.now();
+    let fresh = true;
     stop.current = dictate(
       (next, message) => {
-        if (next === "listening") started.current = performance.now();
+        if (next === "listening") {
+          started.current = performance.now();
+          dispatch("reset");
+          fresh = false;
+          setElapsed(0);
+        }
         if (next === "finished") stop.current = undefined;
         setStatus({ phase: next, message });
       },
       (update) => {
         const time = (performance.now() - started.current) / 1000;
-        if (!("text" in update)) setElapsed(time);
+        if (fresh) {
+          dispatch("reset");
+          fresh = false;
+        }
+        setElapsed(time);
         dispatch({ update, time });
       },
     );
@@ -81,15 +103,10 @@ export function useDictation() {
   return {
     phase,
     message,
-    versions,
-    points,
+    capture,
     elapsed,
-    selected,
-    index,
-    seek,
     recording,
     available,
     toggle,
-    stop: () => stop.current?.(),
   };
 }

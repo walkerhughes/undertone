@@ -22,26 +22,29 @@ export function Help() {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>How it works</DialogTitle>
-          <DialogDescription>
-            Jev estimates which emotions the words express. Several can appear
-            at once.
-          </DialogDescription>
         </DialogHeader>
-        <ul className="list-disc space-y-2 pl-5 text-sm leading-6">
-          <li>
-            <strong>Current</strong> follows the latest words.{" "}
-            <strong>Sustained</strong> tracks recurring emotions.
-          </li>
-          <li>Drag a chart or click a diamond to see what changed.</li>
-          <li>
-            Select an emotion to isolate it. Wider ribbons mean higher
-            probability.
-          </li>
-          <li>
-            OpenAI transcribes your audio. TypeSafe receives up to 80 recent
-            words.
-          </li>
-        </ul>
+        <DialogDescription asChild>
+          <ul className="list-disc space-y-2 pl-5 text-sm leading-6 text-foreground">
+            <li>
+              As you speak, OpenAI’s Realtime API transcribes your words and
+              TypeSafe’s Jev identifies the emotions present.
+            </li>
+            <li>
+              <strong>Current</strong> tracks what’s being expressed in the
+              moment. <strong>Sustained</strong> tracks which emotions persist
+              over time.
+            </li>
+            <li>
+              Replay a transcript or drag across either chart to see how
+              individual words change the predictions.
+            </li>
+            <li>
+              Check out the <strong>Biggest jumps</strong> to find the moments
+              when predictions changed most.
+            </li>
+          </ul>
+        </DialogDescription>
+        <p className="text-sm">Have fun!</p>
       </DialogContent>
     </Dialog>
   );

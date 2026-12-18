@@ -10,7 +10,6 @@ import { Tooltip, TooltipTrigger, TooltipContent } from "./ui/tooltip";
 import {
   lane,
   clock,
-  number,
   colors,
   emotions,
   percent,
@@ -57,15 +56,8 @@ export function biggestJumps(
 function change(jump: Jump) {
   return (jump.delta > 0 ? "+" : "") + jump.delta + " pp";
 }
-function stamp(jump: Jump, live: boolean) {
-  return live ? clock(jump.time) : "Line " + number(jump.index + 1);
-}
-type Navigation = { live: boolean; seek: (index: number) => void };
-export function JumpMenu({
-  jumps,
-  live,
-  seek,
-}: { jumps: Jump[] } & Navigation) {
+type Navigation = { seek: (index: number) => void };
+export function JumpMenu({ jumps, seek }: { jumps: Jump[] } & Navigation) {
   if (!jumps.length) return null;
   return (
     <DropdownMenu>
@@ -89,7 +81,7 @@ export function JumpMenu({
             <span className="capitalize">{jump.emotion}</span>
             <span className="ml-auto font-mono text-xs">{change(jump)}</span>
             <span className="w-14 text-right font-mono text-xs text-muted-foreground">
-              {stamp(jump, live)}
+              {clock(jump.time)}
             </span>
           </DropdownMenuItem>
         ))}
@@ -102,18 +94,23 @@ export function JumpMarker({
   jump,
   left,
   lines,
-  live,
+  future,
   seek,
-}: { jump: Jump; left: number; lines: boolean } & Navigation) {
+}: { jump: Jump; future: boolean; left: number; lines: boolean } & Navigation) {
   const { emotion, index, from, to } = jump;
   const top = lines ? 100 * (1 - to) : lane(emotion);
-  const label = emotion + " " + change(jump) + " · " + stamp(jump, live);
+  const label = emotion + " " + change(jump) + " · " + clock(jump.time);
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <button
           className="jump"
-          style={{ left: left + "%", top: top + "%", color: colors[emotion] }}
+          style={{
+            opacity: future ? 0.3 : 1,
+            left: left + "%",
+            top: top + "%",
+            color: colors[emotion],
+          }}
           aria-label={"Jump to " + label}
           onPointerDown={(event) => event.stopPropagation()}
           onClick={() => seek(index)}
@@ -121,7 +118,7 @@ export function JumpMarker({
       </TooltipTrigger>
       <TooltipContent sideOffset={3}>
         <span className="capitalize">{emotion}</span> {percent(from)} →{" "}
-        {percent(to)} ({change(jump)}) · {stamp(jump, live)}
+        {percent(to)} ({change(jump)}) · {clock(jump.time)}
       </TooltipContent>
     </Tooltip>
   );

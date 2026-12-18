@@ -1,15 +1,8 @@
-import {
-  useState,
-  useEffect,
-  useLayoutEffect,
-  useCallback,
-  useRef,
-} from "react";
+import { useState, useEffect } from "react";
+import { atTime, type Transcript } from "../session";
 import { Pause, Play, RotateCcw, ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
 import { Slider } from "./ui/slider";
-import { Transcription, TranscriptionSegment } from "./transcription";
-import { frames, last, number } from "../session";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -17,144 +10,122 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
 } from "./ui/dropdown-menu";
-const segments = frames.map((frame, i) => ({
-  text: frame.line,
-  startSecond: i,
-  endSecond: i + 1,
-}));
 
-export function useReplay() {
-  const [index, setIndex] = useState(4);
+export function useReplay({ points, words }: Transcript) {
+  // A selected reading shows the exact Jev prefix. A time cursor follows
+  // incoming words independently of the most recent classification.
+  const [selected, select] = useState<number | null>(null);
+  const [cursor, setCursor] = useState<number | null>(null);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState("1");
-
-  const seek = useCallback((i: number) => {
+  const duration = Math.max(points.at(-1)?.time ?? 0, words.at(-1)?.time ?? 0);
+  const time =
+    cursor ?? (selected === null ? duration : (points[selected]?.time ?? 0));
+  const index = selected ?? atTime(points, time);
+  function seek(i: number | null) {
     setPlaying(false);
-    setIndex(i);
-  }, []);
+    setCursor(null);
+    select(i);
+  }
+  function scrub(t: number) {
+    seek(null);
+    setCursor(t);
+  }
+  function restart() {
+    scrub(0);
+    setPlaying(true);
+  }
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(
-      () => {
-        setIndex(index + 1);
-        if (index + 1 === last) setPlaying(false);
-      },
-      3200 / Number(speed),
-    );
-    return () => clearTimeout(timer);
-  }, [index, speed, playing]);
+    const start = performance.now();
+    const timer = setInterval(() => {
+      const t = time + ((performance.now() - start) * Number(speed)) / 1000;
+      if (t >= duration) seek(null);
+      else setCursor(t);
+    }, 40);
+    return () => clearInterval(timer);
+    // Anchor to the starting playhead, including after a speed change.
+  }, [playing, speed, duration]);
   return {
-    index,
-    seek,
     playing,
-    setPlaying,
     speed,
     setSpeed,
-    restart() {
-      setIndex(0);
-      setPlaying(true);
+    index,
+    last: points.length - 1,
+    time,
+    duration,
+    selected,
+    cursor,
+    seek,
+    scrub,
+    restart,
+    toggle() {
+      if (playing) setPlaying(false);
+      else if (time >= duration) restart();
+      else {
+        scrub(time);
+        setPlaying(true);
+      }
     },
   };
 }
 
 export function Replay({ player }: { player: ReturnType<typeof useReplay> }) {
-  const { index, playing, seek, setPlaying, speed, setSpeed, restart } = player;
-  const active = useRef<HTMLButtonElement>(null);
-  useLayoutEffect(() => {
-    const el = active.current;
-    if (el?.parentElement) {
-      const box = el.parentElement;
-      function align() {
-        if (!el) return;
-        if (matchMedia("(max-width:820px)").matches) {
-          box.scrollTop = el.offsetTop - 6;
-        } else if (
-          el.offsetTop < box.scrollTop ||
-          el.offsetTop + el.offsetHeight > box.scrollTop + box.clientHeight
-        ) {
-          box.scrollTop = el.offsetTop - 12;
-        }
-      }
-      align();
-      const observer = new ResizeObserver(align);
-      observer.observe(box);
-      observer.observe(el);
-      return () => observer.disconnect();
-    }
-  }, [index]);
-
+  const { playing, speed, setSpeed, restart, time, duration } = player;
   return (
-    <>
-      <Transcription
-        id="lines"
-        className="block"
-        segments={segments}
-        currentTime={index}
-        onSeek={seek}
+    <div className="transport">
+      <Button
+        size="icon-sm"
+        variant="ghost"
+        id="restart"
+        aria-label="Play from beginning"
+        onClick={restart}
       >
-        {(segment, i) => (
-          <TranscriptionSegment
-            key={i}
-            ref={index === i ? active : null}
-            index={i}
-            segment={segment}
-            aria-current={i === index}
-            data-future={i > index}
-            data-number={number(i + 1)}
-          />
-        )}
-      </Transcription>
-      <div className="transport">
-        <Button
-          size="icon-sm"
-          variant="ghost"
-          id="restart"
-          aria-label="Play from beginning"
-          onClick={restart}
-        >
-          <RotateCcw />
-        </Button>
-        <Button
-          id="play"
-          aria-label={playing ? "Pause" : "Play"}
-          className="rounded-full"
-          size="icon"
-          onClick={() => {
-            if (index === last) restart();
-            else setPlaying(!playing);
-          }}
-        >
-          {playing ? (
-            <Pause fill="currentColor" />
-          ) : (
-            <Play fill="currentColor" />
-          )}
-        </Button>
-        <Slider
-          aria-label="Conversation moment"
-          min={1}
-          max={frames.length}
-          step={1}
-          value={[index + 1]}
-          onValueChange={(v) => seek(v[0] - 1)}
-        />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button size="sm" variant="ghost" aria-label="Playback speed">
-              {speed}×<ChevronDown />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuRadioGroup value={speed} onValueChange={setSpeed}>
-              {["0.5", "1", "1.5", "2"].map((s) => (
-                <DropdownMenuRadioItem key={s} value={s}>
-                  {s}×
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-    </>
+        <RotateCcw />
+      </Button>
+      <Button
+        id="play"
+        aria-label={playing ? "Pause" : "Play"}
+        className="rounded-full"
+        size="icon"
+        onClick={player.toggle}
+      >
+        {playing ? <Pause fill="currentColor" /> : <Play fill="currentColor" />}
+      </Button>
+      <Slider
+        aria-label="Conversation moment"
+        min={0}
+        max={duration}
+        step={0.01}
+        value={[time]}
+        onValueChange={([t]) => player.scrub(t)}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            const next = player.index + (event.key === "ArrowRight" ? 1 : -1);
+            if (next >= 0 && next <= player.last) player.seek(next);
+          } else if (event.key === "End") {
+            event.preventDefault();
+            player.seek(null);
+          }
+        }}
+      />
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button size="sm" variant="ghost" aria-label="Playback speed">
+            {speed}×<ChevronDown />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuRadioGroup value={speed} onValueChange={setSpeed}>
+            {["0.5", "1", "1.5", "2"].map((s) => (
+              <DropdownMenuRadioItem key={s} value={s}>
+                {s}×
+              </DropdownMenuRadioItem>
+            ))}
+          </DropdownMenuRadioGroup>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 }

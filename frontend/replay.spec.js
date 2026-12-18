@@ -4,137 +4,78 @@ for (const width of [1280, 390, 320]) {
   test("compare and inspect at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 820 });
     await page.goto(url);
-    const nav = page.getByRole("navigation");
-    const demo = nav.getByRole("button", { name: "Demo" });
-    const live = nav.getByRole("button", { name: "Live Dictation" });
-    await expect(demo).toHaveAttribute("aria-current", "page");
-    await expect(page.locator("#mic")).toHaveCount(0);
-    await live.click();
-    await expect(live).toHaveAttribute("aria-current", "page");
-    await expect(page.locator("#mic")).toHaveText("Open dictation");
-    await demo.click();
-    await page.waitForSelector("#lines");
-    await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator("strong")).toHaveText([
-      "6%",
-      "77%",
-      "97%",
-      "6%",
-      "5%",
-      "11%",
-      "33%",
-      "14%",
-      "19%",
-      "6%",
-      "7%",
-      "3%",
-    ]);
-    await expect(page.locator(".playhead").first()).toHaveAttribute(
-      "style",
-      /66.66/,
+    await expect(page.locator("h1")).toHaveText(
+      "Real-time topic-modeling in live conversation",
     );
-    await page.screenshot({
-      path: "test-results/preview" + width + ".png",
-      fullPage: true,
-    });
+    await expect(page.locator(".transcript h2")).toHaveText("Transcript");
+    await expect(page.locator("nav")).toHaveCount(0);
+    await expect(page.locator("#mic")).toHaveText("Open dictation");
+    await expect(page.locator("#speech")).not.toBeEmpty();
+    await page.evaluate(() => document.fonts.ready);
     await expect(page.locator(".series polyline")).toHaveCount(12);
     const short = page.locator(".window").first();
     const long = page.locator(".window").last();
     await expect(short.locator("h3")).toContainText("Current");
     await expect(long.locator("h3")).toContainText("Sustained");
     await expect(short.locator(".jump")).toHaveCount(3);
-    await short
-      .getByRole("button", { name: "Jump to annoyance -80 pp · Line 02" })
-      .click();
-    await expect(page.locator(".counter")).toHaveText("02 / 07");
+    await short.locator(".jump").first().click();
+    await expect(page.locator("[data-past]")).toBeVisible();
     await long.getByRole("button", { name: "Biggest jumps" }).click();
-    const items = page.getByRole("menuitem");
-    await expect(items).toHaveText([
-      /joy.*\+48 pp.*06/i,
-      /annoyance.*-17 pp.*05/i,
-      /relief.*-10 pp.*07/i,
-    ]);
-    await items.first().click();
-    await expect(page.locator('[aria-current="true"]')).toContainText(
-      "telling jokes",
-    );
-
-    await page
-      .getByRole("button", { name: /^fear$/i })
-      .first()
-      .click();
+    await expect(page.getByRole("menuitem")).toHaveCount(3);
+    await page.getByRole("menuitem").first().click();
+    await short.getByRole("button", { name: "joy", exact: true }).click();
     await expect(page.locator('.series g[opacity="1"] polyline')).toHaveCount(
       2,
     );
-    await page
-      .getByRole("button", { name: /^fear$/i })
-      .first()
-      .click();
     await page.getByRole("tab", { name: "Ribbons" }).click();
-    await expect(page.locator(".ribbons i")).toHaveCount(12);
-    await short
-      .getByRole("button", { name: "Jump to relief +95 pp · Line 05" })
-      .click();
-    await expect(page.locator(".counter")).toHaveText("05 / 07");
+    await expect(page.locator(".ribbons i")).toHaveCount(2);
     await page.click("#inspect");
-    await expect(page.getByRole("dialog")).toContainText("78 words");
-    await expect(page.getByRole("dialog")).toContainText(
-      "They cancelled my train",
-    );
-    expect(
-      await page
-        .getByRole("dialog")
-        .evaluate((el) => el.scrollWidth <= el.clientWidth),
-    ).toBeTruthy();
+    await expect(page.getByRole("dialog")).toContainText("Shared excerpt");
+    await expect(page.getByRole("dialog")).toContainText("Exact Jev questions");
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toBeHidden();
+    await page.getByRole("button", { name: "How it works" }).click();
+    await expect(page.getByRole("dialog").locator("li")).toHaveCount(4);
+    await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Playback speed" }).click();
     await page.getByRole("menuitemradio", { name: "2×" }).click();
     await expect(
       page.getByRole("button", { name: "Playback speed" }),
-    ).toHaveText("2×");
-    await page
-      .locator(".graph")
-      .first()
-      .click({ position: { x: 1, y: 20 } });
-    await expect(page.locator(".counter")).toHaveText("01 / 07");
-    await page.getByRole("slider").press("ArrowRight");
-    await expect(page.locator(".counter")).toHaveText("02 / 07");
-    await page.locator("#lines button").nth(2).click();
-    await expect(page.locator("strong")).toHaveText([
-      "8%",
-      "4%",
-      "2%",
-      "4%",
-      "1%",
-      "2%",
-      "58%",
-      "2%",
-      "2%",
-      "6%",
-      "2%",
-      "3%",
-    ]);
+    ).toContainText("2×");
     expect(
       await page.evaluate(() => document.body.scrollWidth <= innerWidth),
-    ).toBeTruthy();
+    ).toBe(true);
   });
 }
-test("play, pause and replay", async ({ page }) => {
+test("replay synchronizes words, readings and both chart styles", async ({
+  page,
+}) => {
   await page.clock.install();
   await page.goto(url);
-  await page.click("#restart");
-  await page.clock.fastForward(3300);
-  await expect(page.locator(".counter")).toHaveText("02 / 07");
+  const transcript = await page.locator("#speech").textContent();
   await page.click("#play");
-  await page.clock.fastForward(3400);
-  await expect(page.locator(".counter")).toHaveText("02 / 07");
-  await page.getByRole("slider").press("End");
+  await page.clock.fastForward(2000);
   await page.click("#play");
-  await expect(page.locator(".counter")).toHaveText("01 / 07");
+  const word = page.locator("#speech mark");
+  await expect(word).toHaveText(/^\S+$/);
+  await expect(page.locator("[data-future]")).toBeVisible();
+  await expect(page.locator("#speech")).toHaveText(transcript);
+  const counter = await page.locator(".counter").textContent();
+  await page.clock.fastForward(3000);
+  await expect(page.locator(".counter")).toHaveText(counter);
+  for (const tab of ["Time series", "Ribbons"]) {
+    await page.getByRole("tab", { name: tab }).click();
+    const masks = await page
+      .locator(".traces")
+      .evaluateAll((els) => els.map((e) => getComputedStyle(e).maskImage));
+    expect(masks[0]).toContain("linear-gradient");
+    expect(masks[1]).toBe(masks[0]);
+  }
+  await page.click("#play");
+  await page.clock.fastForward(65000);
+  await expect(page.locator("[data-future]")).toHaveCount(0);
+  await expect(page.locator("#play")).toHaveAccessibleName("Play");
 });
-
-test("dictate, switch views, and finish without losing the transcript", async ({
+test("dictate, rewind, replay and revisit the example without losing the transcript", async ({
   browserName,
 }) => {
   test.skip(browserName !== "chromium", "Uses Chromium's synthetic microphone");
@@ -183,7 +124,6 @@ test("dictate, switch views, and finish without losing the transcript", async ({
       send({ ready: true });
     });
     await page.goto(origin);
-    await page.getByRole("button", { name: "Live Dictation" }).click();
     await page.getByRole("button", { name: "Start dictation" }).click();
     await expect(page.locator("#speech")).toHaveText(state);
     await expect(
@@ -325,30 +265,26 @@ test("dictate, switch views, and finish without losing the transcript", async ({
       await page.getByRole("slider").press("ArrowRight");
       await expect(fear).toContainText("99%");
       await page.getByRole("slider").press("End");
-      await expect(page.locator("#speech mark")).toHaveText("was");
-      await previous.click();
+      await expect(page.locator("#speech")).toHaveText(final);
+      await page.getByRole("slider").press("ArrowLeft");
       await expect(page.locator("[data-past]")).toContainText(early);
-      await page.getByRole("button", { name: "Latest" }).click();
+      await page.getByRole("slider").press("End");
       await expect(page.locator("#speech")).toHaveText(final);
     }
     await page.getByRole("button", { name: "Biggest jumps" }).first().click();
     await page.getByRole("menuitem").filter({ hasText: "+84 pp" }).click();
     await expect(page.locator("#speech mark")).toHaveText("I'm scared.");
-    await page.getByRole("button", { name: "Demo", exact: true }).click();
-    await expect(page.locator("#lines")).toBeVisible();
-    await page
-      .getByRole("button", { name: "Live Dictation", exact: true })
-      .click({ timeout: 2000 });
-    await expect(page.locator("[data-past]")).toHaveText(jump);
-    await expect(page.locator("#speech mark")).toHaveText("I'm scared.");
-    await page.getByRole("button", { name: "Latest" }).click();
+    await page.getByRole("button", { name: "Example", exact: true }).click();
+    await expect(page.locator("#speech")).not.toHaveText(final);
+    await page.getByRole("button", { name: "My transcript" }).click();
     await expect(page.locator("#speech")).toHaveText(final);
-
-    // Leaving a recording must stop capture while preserving its last result.
+    await page.click("#restart");
+    await expect(page.locator("[data-future]")).toBeVisible();
+    await expect(page.locator("#play")).toHaveAccessibleName("Play");
+    await expect(page.locator("#speech")).toHaveText(final);
     await page.getByRole("button", { name: "New dictation" }).click();
     await expect(page.locator("#speech")).toHaveText(state);
-    await page.getByRole("button", { name: "Demo", exact: true }).click();
-    await page.getByRole("button", { name: "Live Dictation" }).click();
+    await page.getByRole("button", { name: "Stop dictation" }).click();
     await expect(page.getByRole("status")).toHaveText("Dictation complete");
     await expect(page.locator("#speech")).toHaveText(state);
   } finally {
@@ -370,7 +306,6 @@ test("cancel while connecting, then retry after a server error", async ({
       socket.send(JSON.stringify({ error: "Service unavailable" }));
   });
   await page.goto(origin);
-  await page.getByRole("button", { name: "Live Dictation" }).click();
   const start = page.getByRole("button", { name: "Start dictation" });
   await start.click();
   await expect.poll(() => connections).toBe(1);
@@ -403,7 +338,6 @@ if (process.env.VITE_LIVE_URL) {
       socket.send(JSON.stringify({ error: "Session limit reached." }));
     });
     await page.goto(origin);
-    await page.getByRole("button", { name: "Live Dictation" }).click();
     const start = page.getByRole("button", { name: "Start dictation" });
     await expect(start).toBeEnabled();
     await expect(page.getByLabel("Access code")).toHaveCount(0);
