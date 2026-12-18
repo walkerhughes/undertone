@@ -1,6 +1,6 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { AudioLines, Mic, Square } from "lucide-react";
+import { Mic, Square } from "lucide-react";
 import { Button } from "./components/ui/button";
 import {
   Tooltip,
@@ -54,10 +54,9 @@ function App() {
     <TooltipProvider>
       <header>
         <div className="shell navigation">
-          <div className="brand">
-            <AudioLines size={23} strokeWidth={2.5} />
-            Undertone
-          </div>
+          <h1 className="brand">
+            Real-time topic modeling in live conversation
+          </h1>
           <Help />
           <Inspector
             reading={points[index]}
@@ -70,7 +69,7 @@ function App() {
       </header>
       <main className="shell">
         <div className="title-row">
-          <h1>Real-time topic-modeling in live conversation</h1>
+          <p>Click start to see it in action! No data is retained.</p>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button

@@ -4,9 +4,10 @@ for (const width of [1280, 390, 320]) {
   test("compare and inspect at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 820 });
     await page.goto(url);
-    await expect(page.locator("h1")).toHaveText(
-      "Real-time topic-modeling in live conversation",
+    await expect(page.locator("header h1")).toHaveText(
+      "Real-time topic modeling in live conversation",
     );
+    await expect(page.locator(".title-row p")).toHaveCSS("font-weight", "400");
     await expect(page.locator(".transcript h2")).toHaveText("Transcript");
     await expect(page.locator("nav")).toHaveCount(0);
     await expect(page.locator("#mic")).toHaveText("Open dictation");
