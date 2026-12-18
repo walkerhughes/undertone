@@ -1,40 +1,46 @@
-"""Independent Jev probabilities for the two rolling excerpts."""
+"""Current and sustained expression in one shared Jev state."""
 
-import asyncio
 from time import perf_counter
 
 from typesafe_sdk import Noul
 
 MODEL = "jev-1.14.0"
 
-EMOTIONS = ("joy", "frustration", "relief", "sadness", "fear", "surprise")
+EMOTIONS = ("joy", "annoyance", "relief", "sadness", "fear", "surprise")
+TEMPLATES = {
+    "current": (
+        "Is there enough evidence to be reasonably confident that the speaker currently expresses {emotion} in their most recent words? Earlier conversation is provided for interpretation. "
+        "Discount emotions that were expressed previously but are no longer evident. "
+        "Exclude emotions attributed only to other people. "
+        "Judge the words alone."
+    ),
+    "sustained": (
+        "Is there enough evidence to be reasonably confident that the speaker expresses {emotion} as an ongoing or recurring emotional theme in this conversation? Consider the broader context, giving greater weight to recent statements. "
+        "Discount emotions that have clearly been resolved or superseded. "
+        "Exclude emotions attributed only to other people. "
+        "Judge the words alone."
+    ),
+}
 QUESTIONS = {
-    e: Noul(
-        instructions=f"Does the speaker express {e} anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone."
-    )
-    for e in EMOTIONS
+    f"{scope}_{emotion}": Noul(instructions=template.format(emotion=emotion))
+    for scope, template in TEMPLATES.items()
+    for emotion in EMOTIONS
 }
 
 
-def excerpts(words):
-    return " ".join(words[-20:]), " ".join(words[-80:])
-
-
 async def classify(client, text):
-    short_text, long_text = excerpts(text.split())
+    state = " ".join(text.split()[-80:])
+    start = perf_counter()
+    result = await client.system_one(state=state, model=MODEL, questions=QUESTIONS)
+    latency = round((perf_counter() - start) * 1000, 2)
 
-    async def ask(state):
-        start = perf_counter()
-        result = await client.system_one(state=state, model=MODEL, questions=QUESTIONS)
+    def reading(scope):
         return {
             "state": state,
             "model": result.model,
-            "latency_ms": round((perf_counter() - start) * 1000, 2),
-            "probabilities": {e: result.answers[e].noul for e in EMOTIONS},
+            "latency_ms": latency,
+            "probabilities": {e: result.answers[f"{scope}_{e}"].noul for e in EMOTIONS},
         }
 
-    if short_text == long_text:
-        short = long = await ask(short_text)
-    else:
-        short, long = await asyncio.gather(ask(short_text), ask(long_text))
-    return {"short": short, "long": long}
+    # Keep the existing WebSocket keys for both charts.
+    return {"short": reading("current"), "long": reading("sustained")}

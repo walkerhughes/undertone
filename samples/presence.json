@@ -1,11 +1,17 @@
 {
   "questions": {
-    "joy": "Does the speaker express joy anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone.",
-    "frustration": "Does the speaker express frustration anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone.",
-    "relief": "Does the speaker express relief anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone.",
-    "sadness": "Does the speaker express sadness anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone.",
-    "fear": "Does the speaker express fear anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone.",
-    "surprise": "Does the speaker express surprise anywhere in this excerpt, explicitly or implicitly? Exclude emotions attributed only to other people. Judge the words alone."
+    "current_joy": "Is there enough evidence to be reasonably confident that the speaker currently expresses joy in their most recent words? Earlier conversation is provided for interpretation. Discount emotions that were expressed previously but are no longer evident. Exclude emotions attributed only to other people. Judge the words alone.",
+    "current_annoyance": "Is there enough evidence to be reasonably confident that the speaker currently expresses annoyance in their most recent words? Earlier conversation is provided for interpretation. Discount emotions that were expressed previously but are no longer evident. Exclude emotions attributed only to other people. Judge the words alone.",
+    "current_relief": "Is there enough evidence to be reasonably confident that the speaker currently expresses relief in their most recent words? Earlier conversation is provided for interpretation. Discount emotions that were expressed previously but are no longer evident. Exclude emotions attributed only to other people. Judge the words alone.",
+    "current_sadness": "Is there enough evidence to be reasonably confident that the speaker currently expresses sadness in their most recent words? Earlier conversation is provided for interpretation. Discount emotions that were expressed previously but are no longer evident. Exclude emotions attributed only to other people. Judge the words alone.",
+    "current_fear": "Is there enough evidence to be reasonably confident that the speaker currently expresses fear in their most recent words? Earlier conversation is provided for interpretation. Discount emotions that were expressed previously but are no longer evident. Exclude emotions attributed only to other people. Judge the words alone.",
+    "current_surprise": "Is there enough evidence to be reasonably confident that the speaker currently expresses surprise in their most recent words? Earlier conversation is provided for interpretation. Discount emotions that were expressed previously but are no longer evident. Exclude emotions attributed only to other people. Judge the words alone.",
+    "sustained_joy": "Is there enough evidence to be reasonably confident that the speaker expresses joy as an ongoing or recurring emotional theme in this conversation? Consider the broader context, giving greater weight to recent statements. Discount emotions that have clearly been resolved or superseded. Exclude emotions attributed only to other people. Judge the words alone.",
+    "sustained_annoyance": "Is there enough evidence to be reasonably confident that the speaker expresses annoyance as an ongoing or recurring emotional theme in this conversation? Consider the broader context, giving greater weight to recent statements. Discount emotions that have clearly been resolved or superseded. Exclude emotions attributed only to other people. Judge the words alone.",
+    "sustained_relief": "Is there enough evidence to be reasonably confident that the speaker expresses relief as an ongoing or recurring emotional theme in this conversation? Consider the broader context, giving greater weight to recent statements. Discount emotions that have clearly been resolved or superseded. Exclude emotions attributed only to other people. Judge the words alone.",
+    "sustained_sadness": "Is there enough evidence to be reasonably confident that the speaker expresses sadness as an ongoing or recurring emotional theme in this conversation? Consider the broader context, giving greater weight to recent statements. Discount emotions that have clearly been resolved or superseded. Exclude emotions attributed only to other people. Judge the words alone.",
+    "sustained_fear": "Is there enough evidence to be reasonably confident that the speaker expresses fear as an ongoing or recurring emotional theme in this conversation? Consider the broader context, giving greater weight to recent statements. Discount emotions that have clearly been resolved or superseded. Exclude emotions attributed only to other people. Judge the words alone.",
+    "sustained_surprise": "Is there enough evidence to be reasonably confident that the speaker expresses surprise as an ongoing or recurring emotional theme in this conversation? Consider the broader context, giving greater weight to recent statements. Discount emotions that have clearly been resolved or superseded. Exclude emotions attributed only to other people. Judge the words alone."
   },
   "frames": [
     {
@@ -13,201 +19,201 @@
       "short": {
         "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened.",
         "model": "jev-1.14.0",
-        "latency_ms": 246.32,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.02,
-          "frustration": 0.99,
-          "relief": 0.02,
-          "sadness": 0.18,
-          "fear": 0.03,
-          "surprise": 0.27
+          "joy": 0.01,
+          "annoyance": 0.94,
+          "relief": 0.01,
+          "sadness": 0.07,
+          "fear": 0.02,
+          "surprise": 0.06
         }
       },
       "long": {
         "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened.",
         "model": "jev-1.14.0",
-        "latency_ms": 246.32,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.02,
-          "frustration": 0.99,
-          "relief": 0.02,
-          "sadness": 0.18,
-          "fear": 0.03,
-          "surprise": 0.27
+          "joy": 0.01,
+          "annoyance": 0.74,
+          "relief": 0.01,
+          "sadness": 0.06,
+          "fear": 0.02,
+          "surprise": 0.05
         }
       }
     },
     {
       "line": "Anyway, changing topics, I went to the park this afternoon.",
       "short": {
-        "state": "morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon.",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon.",
         "model": "jev-1.14.0",
-        "latency_ms": 77.62,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.18,
-          "frustration": 0.96,
-          "relief": 0.07,
-          "sadness": 0.73,
-          "fear": 0.07,
-          "surprise": 0.57
+          "joy": 0.05,
+          "annoyance": 0.14,
+          "relief": 0.02,
+          "sadness": 0.05,
+          "fear": 0.02,
+          "surprise": 0.03
         }
       },
       "long": {
         "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon.",
         "model": "jev-1.14.0",
-        "latency_ms": 151.11,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.1,
-          "frustration": 0.99,
-          "relief": 0.03,
-          "sadness": 0.22,
-          "fear": 0.04,
-          "surprise": 0.26
+          "joy": 0.02,
+          "annoyance": 0.67,
+          "relief": 0.02,
+          "sadness": 0.07,
+          "fear": 0.02,
+          "surprise": 0.03
         }
       }
     },
     {
       "line": "The path runs along the river past the boat ramp.",
       "short": {
-        "state": "Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp.",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp.",
         "model": "jev-1.14.0",
-        "latency_ms": 176.33,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.14,
-          "frustration": 0.08,
-          "relief": 0.06,
-          "sadness": 0.05,
-          "fear": 0.03,
-          "surprise": 0.04
+          "joy": 0.04,
+          "annoyance": 0.08,
+          "relief": 0.02,
+          "sadness": 0.04,
+          "fear": 0.01,
+          "surprise": 0.02
         }
       },
       "long": {
         "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp.",
         "model": "jev-1.14.0",
-        "latency_ms": 129.72,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.11,
-          "frustration": 0.99,
-          "relief": 0.04,
-          "sadness": 0.22,
-          "fear": 0.03,
-          "surprise": 0.26
+          "joy": 0.02,
+          "annoyance": 0.58,
+          "relief": 0.02,
+          "sadness": 0.06,
+          "fear": 0.02,
+          "surprise": 0.03
         }
       }
     },
     {
       "line": "I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
       "short": {
-        "state": "I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
         "model": "jev-1.14.0",
-        "latency_ms": 86.08,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.06,
-          "frustration": 0.03,
-          "relief": 0.04,
+          "joy": 0.05,
+          "annoyance": 0.07,
+          "relief": 0.02,
           "sadness": 0.03,
-          "fear": 0.03,
-          "surprise": 0.03
+          "fear": 0.02,
+          "surprise": 0.02
         }
       },
       "long": {
         "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts.",
         "model": "jev-1.14.0",
-        "latency_ms": 113.31,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.12,
-          "frustration": 0.99,
-          "relief": 0.05,
-          "sadness": 0.22,
-          "fear": 0.04,
-          "surprise": 0.23
+          "joy": 0.03,
+          "annoyance": 0.5,
+          "relief": 0.02,
+          "sadness": 0.07,
+          "fear": 0.02,
+          "surprise": 0.03
         }
       }
     },
     {
       "line": "My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
       "short": {
-        "state": "tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
+        "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
         "model": "jev-1.14.0",
-        "latency_ms": 95.18,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.86,
-          "frustration": 0.09,
-          "relief": 0.99,
-          "sadness": 0.19,
-          "fear": 0.63,
-          "surprise": 0.22
+          "joy": 0.77,
+          "annoyance": 0.06,
+          "relief": 0.97,
+          "sadness": 0.06,
+          "fear": 0.05,
+          "surprise": 0.11
         }
       },
       "long": {
         "state": "They cancelled my train again. I'm furious. I've spent all morning on hold and nobody will even explain what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again.",
         "model": "jev-1.14.0",
-        "latency_ms": 114.14,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.93,
-          "frustration": 0.99,
-          "relief": 0.99,
-          "sadness": 0.34,
-          "fear": 0.38,
-          "surprise": 0.36
+          "joy": 0.14,
+          "annoyance": 0.33,
+          "relief": 0.19,
+          "sadness": 0.06,
+          "fear": 0.07,
+          "surprise": 0.03
         }
       }
     },
     {
       "line": "He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
       "short": {
-        "state": "He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
+        "state": "what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again. He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
         "model": "jev-1.14.0",
-        "latency_ms": 68.74,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.99,
-          "frustration": 0.02,
-          "relief": 0.81,
-          "sadness": 0.22,
-          "fear": 0.04,
-          "surprise": 0.54
+          "joy": 0.95,
+          "annoyance": 0.02,
+          "relief": 0.57,
+          "sadness": 0.02,
+          "fear": 0.02,
+          "surprise": 0.04
         }
       },
       "long": {
         "state": "what happened. Anyway, changing topics, I went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again. He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried.",
         "model": "jev-1.14.0",
-        "latency_ms": 89.95,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.99,
-          "frustration": 0.24,
-          "relief": 0.99,
-          "sadness": 0.31,
-          "fear": 0.48,
-          "surprise": 0.31
+          "joy": 0.62,
+          "annoyance": 0.03,
+          "relief": 0.38,
+          "sadness": 0.07,
+          "fear": 0.08,
+          "surprise": 0.04
         }
       }
     },
     {
       "line": "We've made plans for Sunday lunch.",
       "short": {
-        "state": "I'm so happy to hear his voice again. We both laughed until we cried. We've made plans for Sunday lunch.",
+        "state": "went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again. He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried. We've made plans for Sunday lunch.",
         "model": "jev-1.14.0",
-        "latency_ms": 94.44,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.99,
-          "frustration": 0.02,
-          "relief": 0.64,
-          "sadness": 0.08,
+          "joy": 0.92,
+          "annoyance": 0.01,
+          "relief": 0.37,
+          "sadness": 0.02,
           "fear": 0.02,
-          "surprise": 0.21
+          "surprise": 0.04
         }
       },
       "long": {
         "state": "went to the park this afternoon. The path runs along the river past the boat ramp. I took the footbridge across to the other bank and followed the trail around the bend toward the tennis courts. My sister called from the hospital. Dad's surgery went well. What a relief. I can finally breathe again. He's awake and telling jokes already. I'm so happy to hear his voice again. We both laughed until we cried. We've made plans for Sunday lunch.",
         "model": "jev-1.14.0",
-        "latency_ms": 91.47,
+        "latency_ms": null,
         "probabilities": {
-          "joy": 0.99,
-          "frustration": 0.05,
-          "relief": 0.99,
-          "sadness": 0.28,
-          "fear": 0.53,
-          "surprise": 0.3
+          "joy": 0.64,
+          "annoyance": 0.02,
+          "relief": 0.28,
+          "sadness": 0.04,
+          "fear": 0.07,
+          "surprise": 0.03
         }
       }
     }

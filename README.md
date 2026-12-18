@@ -1,8 +1,10 @@
 # Undertone
 
-Undertone shows how emotion expressed in words changes as you speak. It compares the last **20 words** with the last **80** so you can see when a new thought changes the reading and when earlier context still matters.
+Undertone shows how emotion expressed in words changes as you speak. **Current** follows what the latest words express. **Sustained** tracks emotions that persist or recur. Both use up to 80 recent words.
 
 > Great, another delay. Wait, that gives us time to make the connection!
+
+![Undertone showing Current and Sustained emotion probabilities alongside the transcript](docs/undertone-demo.png)
 
 ## Architecture and stack
 
@@ -28,12 +30,8 @@ sequenceDiagram
     and Emotion classification
         loop When new text is available
             Note over API: Group partial updates for 250 ms
-            par Short window
-                API->>Jev: Last 20 words
-            and Long window
-                API->>Jev: Last 80 words if different
-            end
-            Jev-->>API: Six probabilities per window
+            API->>Jev: Last 80 words with 12 Noul questions
+            Jev-->>API: Six probabilities each for Current and Sustained
             alt Revision still current
                 API-->>UI: Probabilities and revision number
                 UI->>UI: Turn scored words black and update rankings
@@ -44,7 +42,7 @@ sequenceDiagram
     end
 ```
 
-Identical windows share one Jev request. When you stop recording, OpenAI’s final transcript replaces the draft. The server sends the final predictions before marking the session complete.
+Each reading uses one Jev request. When you stop recording, OpenAI’s final transcript replaces the draft. The server sends the final predictions before marking the session complete.
 
 ## Try the demo
 
@@ -58,7 +56,7 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 
 Open [Undertone](http://127.0.0.1:5173/). Click a diamond to jump to a large probability change, then choose **Inspect** to compare the exact text Jev saw before and after it.
 
-Jev estimates how likely the words are to express joy, frustration, relief, sadness, fear or surprise. Each emotion is scored independently, so several can be high at once. The readings describe language only.
+Jev estimates how likely the words are to express joy, annoyance, relief, sadness, fear or surprise. Each emotion is scored independently, so several can be high at once. The readings describe language only.
 
 ## Live dictation
 
@@ -73,4 +71,4 @@ Open [the Python app](http://127.0.0.1:8765/), select **Live Dictation**, then *
 
 Live mode uses paid APIs. TypeSafe receives up to 80 recent words per excerpt. Undertone keeps sessions in memory. Reloading clears the transcript.
 
-[Context experiments and results](docs/experiments.md)
+[Emotion benchmark](evaluation/README.md) · [Context experiments and results](docs/experiments.md)

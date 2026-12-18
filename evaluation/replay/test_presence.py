@@ -2,7 +2,7 @@ import json
 import unittest
 
 from src import ROOT
-from src.scoring import MODEL, QUESTIONS, excerpts
+from src.scoring import EMOTIONS, MODEL, QUESTIONS
 
 from .windows import DEMO
 
@@ -17,11 +17,11 @@ class PresenceTests(unittest.TestCase):
         for line, frame in zip(DEMO, sample["frames"], strict=True):
             self.assertEqual(frame["line"], line)
             words.extend(line.split())
-            for key, text in zip(("short", "long"), excerpts(words), strict=True):
+            for key in ("short", "long"):
                 reading = frame[key]
                 self.assertEqual(reading["model"], MODEL)
-                self.assertEqual(reading["state"], text)
-                self.assertEqual(reading["probabilities"].keys(), QUESTIONS.keys())
+                self.assertEqual(reading["state"], " ".join(words[-80:]))
+                self.assertEqual(reading["probabilities"].keys(), set(EMOTIONS))
                 self.assertTrue(
                     all(0 <= p <= 1 for p in reading["probabilities"].values())
                 )

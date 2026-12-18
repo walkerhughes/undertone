@@ -10,5 +10,11 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    { include-group = "eval" },
     "ruff>=0.17.7",
+]
+eval = [
+    "gepa>=0.1.4",
+    "openai>=3.72.0",
+    "scikit-learn>=1.5",
 ]

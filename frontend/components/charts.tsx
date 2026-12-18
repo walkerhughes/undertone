@@ -120,8 +120,8 @@ export const Charts = memo(function Charts({
           <section className="window" key={w}>
             <div className="window-title">
               <h3>
-                {w === "short" ? "Short term" : "Long term"}
-                <span>Last {w === "short" ? 20 : 80} words</span>
+                {w === "short" ? "Current" : "Sustained"}
+                <span>{w === "short" ? "Latest words" : "Ongoing themes"}</span>
               </h3>
               <JumpMenu live={live} seek={seek} jumps={jumps[w]} />
             </div>
@@ -140,8 +140,8 @@ export const Charts = memo(function Charts({
                 }}
                 role="group"
                 aria-label={
-                  w +
-                  " term probabilities by " +
+                  (w === "short" ? "Current" : "Sustained") +
+                  " probabilities by " +
                   (live ? "elapsed second" : "moment")
                 }
               >

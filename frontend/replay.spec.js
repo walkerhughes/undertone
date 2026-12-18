@@ -16,18 +16,18 @@ for (const width of [1280, 390, 320]) {
     await page.waitForSelector("#lines");
     await page.evaluate(() => document.fonts.ready);
     await expect(page.locator("strong")).toHaveText([
-      "9%",
-      "86%",
-      "99%",
+      "6%",
+      "77%",
+      "97%",
+      "6%",
+      "5%",
+      "11%",
+      "33%",
+      "14%",
       "19%",
-      "63%",
-      "22%",
-      "99%",
-      "93%",
-      "99%",
-      "34%",
-      "38%",
-      "36%",
+      "6%",
+      "7%",
+      "3%",
     ]);
     await expect(page.locator(".playhead").first()).toHaveAttribute(
       "style",
@@ -40,19 +40,21 @@ for (const width of [1280, 390, 320]) {
     await expect(page.locator(".series polyline")).toHaveCount(12);
     const short = page.locator(".window").first();
     const long = page.locator(".window").last();
+    await expect(short.locator("h3")).toContainText("Current");
+    await expect(long.locator("h3")).toContainText("Sustained");
     await expect(short.locator(".jump")).toHaveCount(3);
     await short
-      .getByRole("button", { name: "Jump to frustration -88 pp · Line 03" })
+      .getByRole("button", { name: "Jump to annoyance -80 pp · Line 02" })
       .click();
-    await expect(page.locator(".counter")).toHaveText("03 / 07");
+    await expect(page.locator(".counter")).toHaveText("02 / 07");
     await long.getByRole("button", { name: "Biggest jumps" }).click();
     const items = page.getByRole("menuitem");
     await expect(items).toHaveText([
-      /relief.*\+94 pp.*05/i,
-      /frustration.*-75 pp.*06/i,
-      /frustration.*-19 pp.*07/i,
+      /joy.*\+48 pp.*06/i,
+      /annoyance.*-17 pp.*05/i,
+      /relief.*-10 pp.*07/i,
     ]);
-    await items.nth(1).click();
+    await items.first().click();
     await expect(page.locator('[aria-current="true"]')).toContainText(
       "telling jokes",
     );
@@ -101,17 +103,17 @@ for (const width of [1280, 390, 320]) {
     await page.locator("#lines button").nth(2).click();
     await expect(page.locator("strong")).toHaveText([
       "8%",
-      "14%",
+      "4%",
+      "2%",
+      "4%",
+      "1%",
+      "2%",
+      "58%",
+      "2%",
+      "2%",
       "6%",
-      "5%",
+      "2%",
       "3%",
-      "4%",
-      "99%",
-      "11%",
-      "4%",
-      "22%",
-      "3%",
-      "26%",
     ]);
     expect(
       await page.evaluate(() => document.body.scrollWidth <= innerWidth),
@@ -150,7 +152,7 @@ test("dictate, switch views, and finish without losing the transcript", async ({
     );
     const probabilities = {
       joy: 0.9,
-      frustration: 0.01,
+      annoyance: 0.01,
       fear: 0.07,
       surprise: 0.4,
       relief: 0.2,
@@ -201,7 +203,7 @@ test("dictate, switch views, and finish without losing the transcript", async ({
       "relief",
       "fear",
       "sadness",
-      "frustration",
+      "annoyance",
     ];
     expect(await labels(0)).toEqual(initial);
     expect(await labels(1)).toEqual(initial);
@@ -222,14 +224,7 @@ test("dictate, switch views, and finish without losing the transcript", async ({
     };
     sendReading({ text: state, revision: 3 });
     sendReading({ short: changed, long: window, revision: 3 });
-    const next = [
-      "fear",
-      "joy",
-      "surprise",
-      "relief",
-      "sadness",
-      "frustration",
-    ];
+    const next = ["fear", "joy", "surprise", "relief", "sadness", "annoyance"];
     await expect.poll(() => labels(0)).toEqual(next);
     expect(await labels(1)).toEqual(initial);
     await expect(fear).toHaveAttribute("aria-pressed", "true");
@@ -248,12 +243,12 @@ test("dictate, switch views, and finish without losing the transcript", async ({
       "surprise",
       "relief",
       "sadness",
-      "frustration",
+      "annoyance",
     ]);
     await page.getByRole("tab", { name: "Ribbons" }).click();
     await expect(page.locator(".ribbons i")).toHaveCount(2);
     expect(await labels(0)).toEqual([
-      "frustration",
+      "annoyance",
       "joy",
       "relief",
       "sadness",
@@ -265,12 +260,12 @@ test("dictate, switch views, and finish without losing the transcript", async ({
     const publish = (revision, text, fear) => {
       sendReading({ text, revision });
       const words = text.split(" ");
-      const result = (n) => ({
+      const result = {
         ...window,
-        state: words.slice(-n).join(" "),
+        state: words.slice(-80).join(" "),
         probabilities: { ...probabilities, fear },
-      });
-      sendReading({ revision, short: result(20), long: result(80) });
+      };
+      sendReading({ revision, short: result, long: result });
     };
     const early = "My flight is late.";
     const jump = early + " I'm scared.";
@@ -415,7 +410,7 @@ test("live words stay grey until Jev scores the matching revision", async ({
       latency_ms: 12,
       probabilities: {
         joy,
-        frustration: 0.6,
+        annoyance: 0.6,
         relief: 0.1,
         fear: 0.1,
         sadness: 0.1,

@@ -3,7 +3,7 @@
 How soon can we display an emotion expressed in words without constantly changing our minds?
 
 These early Python experiments use three Jev Score questions on a 0 to 3 intensity scale.
-The [current app](../README.md) uses six independent Noul probabilities.
+The archived Score runs retain their original frustration question. The [current app](../README.md) and benchmark use annoyance and five other independent Noul probabilities.
 Run all commands from the repository root.
 
 ## Replay the first experiment
@@ -11,8 +11,8 @@ Run all commands from the repository root.
 Install [uv](https://docs.astral.sh/uv/) and run these commands from the repo root. The saved results need no API key.
 
 ```sh
-uv run --locked python -m evaluation.probe --replay samples/branches.jsonl
-uv run --locked python -m evaluation.probe --replay samples/isolated.jsonl
+uv run --locked python -m evaluation.replay.probe --replay samples/branches.jsonl
+uv run --locked python -m evaluation.replay.probe --replay samples/isolated.jsonl
 ```
 
 Each row adds one word, including its punctuation. Read the three columns independently. Each [Jev Score](https://docs.typesafe.ai/primitives/score) ranges from 0 (no evidence) through 1 (hint) and 2 (clear) to 3 (emphatic). Confidence and per-level probabilities are separate fields in the recordings. These scores describe only the language in each excerpt.
@@ -44,9 +44,9 @@ Copy .env.example to .env if missing and fill in TYPESAFE_API_KEY. OpenAI is unu
 
 ```sh
 cp -n .env.example .env
-uv run --locked python -m evaluation.probe --preview
-uv run --locked python -m evaluation.probe --live
-uv run --locked python -m evaluation.probe --live --isolated
+uv run --locked python -m evaluation.replay.probe --preview
+uv run --locked python -m evaluation.replay.probe --live
+uv run --locked python -m evaluation.replay.probe --live --isolated
 ```
 
 The first live command sends 23 requests. The second sends nine without the preceding sentence. Each writes an independent timestamped JSONL file under ignored runs/. Replay prints rows in order with measured SDK latency. Revision numbers count words.
@@ -56,11 +56,11 @@ The first live command sends 23 requests. The second sends nine without the prec
 Replay a topic change offline or type your own lines with a TypeSafe key.
 
 ```sh
-uv run --locked python -m evaluation.windows --replay samples/windows.json
-uv run --locked python -m evaluation.windows --type
+uv run --locked python -m evaluation.replay.windows --replay samples/windows.json
+uv run --locked python -m evaluation.replay.windows --type
 ```
 
-Press Enter to score each line. A blank line quits. Typed mode sends the trailing 20 and 80 whitespace-separated words to TypeSafe and saves no transcript on disk. Each distinct window gets its own request with three independent Score questions. Until word 21 the windows share one answer. To repeat the scripted experiment live, run `uv run --locked python -m evaluation.windows --demo` (13 requests).
+Press Enter to score each line. A blank line quits. Typed mode sends the trailing 20 and 80 whitespace-separated words to TypeSafe and saves no transcript on disk. Each distinct window gets its own request with three independent Score questions. Until word 21 the windows share one answer. To repeat the scripted experiment live, run `uv run --locked python -m evaluation.replay.windows --demo` (13 requests).
 
 Both scores describe the whole excerpt. In this run the first 20 words described a cancelled train. After 20 words about a park, frustration measured 0.12 over the last 20 words and 2.63 over all 40 available words. After 58 new words, the longer excerpt still scored 2.38 for frustration alongside 2.27 for relief. Once most of the train story left the window, frustration dropped to 0.30.
 
@@ -68,7 +68,7 @@ The longer score can preserve a single vivid event. It measures the entire excer
 
 ## Refresh the probability replay
 
-With a TypeSafe key, run `uv run --locked python -m evaluation.presence` to print a fresh scripted replay. This uses the same six questions as the app and may incur charges.
+With a TypeSafe key, run `uv run --locked python -m evaluation.replay.presence` to print a fresh scripted replay. This uses the same six questions as the app and may incur charges.
 
 ## Check the experiment
 

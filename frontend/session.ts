@@ -1,7 +1,10 @@
 import { frames, questions } from "../samples/presence.json";
 export { frames, questions };
-export type Reading = Pick<(typeof frames)[number], "short" | "long">;
-export type Emotion = keyof typeof questions;
+type Score = Omit<(typeof frames)[number]["short"], "latency_ms"> & {
+  latency_ms: number | null;
+};
+export type Reading = Record<"short" | "long", Score>;
+export type Emotion = keyof Score["probabilities"];
 export type Point = Reading & { time: number };
 export type Snapshot = Point & { end: number; version: number };
 export const clock = (time: number) => {
@@ -15,7 +18,7 @@ export const clock = (time: number) => {
   );
 };
 export const emotions: Emotion[] = [
-  "frustration",
+  "annoyance",
   "joy",
   "relief",
   "sadness",
@@ -23,7 +26,7 @@ export const emotions: Emotion[] = [
   "surprise",
 ];
 export const colors: Record<Emotion, string> = {
-  frustration: "#e5484d",
+  annoyance: "#e5484d",
   joy: "#e79a09",
   relief: "#009f76",
   sadness: "#1677f2",

@@ -23,7 +23,9 @@ export function Help() {
         <DialogHeader>
           <DialogTitle>How it works</DialogTitle>
           <DialogDescription>
-            Compare the last 20 and 80 words of a transcript.
+            Both charts use the same excerpt of up to 80 words. Current tracks
+            what the latest words express. Sustained tracks emotions that
+            continue or recur, giving recent words more weight.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-3 text-sm leading-6">
@@ -33,10 +35,10 @@ export function Help() {
             all six.
           </p>
           <p>
-            Diamonds mark the three largest rises or drops in each window.
-            Choose one or use Biggest jumps to see the words at that reading.
-            Select an emotion to find its own biggest changes. Changes are in
-            percentage points (pp).
+            Diamonds mark the three largest rises or drops in each chart. Choose
+            one or use Biggest jumps to see the words at that reading. Select an
+            emotion to find its own biggest changes. Changes are in percentage
+            points (pp).
           </p>
           <p>
             Jev estimates whether each emotion appears in the words. Several can
@@ -96,30 +98,37 @@ export function Inspector({
               ". Change is measured in percentage points since the previous reading."}
           </DialogDescription>
         </DialogHeader>
+        {reading && (
+          <section className="space-y-2">
+            <h3>
+              Shared excerpt{" "}
+              <span>
+                {reading.short.state.split(/\s+/).length} words
+                {reading.short.latency_ms != null &&
+                  ` · ${reading.short.latency_ms} ms`}
+              </span>
+            </h3>
+            <p className="text-sm leading-6 wrap-anywhere">
+              {reading.short.state}
+            </p>
+            {previous && (
+              <details className="text-sm">
+                <summary className="cursor-pointer text-muted-foreground">
+                  Previous excerpt
+                </summary>
+                <p className="mt-2 rounded-md bg-muted p-3 leading-6 wrap-anywhere">
+                  {previous.short.state}
+                </p>
+              </details>
+            )}
+          </section>
+        )}
         {reading &&
           (["short", "long"] as const).map((w) => {
             const r = reading[w];
             return (
               <section key={w} className="space-y-2">
-                <h3>
-                  {w === "short" ? "Short term" : "Long term"}
-                  <span>
-                    {r.state.split(/\s+/).length} words · {r.latency_ms} ms
-                  </span>
-                </h3>
-                <p className="text-sm leading-6 text-muted-foreground wrap-anywhere">
-                  {r.state}
-                </p>
-                {previous && (
-                  <details className="text-sm">
-                    <summary className="cursor-pointer text-muted-foreground">
-                      Previous excerpt
-                    </summary>
-                    <p className="mt-2 rounded-md bg-muted p-3 leading-6 wrap-anywhere">
-                      {previous[w].state}
-                    </p>
-                  </details>
-                )}
+                <h3>{w === "short" ? "Current" : "Sustained"}</h3>
                 <table className="w-full text-sm">
                   <thead>
                     <tr>
@@ -159,10 +168,15 @@ export function Inspector({
           <summary className="cursor-pointer font-medium">
             Exact Jev questions
           </summary>
-          {emotions.map((e) => (
-            <p className="mt-3" key={e}>
-              {questions[e]}
-            </p>
+          {(["current", "sustained"] as const).map((scope) => (
+            <section key={scope}>
+              <h3 className="mt-3 capitalize">{scope}</h3>
+              {emotions.map((e) => (
+                <p className="mt-3" key={e}>
+                  {questions[`${scope}_${e}`]}
+                </p>
+              ))}
+            </section>
           ))}
         </details>
       </DialogContent>

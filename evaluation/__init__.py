@@ -1,1 +1,1 @@
-"""Offline evaluation and fixture generation commands."""
+"""Benchmark emotion classification against public annotations."""
