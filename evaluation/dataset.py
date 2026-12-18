@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from urllib.request import urlopen
 
-from src import ROOT
+from evaluation import ROOT
 
 DATA = ROOT / "runs" / "goemotions"
 URL = "https://raw.githubusercontent.com/google-research/google-research/master/goemotions/data/"

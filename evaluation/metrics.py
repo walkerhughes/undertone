@@ -8,7 +8,7 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from src.scoring import EMOTIONS
+from evaluation.scoring import EMOTIONS
 
 
 def threshold(y, scores):

@@ -6,8 +6,8 @@ import json
 from dotenv import load_dotenv
 from typesafe_sdk import AsyncTypeSafeClient
 
-from src import ROOT
-from src.scoring import QUESTIONS, classify
+from evaluation import ROOT
+from evaluation.scoring import QUESTIONS, classify
 
 from .windows import DEMO
 

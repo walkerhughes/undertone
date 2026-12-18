@@ -6,9 +6,7 @@ const classify = (text: string) =>
   Effect.flatMap(Jev, (jev) => jev.classify(text));
 
 const sample = JSON.parse(
-  await Bun.file(
-    new URL("../../samples/presence.json", import.meta.url),
-  ).text(),
+  await Bun.file(new URL("../samples/presence.json", import.meta.url)).text(),
 );
 const questions = Object.fromEntries(
   Object.entries(sample.questions).map(([id, instructions]) => [
@@ -54,7 +52,7 @@ function withJev(answer: (state: string) => Promise<Response>) {
     );
 }
 
-test("one request per revision matches all twelve Python prompts and both readings", async () => {
+test("one request per revision matches all twelve replay prompts and both readings", async () => {
   const states: string[] = [];
   const run = withJev(async (state) => {
     states.push(state);

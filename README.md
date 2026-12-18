@@ -8,13 +8,13 @@ Undertone shows how emotion expressed in words changes as you speak. **Current**
 
 ## Architecture and stack
 
-The React frontend uses Vite, Tailwind CSS, shadcn/ui and Motion. A local Python server built with `aiohttp` serves the app and handles the `/live` WebSocket. It streams audio to OpenAI and runs Jev classification in a separate `asyncio` task so words appear without waiting for predictions.
+The React frontend uses Vite, Tailwind CSS, shadcn/ui and Motion. A Cloudflare Worker runs the TypeScript backend with Effect. A Durable Object checks session limits before another handles the `/live` WebSocket. Transcription and classification run concurrently, so words appear while Jev is still scoring them.
 
 ```mermaid
 sequenceDiagram
     actor User
     participant UI as Browser (React)
-    participant API as Python (aiohttp)
+    participant API as Dictation (Durable Object)
     participant STT as OpenAI Realtime
     participant Jev as TypeSafe Jev
 
@@ -60,15 +60,15 @@ Jev estimates how likely the words are to express joy, annoyance, relief, sadnes
 
 ## Live dictation
 
-Set `OPENAI_API_KEY` and `TYPESAFE_API_KEY` in the root `.env` using [the example](.env.example). From the repository root, build the frontend and start the Python server with [uv](https://docs.astral.sh/uv/).
+Keep the frontend running. Set `OPENAI_API_KEY` and `TYPESAFE_API_KEY` in the root `.env` using [the example](.env.example). In a second terminal at the repository root, start the local Worker.
 
 ```sh
-cd frontend && npm ci && npm run build && cd ..
-uv run --locked python -m src.server
+npm ci
+npm run dev
 ```
 
-Open [the Python app](http://127.0.0.1:8765/), select **Live Dictation**, then **Start dictation**. Choose **Stop dictation** to finalize the transcript.
+Open [Live Dictation](http://127.0.0.1:5173/#dictation) and select **Start dictation**. Each recording ends after 60 seconds. The Worker allows three starts per IP per hour and 60 total per rolling 24 hours.
 
-Live mode uses paid APIs. TypeSafe receives up to 80 recent words per excerpt. Undertone keeps sessions in memory. Reloading clears the transcript.
+Live mode sends audio to OpenAI and up to 80 recent words to TypeSafe. Both APIs incur charges. Reloading clears the transcript. Python is optional and used only for offline experiments and evaluation.
 
-[Emotion benchmark](evaluation/README.md) · [Context experiments and results](docs/experiments.md)
+[Development and deployment](docs/development.md) · [Emotion benchmark](evaluation/README.md) · [Context experiments](docs/experiments.md)

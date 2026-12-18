@@ -8,8 +8,8 @@ from time import perf_counter
 from dotenv import load_dotenv
 from typesafe_sdk import Score, TypeSafeClient
 
-from src import ROOT
-from src.scoring import MODEL
+from evaluation import ROOT
+from evaluation.scoring import MODEL
 
 from ..baseline import excerpts
 from .probe import EMOTIONS, QUESTIONS

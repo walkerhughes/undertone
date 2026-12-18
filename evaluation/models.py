@@ -9,8 +9,8 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import normalize
 from typesafe_sdk import Choice, Score, TypeSafeClient
 
-from src import ROOT
-from src.scoring import MODEL
+from evaluation import ROOT
+from evaluation.scoring import MODEL
 
 from .baseline import QUESTIONS
 from .dataset import DATA

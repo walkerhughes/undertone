@@ -4,7 +4,7 @@ import random
 
 from typesafe_sdk import Score
 
-from src.scoring import EMOTIONS
+from evaluation.scoring import EMOTIONS
 
 from .baseline import QUESTIONS
 from .dataset import load

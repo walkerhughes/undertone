@@ -2,7 +2,7 @@ import json
 import unittest
 from unittest.mock import MagicMock
 
-from src import ROOT
+from evaluation import ROOT
 
 from . import windows
 

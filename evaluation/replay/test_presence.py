@@ -1,8 +1,8 @@
 import json
 import unittest
 
-from src import ROOT
-from src.scoring import EMOTIONS, MODEL, QUESTIONS
+from evaluation import ROOT
+from evaluation.scoring import EMOTIONS, MODEL, QUESTIONS
 
 from .windows import DEMO
 

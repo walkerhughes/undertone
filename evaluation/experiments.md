@@ -4,7 +4,7 @@ Can Jev identify the emotions people express in short written comments? We compa
 
 ## Did the wording change hold up?
 
-Run `uv run --locked python -m evaluation.calibration --fresh` to repeat the [comparison](calibration.py). An empty cache requires 600 paid Jev requests. Both prompts used Jev 1.14.0. We excluded the original 400 development comments and repeated text (ignoring case and whitespace), then sampled 300 more with seed 43. The official test split remains separate.
+Run `uv run --project evaluation --locked python -m evaluation.calibration --fresh` to repeat the [comparison](calibration.py). An empty cache requires 600 paid Jev requests. Both prompts used Jev 1.14.0. We excluded the original 400 development comments and repeated text (ignoring case and whitespace), then sampled 300 more with seed 43. The official test split remains separate.
 
 | Metric | First 300, original → revised | Fresh 300, original → revised |
 | --- | ---: | ---: |
@@ -36,7 +36,7 @@ The gate suppressed one correct surprise prediction at 50%. At 90% it suppressed
 
 An 80% cutoff alone retained exactly the same 30 hits as the 50% rule with the gate. We checked that alternative after seeing the results. Validate it on fresh data before changing the app.
 
-Run `uv run --locked python -m evaluation.gate`. An empty cache costs 600 TypeSafe requests, or 300 if the original Noul results are cached.
+Run `uv run --project evaluation --locked python -m evaluation.gate`. An empty cache costs 600 TypeSafe requests, or 300 if the original Noul results are cached.
 
 ## Does asking for clearer evidence improve calibration?
 
@@ -51,7 +51,7 @@ Run `uv run --locked python -m evaluation.gate`. An empty cache costs 600 TypeSa
 | Correct first label among 44 eligible comments | 33 | 34 |
 | True / false positives at 50% | 33 / 315 | 32 / 200 |
 
-Run `uv run --locked python -m evaluation.calibration` for the [comparison](calibration.py). Each uncached prompt costs 300 TypeSafe requests. Curves pool all six emotions and report count, mean prediction and observed frequency in each nonempty bin. The revised prompt still overpredicts. We used this development sample to guide the change, so validate it on fresh comments before adopting it.
+Run `uv run --project evaluation --locked python -m evaluation.calibration` for the [comparison](calibration.py). Each uncached prompt costs 300 TypeSafe requests. Curves pool all six emotions and report count, mean prediction and observed frequency in each nonempty bin. The revised prompt still overpredicts. We used this development sample to guide the change, so validate it on fresh comments before adopting it.
 
 ## Score or Noul for ranking?
 
@@ -75,7 +75,7 @@ We use the initial chart order to break ties on independent comments. Pairwise c
 
 The scales differ. We selected 1.93 on these same comments to match Noul at 90%. This is a descriptive comparison, not a validated production cutoff. Neither method consistently wins across cutoffs. Keep Noul for now.
 
-Run `uv run --locked python -m evaluation.ranking` to compare the [two question sets](ranking.py). From an empty cache this sends 300 comments twice to TypeSafe. Existing Noul results are reused.
+Run `uv run --project evaluation --locked python -m evaluation.ranking` to compare the [two question sets](ranking.py). From an empty cache this sends 300 comments twice to TypeSafe. Existing Noul results are reused.
 
 ## Does a stricter Jev prompt help?
 
@@ -90,23 +90,23 @@ We inspected the live prompt's disagreements on 100 comments and wrote a stricte
 
 The live prompt at 90% caught two more labels with 15 fewer extras than the stricter prompt at 50%. Even then, only 26 of 100 flags matched the annotations. Treat this as an exploratory comparison of possible highlighting rules. The app still shows raw probabilities. The reference labels can omit plausible readings, and only one example had relief.
 
-Run `uv run --locked python -m evaluation.prompts` to repeat the comparison. An empty cache requires 600 paid TypeSafe requests. The [prompt definitions](prompts.py) are separate from the live app.
+Run `uv run --project evaluation --locked python -m evaluation.prompts` to repeat the comparison. An empty cache requires 600 paid TypeSafe requests. The [prompt definitions](prompts.py) are separate from the live app.
 
 ## Run
 
 From the repository root, run the local cosine baseline. The first run downloads checksum-verified files from [Google Research](https://github.com/google-research/google-research/tree/master/goemotions). The [dataset card](https://huggingface.co/datasets/google-research-datasets/go_emotions) lists Apache 2.0. Raw data, caches and predictions stay under ignored `runs/goemotions/`.
 
 ```sh
-uv run --locked python -m evaluation.benchmark
-uv run --locked python -m evaluation.benchmark --test
-uv run --locked python -m unittest -v
+uv run --project evaluation --locked python -m evaluation.benchmark
+uv run --project evaluation --locked python -m evaluation.benchmark --test
+uv run --project evaluation --locked python -m unittest -v
 ```
 
 For Jev, set `TYPESAFE_API_KEY` in the root `.env`. The following commands send whole comments to TypeSafe and incur API costs. The first is a reproducible pipeline check. The second can require 10,853 requests from an empty cache. Completed predictions are reused by comment ID, model and question wording.
 
 ```sh
-uv run --locked python -m evaluation.benchmark --jev --limit 25
-uv run --locked python -m evaluation.benchmark --jev --test
+uv run --project evaluation --locked python -m evaluation.benchmark --jev --limit 25
+uv run --project evaluation --locked python -m evaluation.benchmark --jev --test
 ```
 
 ## What counts as a positive?
@@ -141,7 +141,7 @@ Relief illustrates why ROC AUC alone can mislead. At the selected threshold the 
 
 ## GEPA pilot
 
-Run `uv run --locked --group eval python -m evaluation.optimize` for GPT-6.2 Sol.
+Run `uv run --project evaluation --locked --group eval python -m evaluation.optimize` for GPT-6.2 Sol.
 Append `--model gpt-5.4-mini-2026-03-17` for the original mini pilot.
 A cold run uses the OpenAI and TypeSafe keys for up to four reflections and
 828 Jev comment evaluations. Reruns reuse cached predictions and the selected

@@ -1,6 +1,6 @@
 import unittest
 
-from src.scoring import EMOTIONS
+from evaluation.scoring import EMOTIONS
 
 from .baseline import QUESTIONS
 from .dataset import Comment

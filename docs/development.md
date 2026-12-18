@@ -4,46 +4,47 @@ See the [quick start](../README.md) for local setup. All paths below are relativ
 
 ## Project layout
 
-The deployment workflows target the TypeScript app. The Python experiment and original local relay remain
-available for comparison with `uv run --locked python -m src.server` after building
-the frontend.
+The same TypeScript Worker runs locally and on Cloudflare. Python dependencies
+and research scripts live in `evaluation/` and are independent of deployment.
 
 | Location | Responsibility |
 | --- | --- |
-| `worker/src/index.ts` | Check the origin and route each WebSocket to a new Durable Object. |
-| `worker/src/Session.ts` | Coordinate audio and revisions, and discard stale predictions. |
-| `worker/src/Transcription.ts` | Own the scoped OpenAI connection and translate provider events into transcript updates. |
-| `worker/src/Socket.ts` | Adapt browser and provider WebSockets to bounded Effect queues. |
-| `worker/src/Jev.ts` | Validate twelve Noul answers from one shared excerpt. |
-| `worker/alchemy.run.ts` | Define the Cloudflare Worker, Durable Object, secrets and remote Alchemy state. |
-| `src/` | Reference Python implementation for the original local experiment. |
+| `src/index.ts` | Check the origin and route each WebSocket to a new Durable Object. |
+| `src/Session.ts` | Coordinate audio and revisions, and discard stale predictions. |
+| `src/Transcription.ts` | Own the scoped OpenAI connection and translate provider events into transcript updates. |
+| `src/Socket.ts` | Adapt browser and provider WebSockets to bounded Effect queues. |
+| `src/Jev.ts` | Validate twelve Noul answers from one shared excerpt. |
+| `alchemy.run.ts` | Define the Cloudflare Worker, Durable Object, secrets and remote Alchemy state. |
+| `src/jev.json` | Share the model, emotion labels, context length and Experiment E prompts with Python. |
+| `src/Limits.ts` | Set rolling admission limits for live sessions. |
 | `evaluation/` | Run prefix probes, compare windows and generate the probability replay. |
 | `samples/` | Store the scripted inputs and recorded answers used by the tests and UI. |
 | `frontend/` | Render transcription, playback, charts and the inspector. |
 
 ## Tests
 
-Run `npm run check && npm test` in `worker/` with Bun installed. In `frontend/`,
+Run `npm run check && npm test` at the repository root with Bun installed. In `frontend/`,
 run `npx playwright install chromium --only-shell`, then `npm run build && npm test`.
 The tests use simulated providers. The hosted access test additionally requires
 `VITE_LIVE_URL` and a build with `npm run build -- --outDir dist/hosted`.
 
+For Python evaluation tests, run `uv run --project evaluation --locked python -m unittest discover -s evaluation -t .` from the repository root. Both suites check the replay against the shared Jev configuration.
+
 ## Deployment
 
-Pushes to `deploy` run checks for the paths that changed. Publishing is off
+Pushes to `main` run checks for the paths that changed. Publishing is off
 by default. Leave the GitHub Actions repository variable `UNDERTONE_AUTO_DEPLOY`
 unset for manual releases. Keep provider Git auto-deployments disconnected.
 
 For a manual release from this checkout, configure the values below in the
-shell. Run `npm ci && npm run check && npm test && npm run deploy` in `worker/`
+shell. Run `npm ci && npm run check && npm test && npm run deploy` at the repository root
 to deploy with Alchemy. Use the resulting WebSocket URL for `VITE_LIVE_URL`.
 Build the frontend with `npm ci && npm run build` in `frontend/`. Publish only
 the built `dist/index.html` to the intended Vercel project. Keep all provider
 secrets on the Worker.
 
 To opt into automatic releases later, set `UNDERTONE_AUTO_DEPLOY` to `true`
-after configuring both projects. Only matching pushes to `deploy` can publish.
-Merge shared changes from `main` into `deploy` after review.
+after configuring both projects. Only matching pushes to `main` can publish.
 
 | Workflow | GitHub Actions variables | GitHub Actions secrets |
 | --- | --- | --- |

@@ -5,7 +5,7 @@ from unittest.mock import Mock
 
 from typesafe_sdk import ScoreAnswer
 
-from src import ROOT
+from evaluation import ROOT
 
 from . import probe
 

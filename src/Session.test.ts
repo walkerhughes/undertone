@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { Deferred, Effect, Fiber, Layer, Queue } from "effect";
-import { Jev } from "./Jev";
+import { Jev, JevError } from "./Jev";
 import { session } from "./Session";
 import type { Frame, SessionError } from "./Socket";
 import { Transcription, type TranscriptEvent } from "./Transcription";
@@ -140,4 +140,26 @@ test("a short recording closes the scoped connection without committing", async 
   expect(error.message).toBe("Recording too short. Please try again.");
   expect(bytes).toBe(2400);
   expect(closed).toBe(true);
+});
+
+test("a failed final prediction cannot signal completion", async () => {
+  const updates: object[] = [];
+  const live = Layer.mergeAll(
+    Layer.succeed(Transcription, {
+      connect: Effect.succeed({
+        append: () => Effect.void,
+        commit: Effect.void,
+        next: Effect.succeed({ text: "What a relief.", final: true }),
+      }),
+    }),
+    Layer.succeed(Jev, { classify: () => Effect.fail(new JevError({})) }),
+  );
+  const error = await Effect.runPromise(
+    Effect.gen(function* () {
+      const input = yield* Queue.bounded<Frame, SessionError>(1);
+      return yield* Effect.flip(session(input, (event) => updates.push(event)));
+    }).pipe(Effect.provide(live), Effect.scoped, Effect.timeout("1 second")),
+  );
+  expect(error.message).toContain("Jev classification failed");
+  expect(updates).toEqual([{ revision: 1, text: "What a relief." }]);
 });

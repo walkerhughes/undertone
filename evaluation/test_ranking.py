@@ -1,6 +1,6 @@
 import unittest
 
-from src.scoring import EMOTIONS
+from evaluation.scoring import EMOTIONS
 
 from .dataset import Comment
 from .ranking import INTENSITY, ORDER, activations, summarize

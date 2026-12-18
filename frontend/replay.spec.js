@@ -146,7 +146,7 @@ test("dictate, switch views, and finish without losing the transcript", async ({
   });
   try {
     const page = await browser.newPage();
-    const origin = "http://127.0.0.1:8765";
+    const origin = "http://127.0.0.1:5173";
     await page.route(origin + "/", (route) =>
       route.fulfill({ path: "dist/index.html", contentType: "text/html" }),
     );
@@ -161,7 +161,7 @@ test("dictate, switch views, and finish without losing the transcript", async ({
     const state = "I am delighted.";
     const window = { model: "test", state, latency_ms: 23, probabilities };
     let sendReading;
-    await page.routeWebSocket("ws://127.0.0.1:8765/live", (socket) => {
+    await page.routeWebSocket("ws://127.0.0.1:8787/live", (socket) => {
       let spoken = false;
       const send = (data) => socket.send(JSON.stringify(data));
       sendReading = send;
@@ -359,12 +359,12 @@ test("dictate, switch views, and finish without losing the transcript", async ({
 test("cancel while connecting, then retry after a server error", async ({
   page,
 }) => {
-  const origin = "http://127.0.0.1:8765";
+  const origin = "http://127.0.0.1:5173";
   await page.route(origin + "/", (route) =>
     route.fulfill({ path: "dist/index.html", contentType: "text/html" }),
   );
   let connections = 0;
-  await page.routeWebSocket("ws://127.0.0.1:8765/live", (socket) => {
+  await page.routeWebSocket("ws://127.0.0.1:8787/live", (socket) => {
     connections++;
     if (connections === 2)
       socket.send(JSON.stringify({ error: "Service unavailable" }));
@@ -416,12 +416,12 @@ if (process.env.VITE_LIVE_URL) {
 test("live words stay grey until Jev scores the matching revision", async ({
   page,
 }) => {
-  const origin = "http://127.0.0.1:8765";
+  const origin = "http://127.0.0.1:5173";
   await page.route(origin + "/", (route) =>
     route.fulfill({ path: "dist/index.html", contentType: "text/html" }),
   );
   let send;
-  await page.routeWebSocket("ws://127.0.0.1:8765/live", (socket) => {
+  await page.routeWebSocket("ws://127.0.0.1:8787/live", (socket) => {
     send = (data) => socket.send(JSON.stringify(data));
     send({ text: "Great,", revision: 1 });
   });

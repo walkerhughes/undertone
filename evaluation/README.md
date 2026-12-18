@@ -24,7 +24,7 @@ We replayed a [seven-line script](../samples/presence.json) with Jev 1.14.0. Aft
 | D | Current over 20 vs. 80 words | 10 | 10 |
 | **E** | **C with a stricter evidence requirement** | **10** | **58** |
 
-C matched B’s timing using one shared excerpt. D showed that even with the full complaint in view, Jev could focus on the latest words. E asks whether the words provide enough evidence to be reasonably confident. The [live implementation](../src/scoring.py) sends 12 independent yes/no questions in one request, six per chart, over up to 80 words.
+C matched B’s timing using one shared excerpt. D showed that even with the full complaint in view, Jev could focus on the latest words. E asks whether the words provide enough evidence to be reasonably confident. The [live implementation](../src/Jev.ts) sends 12 independent yes/no questions in one request, six per chart, over up to 80 words.
 
 We also removed “Anyway, changing topics” from C and E. After the remaining seven words, Current annoyance fell to 13% for C and 19% for E. Sustained stayed above 50% until the 55-word checkpoint in both runs. This is one scripted transition with two phrasings. We have no human labels for how long the theme should persist.
 
@@ -72,6 +72,6 @@ We fitted each calibrator on 600 separate comments, pooling all six emotions. Ca
 
 ## Reproduce the Choice comparison
 
-Run `uv run --locked python -m evaluation.choice` from the repository root with `TYPESAFE_API_KEY` in `.env`. An empty cache requires 600 paid Jev requests. The [comparison](choice.py) uses the [manually revised questions](calibration.py). The statistical calibration rows came from a separate exploratory analysis.
+Run `uv run --project evaluation --locked python -m evaluation.choice` from the repository root with `TYPESAFE_API_KEY` in `.env`. An empty cache requires 600 paid Jev requests. The [comparison](choice.py) uses the [manually revised questions](calibration.py). The statistical calibration rows came from a separate exploratory analysis.
 
 See the [experiment notes](experiments.md) for prompt revisions, GEPA, Score, and the local TF-IDF baseline.

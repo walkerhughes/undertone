@@ -5,7 +5,7 @@
   "scripts": {
     "check": "tsc --noEmit",
     "test": "bun test src",
-    "dev": "wrangler dev --local --ip 127.0.0.1 --env-file ../.env",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --env-file .env",
     "deploy": "alchemy deploy --stage prod --yes --no-input"
   },
   "dependencies": {

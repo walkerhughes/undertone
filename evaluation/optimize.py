@@ -10,7 +10,7 @@ from gepa import optimize_anything as oa
 from openai import OpenAI
 from typesafe_sdk import Noul
 
-from src import ROOT
+from evaluation import ROOT
 
 from .calibration import EVIDENCE, evaluate, fresh_sample
 from .dataset import DATA, load

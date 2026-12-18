@@ -2,11 +2,7 @@ import type { Reading } from "./session";
 
 const endpoint = import.meta.env.VITE_LIVE_URL;
 export const hosted = Boolean(endpoint);
-const liveUrl =
-  endpoint ||
-  (location.port === "5173"
-    ? "ws://127.0.0.1:8787/live"
-    : "ws://127.0.0.1:8765/live");
+const liveUrl = endpoint || "ws://127.0.0.1:8787/live";
 export type CapturePhase = "connecting" | "listening" | "stopping" | "finished";
 export type Update =
   { text: string; revision: number } | (Reading & { revision: number });

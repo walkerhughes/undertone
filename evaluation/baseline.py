@@ -2,7 +2,7 @@
 
 from typesafe_sdk import Noul
 
-from src.scoring import EMOTIONS
+from evaluation.scoring import EMOTIONS
 
 QUESTIONS = {
     e: Noul(
