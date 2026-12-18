@@ -23,42 +23,25 @@ export function Help() {
         <DialogHeader>
           <DialogTitle>How it works</DialogTitle>
           <DialogDescription>
-            Both charts use the same excerpt of up to 80 words. Current tracks
-            what the latest words express. Sustained tracks emotions that
-            continue or recur, giving recent words more weight.
+            Jev estimates which emotions the words express. Several can appear
+            at once.
           </DialogDescription>
         </DialogHeader>
-        <div className="space-y-3 text-sm leading-6">
-          <p>
-            Choose a line or drag across the demo charts. Select an emotion
-            beside either chart to highlight it in both. Select it again to show
-            all six.
-          </p>
-          <p>
-            Diamonds mark the three largest rises or drops in each chart. Choose
-            one or use Biggest jumps to see the words at that reading. Select an
-            emotion to find its own biggest changes. Changes are in percentage
-            points (pp).
-          </p>
-          <p>
-            Jev estimates whether each emotion appears in the words. Several can
-            be present at once. Wider ribbons mean higher probability. The
-            results describe language, not vocal tone or anyone’s inner state.
-          </p>
-          <p>
-            Demo numbers mark lines. In live sessions, time starts when the mic
-            opens and each reading lands when the result arrives. Lines connect
-            observations across pauses. Drag either chart to a reading. Yellow
-            marks changes since the preceding reading. Gray text came later. Use
-            the arrows to step through readings and Live or Latest to return.
-          </p>
-          <p>
-            Audio goes to OpenAI for transcription. TypeSafe receives up to 80
-            recent words. Live sessions stay in memory on this device until you
-            start a new dictation or reload. Switching to Demo stops recording
-            and keeps your transcript in Live Dictation.
-          </p>
-        </div>
+        <ul className="list-disc space-y-2 pl-5 text-sm leading-6">
+          <li>
+            <strong>Current</strong> follows the latest words.{" "}
+            <strong>Sustained</strong> tracks recurring emotions.
+          </li>
+          <li>Drag a chart or click a diamond to see what changed.</li>
+          <li>
+            Select an emotion to isolate it. Wider ribbons mean higher
+            probability.
+          </li>
+          <li>
+            OpenAI transcribes your audio. TypeSafe receives up to 80 recent
+            words.
+          </li>
+        </ul>
       </DialogContent>
     </Dialog>
   );
