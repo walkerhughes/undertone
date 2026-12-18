@@ -42,7 +42,7 @@ jobs:
           npm run build -- --outDir dist/hosted
           npx playwright test --grep "hosted access"
       - name: Publish tested static files
-        if: github.event_name == 'push' && github.ref == 'refs/heads/deploy'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/deploy' && vars.UNDERTONE_AUTO_DEPLOY == 'true'
         env:
           VITE_LIVE_URL: ${{ vars.VITE_LIVE_URL }}
           VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}

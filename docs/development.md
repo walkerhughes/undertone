@@ -30,13 +30,20 @@ The tests use simulated providers. The hosted access test additionally requires
 
 ## Deployment
 
-GitHub Actions checks each affected component on pull requests. Production
-releases run only on pushes to `deploy` for the matching paths. Merge changes from `main` into `deploy` after review. Keep the Worker and hosting changes on `deploy`.
-Keep automatic Vercel Git deployments disconnected. The frontend job publishes
-the tested static HTML and includes changes to `samples/presence.json`. The
-Worker job uses Alchemy with the prod stage and Cloudflare-backed infrastructure
-state. The first deployment may provision a separate Alchemy state Worker.
-After changing secrets, re-run the relevant deployment job on the latest reviewed deploy commit.
+Pushes to `deploy` run checks for the paths that changed. Publishing is off
+by default. Leave the GitHub Actions repository variable `UNDERTONE_AUTO_DEPLOY`
+unset for manual releases. Keep provider Git auto-deployments disconnected.
+
+For a manual release from this checkout, configure the values below in the
+shell. Run `npm ci && npm run check && npm test && npm run deploy` in `worker/`
+to deploy with Alchemy. Use the resulting WebSocket URL for `VITE_LIVE_URL`.
+Build the frontend with `npm ci && npm run build` in `frontend/`. Publish only
+the built `dist/index.html` to the intended Vercel project. Keep all provider
+secrets on the Worker.
+
+To opt into automatic releases later, set `UNDERTONE_AUTO_DEPLOY` to `true`
+after configuring both projects. Only matching pushes to `deploy` can publish.
+Merge shared changes from `main` into `deploy` after review.
 
 | Workflow | GitHub Actions variables | GitHub Actions secrets |
 | --- | --- | --- |
