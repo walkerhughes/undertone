@@ -6,7 +6,9 @@ const classify = (text: string) =>
   Effect.flatMap(Jev, (jev) => jev.classify(text));
 
 const sample = JSON.parse(
-  await Bun.file(new URL("../samples/presence.json", import.meta.url)).text(),
+  await Bun.file(
+    new URL("../evaluation/replay/fixtures/presence.json", import.meta.url),
+  ).text(),
 );
 const questions = Object.fromEntries(
   Object.entries(sample.questions).map(([id, instructions]) => [

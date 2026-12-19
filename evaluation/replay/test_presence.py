@@ -1,15 +1,15 @@
 import json
 import unittest
 
-from evaluation import ROOT
 from evaluation.scoring import EMOTIONS, MODEL, QUESTIONS
 
+from . import FIXTURES
 from .windows import DEMO
 
 
 class PresenceTests(unittest.TestCase):
-    def test_bundled_demo_matches_live_schema(self):
-        sample = json.loads((ROOT / "samples/presence.json").read_text())
+    def test_presence_fixture_matches_live_schema(self):
+        sample = json.loads((FIXTURES / "presence.json").read_text())
         self.assertEqual(
             sample["questions"], {e: q.instructions for e, q in QUESTIONS.items()}
         )

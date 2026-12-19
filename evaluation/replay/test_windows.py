@@ -2,14 +2,12 @@ import json
 import unittest
 from unittest.mock import MagicMock
 
-from evaluation import ROOT
-
-from . import windows
+from . import FIXTURES, windows
 
 
 class WindowTests(unittest.TestCase):
     def test_replay_matches_live_inputs(self):
-        recording = json.loads((ROOT / "samples/windows.json").read_text())
+        recording = json.loads((FIXTURES / "windows.json").read_text())
         self.assertEqual(
             recording["questions"],
             {

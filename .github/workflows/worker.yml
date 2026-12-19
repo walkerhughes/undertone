@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'src/**'
-      - 'samples/presence.json'
+      - 'evaluation/replay/fixtures/presence.json'
       - 'alchemy.run.ts'
       - 'package*.json'
       - 'tsconfig.json'

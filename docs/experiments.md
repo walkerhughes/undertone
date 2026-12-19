@@ -11,8 +11,8 @@ Run all commands from the repository root.
 Install [uv](https://docs.astral.sh/uv/) and run these commands from the repo root. The saved results need no API key.
 
 ```sh
-uv run --project evaluation --locked python -m evaluation.replay.probe --replay samples/branches.jsonl
-uv run --project evaluation --locked python -m evaluation.replay.probe --replay samples/isolated.jsonl
+uv run --project evaluation --locked python -m evaluation.replay.probe --replay evaluation/replay/fixtures/branches.jsonl
+uv run --project evaluation --locked python -m evaluation.replay.probe --replay evaluation/replay/fixtures/isolated.jsonl
 ```
 
 Each row adds one word, including its punctuation. Read the three columns independently. Each [Jev Score](https://docs.typesafe.ai/primitives/score) ranges from 0 (no evidence) through 1 (hint) and 2 (clear) to 3 (emphatic). Confidence and per-level probabilities are separate fields in the recordings. These scores describe only the language in each excerpt.
@@ -56,7 +56,7 @@ The first live command sends 23 requests. The second sends nine without the prec
 Replay a topic change offline or type your own lines with a TypeSafe key.
 
 ```sh
-uv run --project evaluation --locked python -m evaluation.replay.windows --replay samples/windows.json
+uv run --project evaluation --locked python -m evaluation.replay.windows --replay evaluation/replay/fixtures/windows.json
 uv run --project evaluation --locked python -m evaluation.replay.windows --type
 ```
 
@@ -66,7 +66,9 @@ Both scores describe the whole excerpt. In this run the first 20 words described
 
 The longer score can preserve a single vivid event. It measures the entire excerpt, so an earlier event can keep the score high even after the topic changes. The two windows can cut through sentences and change abruptly as words drop out. This single scripted replay does not establish an optimal window length.
 
-## Refresh the probability replay
+## Reproduce the probability experiment
+
+The [seven-line recording](../evaluation/replay/fixtures/presence.json) checks the Jev prompts used by the Worker. The app plays a separate [intro transcript](../frontend/intro.json).
 
 With a TypeSafe key, run `uv run --project evaluation --locked python -m evaluation.replay.presence` to print a fresh scripted replay. This uses the same twelve questions as the app and may incur charges.
 

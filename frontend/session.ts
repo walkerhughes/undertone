@@ -1,9 +1,20 @@
-import type { frames } from "../samples/presence.json";
-type Score = Omit<(typeof frames)[number]["short"], "latency_ms"> & {
+export const emotions = [
+  "annoyance",
+  "joy",
+  "relief",
+  "sadness",
+  "fear",
+  "surprise",
+] as const;
+export type Emotion = (typeof emotions)[number];
+
+type Score = {
+  model: string;
+  state: string;
+  probabilities: Record<Emotion, number>;
   latency_ms: number | null;
 };
 export type Reading = Record<"short" | "long", Score>;
-export type Emotion = keyof Score["probabilities"];
 export type Point = Reading & { time: number };
 export type Cue = { time: number; end: number; version: number };
 export type Snapshot = Reading & Cue;
@@ -22,14 +33,6 @@ export const clock = (time: number) => {
     (tenths % 10)
   );
 };
-export const emotions: Emotion[] = [
-  "annoyance",
-  "joy",
-  "relief",
-  "sadness",
-  "fear",
-  "surprise",
-];
 export const colors: Record<Emotion, string> = {
   annoyance: "#e5484d",
   joy: "#e79a09",

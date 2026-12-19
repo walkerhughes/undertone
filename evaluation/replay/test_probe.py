@@ -5,9 +5,7 @@ from unittest.mock import Mock
 
 from typesafe_sdk import ScoreAnswer
 
-from evaluation import ROOT
-
-from . import probe
+from . import FIXTURES, probe
 
 
 class ProbeTests(unittest.TestCase):
@@ -57,7 +55,7 @@ class ProbeTests(unittest.TestCase):
     def test_recordings_match_inputs(self):
 
         for name in ("branches", "isolated"):
-            path = ROOT / "samples" / f"{name}.jsonl"
+            path = FIXTURES / f"{name}.jsonl"
             rows = map(json.loads, path.read_text().splitlines())
             for row, expected in zip(
                 rows, probe.prefixes(name == "isolated"), strict=True

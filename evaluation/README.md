@@ -14,7 +14,7 @@
 
 ## Why the live app uses Experiment E
 
-We replayed a [seven-line script](../samples/presence.json) with Jev 1.14.0. After a cancelled train, the speaker says “Anyway, changing topics, I went to the park this afternoon.” The table shows the first checkpoint where annoyance fell **below 50%**, in words since the switch. We sampled after each line, so the exact crossing is unknown.
+We replayed a [seven-line script](replay/fixtures/presence.json) with Jev 1.14.0. After a cancelled train, the speaker says “Anyway, changing topics, I went to the park this afternoon.” The table shows the first checkpoint where annoyance fell **below 50%**, in words since the switch. We sampled after each line, so the exact crossing is unknown.
 
 | Experiment | Questions and context | First chart | Second chart |
 | --- | --- | ---: | ---: |

@@ -18,7 +18,8 @@ and research scripts live in `evaluation/` and are independent of deployment.
 | `src/jev.json` | Share the model, emotion labels, context length and Experiment E prompts with Python. |
 | `src/Limits.ts` | Set rolling admission limits for live sessions. |
 | `evaluation/` | Run prefix probes, compare windows and generate the probability replay. |
-| `samples/` | Store the scripted inputs and recorded answers used by the tests and UI. |
+| `evaluation/replay/fixtures/` | Store archived Jev responses for offline experiments and regression tests. |
+| `frontend/intro.json` | Supply the default transcript, word timings and probabilities for playback. |
 | `frontend/` | Render transcription, playback, charts and the inspector. |
 
 ## Tests
@@ -28,7 +29,7 @@ run `npx playwright install chromium --only-shell`, then `npm run build && npm t
 The tests use simulated providers. The hosted access test additionally requires
 `VITE_LIVE_URL` and a build with `npm run build -- --outDir dist/hosted`.
 
-For Python evaluation tests, run `uv run --project evaluation --locked python -m unittest discover -s evaluation -t .` from the repository root. Both suites check the replay against the shared Jev configuration.
+For Python evaluation tests, run `uv run --project evaluation --locked python -m unittest discover -s evaluation -t .` from the repository root. The Worker and Python tests both check the questions in `evaluation/replay/fixtures/presence.json` against the configured Jev prompts.
 
 ## Deployment
 
@@ -62,11 +63,11 @@ uses saved predictions and remains available when limits are reached.
 
 ## Reading the charts
 
-- **Timing**. Live points use elapsed time when the browser received each reading. The demo uses numbered observations from `samples/presence.json`. Playback timing and curves between points are illustrative.
+- **Timing**. Live points use elapsed time when the browser received each reading. The intro replays saved Jev readings at 1.5× using estimated word timings from `frontend/intro.json`. Chart curves interpolate between readings.
 - **Experiment E**. The Worker sends the latest 80 words once. Current asks what the latest words express. Sustained asks which themes persist or recur. Both use the same evidence standard. It groups rapid updates and drops stale responses.
 - **Revisions**. The final transcript replaces provisional text. Earlier readings preserve the text Jev saw. Scrub either chart or step through readings with the arrow buttons. Yellow marks edits and additions. Grey marks later words.
 - **Jumps**. Each chart marks up to three moments with the largest absolute changes in percentage points. Each moment appears once. Select an emotion to filter the jumps. A correction or a word leaving the window can also cause a jump.
-- **Session history**. Switching to Demo stops recording. Returning to Live Dictation restores the transcript and selected moment. Reloading or starting another recording clears the previous session.
+- **Session history**. After dictation, use **Example** and **My transcript** to switch between the intro and your session. Reloading or starting another recording clears the previous session.
 
 ## Standalone demo
 
