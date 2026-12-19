@@ -80,10 +80,13 @@ test("replay synchronizes words, readings and both chart styles", async ({
   await expect(page.locator("#play")).toHaveAccessibleName("Play");
   await page.reload();
   await expect(page.locator("#play")).toHaveAccessibleName("Pause");
-  await page.clock.fastForward(1200);
+  await expect(
+    page.getByRole("button", { name: "Playback speed" }),
+  ).toContainText("1.5×");
+  await page.clock.fastForward(2000);
   await expect(word).toHaveText(/^\S+$/);
   await expect(page.locator("[data-future]")).toBeVisible();
-  await expect(page.locator(".counter")).toHaveText(/^00:01/);
+  await expect(page.locator(".counter")).toHaveText(/^00:03/);
 });
 test("dictate, rewind, replay and revisit the example without losing the transcript", async ({
   browserName,

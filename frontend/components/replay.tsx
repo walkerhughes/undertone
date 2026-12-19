@@ -17,7 +17,7 @@ export function useReplay({ points, words }: Transcript) {
   const [selected, select] = useState<number | null>(null);
   const [cursor, setCursor] = useState<number | null>(0);
   const [playing, setPlaying] = useState(true);
-  const [speed, setSpeed] = useState("1");
+  const [speed, setSpeed] = useState("1.5");
   const duration = Math.max(points.at(-1)?.time ?? 0, words.at(-1)?.time ?? 0);
   const time =
     cursor ?? (selected === null ? duration : (points[selected]?.time ?? 0));
