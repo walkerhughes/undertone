@@ -12,7 +12,11 @@ type Props = {
   recording: boolean;
   message: string;
 };
-function changes(before: string, after: string, mode: "live" | "rewind") {
+export function changes(
+  before: string,
+  after: string,
+  mode: "live" | "rewind",
+) {
   if (before === after) return after;
   const added = (words: string, key: number) =>
     mode === "live" ? (

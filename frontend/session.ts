@@ -1,5 +1,4 @@
-import { frames, questions } from "../samples/presence.json";
-export { questions };
+import type { frames } from "../samples/presence.json";
 type Score = Omit<(typeof frames)[number]["short"], "latency_ms"> & {
   latency_ms: number | null;
 };

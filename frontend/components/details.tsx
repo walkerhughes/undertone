@@ -1,4 +1,9 @@
-import { CircleHelp, ScanSearch } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  CircleHelp,
+  ScanSearch,
+} from "lucide-react";
 import {
   Dialog,
   DialogTrigger,
@@ -8,7 +13,9 @@ import {
   DialogDescription,
 } from "./ui/dialog";
 import { Button } from "./ui/button";
-import { questions, emotions, colors, percent, type Reading } from "../session";
+import { emotions, colors, percent, clock, type Point } from "../session";
+
+import { changes } from "./history";
 
 export function Help() {
   return (
@@ -55,18 +62,21 @@ const deltaFormat = new Intl.NumberFormat("en", {
   signDisplay: "exceptZero",
 });
 export function Inspector({
-  reading,
-  previous,
-  pause,
+  points,
+  index,
+  seek,
 }: {
-  reading?: Reading;
-  previous?: Reading;
-  pause: () => void;
+  points: Point[];
+  index: number;
+  seek: (index: number) => void;
 }) {
+  const reading = points[index];
+  const previous = points[index - 1];
+  const state = reading?.short.state;
   return (
     <Dialog
       onOpenChange={(open) => {
-        if (open) pause();
+        if (open) seek(index);
       }}
     >
       <DialogTrigger asChild>
@@ -75,97 +85,112 @@ export function Inspector({
           Inspect
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-h-[88dvh] overflow-y-auto sm:max-w-xl">
-        <DialogHeader>
-          <DialogTitle>Reading details</DialogTitle>
-          <DialogDescription>
-            {reading?.short.model} · Probability of expression
-            {previous &&
-              ". Change is measured in percentage points since the previous reading."}
-          </DialogDescription>
-        </DialogHeader>
-        {reading && (
+      {reading && (
+        <DialogContent className="top-[clamp(1rem,calc(50dvh-22rem),16dvh)] max-h-[min(90dvh,44rem)] translate-y-0 overflow-y-auto p-4 sm:max-w-xl sm:p-6">
+          <DialogHeader className="text-left">
+            <DialogTitle>Emotion probabilities</DialogTitle>
+            <DialogDescription className="sr-only">
+              Compare Current and Sustained probabilities at the selected
+              reading.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex items-center gap-1">
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label="Inspect previous reading"
+              disabled={!previous}
+              onClick={() => seek(index - 1)}
+            >
+              <ChevronLeft />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label="Inspect next reading"
+              disabled={index === points.length - 1}
+              onClick={() => seek(index + 1)}
+            >
+              <ChevronRight />
+            </Button>
+            <span className="ml-2 text-sm tabular-nums">
+              Reading {index + 1} of {points.length}
+            </span>
+            <span className="counter ml-auto">{clock(reading.time)}</span>
+          </div>
           <section className="space-y-2">
-            <h3>
-              Shared excerpt{" "}
-              <span>
-                {reading.short.state.split(/\s+/).length} words
-                {reading.short.latency_ms != null &&
-                  ` · ${reading.short.latency_ms} ms`}
-              </span>
+            <h3 className="justify-between">
+              Text Jev analyzed
+              <span>{state.split(/\s+/).length} / 80 words</span>
             </h3>
-            <p className="text-sm leading-6 wrap-anywhere">
-              {reading.short.state}
+            <p className="rounded-md bg-muted px-3 py-2.5 text-sm leading-6 wrap-anywhere [&_mark]:rounded-sm [&_mark]:bg-amber-200">
+              {previous
+                ? changes(previous.short.state, state, "rewind")
+                : state}
             </p>
             {previous && (
-              <details className="text-sm">
-                <summary className="cursor-pointer text-muted-foreground">
-                  Previous excerpt
-                </summary>
-                <p className="mt-2 rounded-md bg-muted p-3 leading-6 wrap-anywhere">
-                  {previous.short.state}
-                </p>
-              </details>
+              <p className="text-xs leading-5 text-muted-foreground">
+                {previous.short.state === state
+                  ? "The text is unchanged."
+                  : "Highlights show new or revised text."}{" "}
+                Changes are in percentage points (pp) since{" "}
+                {clock(previous.time)}.
+              </p>
             )}
           </section>
-        )}
-        {reading &&
-          (["short", "long"] as const).map((w) => {
-            const r = reading[w];
-            return (
-              <section key={w} className="space-y-2">
-                <h3>{w === "short" ? "Current" : "Sustained"}</h3>
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr>
-                      <th>Emotion</th>
-                      <th>Yes</th>
-                      <th>No</th>
-                      {previous && <th>Change</th>}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {emotions.map((e) => (
-                      <tr key={e}>
-                        <td>
-                          <i style={{ background: colors[e] }} />
-                          {e}
-                        </td>
-                        <td>{percent(r.probabilities[e])}</td>
-                        <td>{percent(1 - r.probabilities[e])}</td>
-                        {previous && (
-                          <td>
-                            {deltaFormat.format(
-                              100 *
-                                (r.probabilities[e] -
-                                  previous[w].probabilities[e]),
-                            )}{" "}
-                            pp
-                          </td>
-                        )}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </section>
-            );
-          })}
-        <details className="text-sm">
-          <summary className="cursor-pointer font-medium">
-            Exact Jev questions
-          </summary>
-          {(["current", "sustained"] as const).map((scope) => (
-            <section key={scope}>
-              <h3 className="mt-3 capitalize">{scope}</h3>
+          <table className="w-full text-sm">
+            <thead>
+              <tr>
+                <th>Emotion</th>
+                {["Current", "Sustained"].map((label) => (
+                  <th key={label}>
+                    {label}
+                    {previous && (
+                      <span className="hidden sm:inline-block sm:w-20">
+                        Change
+                      </span>
+                    )}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
               {emotions.map((e) => (
-                <p className="mt-3" key={e}>
-                  {questions[`${scope}_${e}`]}
-                </p>
+                <tr key={e}>
+                  <td>
+                    <i style={{ background: colors[e] }} />
+                    {e}
+                  </td>
+                  {(["short", "long"] as const).map((scope) => {
+                    const probability = reading[scope].probabilities[e];
+                    const delta = previous
+                      ? probability - previous[scope].probabilities[e]
+                      : 0;
+                    return (
+                      <td key={scope}>
+                        <span className="font-medium">
+                          {percent(probability)}
+                        </span>
+                        {previous && (
+                          <span className="block text-xs text-muted-foreground sm:inline-block sm:w-20">
+                            {deltaFormat.format(100 * delta)} pp
+                          </span>
+                        )}
+                      </td>
+                    );
+                  })}
+                </tr>
               ))}
-            </section>
-          ))}
-        </details>
-      </DialogContent>
+            </tbody>
+          </table>
+          <div className="flex justify-between text-xs text-muted-foreground">
+            <span>{reading.short.model}</span>
+            {reading.short.latency_ms != null && (
+              <span>Jev latency {reading.short.latency_ms} ms</span>
+            )}
+          </div>
+        </DialogContent>
+      )}
     </Dialog>
   );
 }

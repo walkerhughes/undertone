@@ -55,22 +55,18 @@ function App() {
       <header>
         <div className="shell navigation">
           <h1 className="brand">
-            OpenAI’s Realtime API transcribes your conversation, and Jev labels
-            the emotions present over time.
+            Real-time emotion labeling in live conversation
           </h1>
           <Help />
-          <Inspector
-            reading={points[index]}
-            previous={points[index - 1]}
-            pause={() =>
-              player.cursor === null ? seek(index) : player.scrub(player.time)
-            }
-          />
+          <Inspector points={points} index={index} seek={seek} />
         </div>
       </header>
       <main className="shell">
         <div className="title-row">
-          <p>Click to see it in action!</p>
+          <p>
+            OpenAI’s Realtime API transcribes your conversation, and Jev labels
+            the emotions present over time.
+          </p>
           <Tooltip>
             <TooltipTrigger asChild>
               <Button

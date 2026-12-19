@@ -5,10 +5,10 @@ for (const width of [1280, 390, 320]) {
     await page.setViewportSize({ width, height: 820 });
     await page.goto(url);
     await expect(page.locator("header h1")).toHaveText(
-      "OpenAI’s Realtime API transcribes your conversation, and Jev labels the emotions present over time.",
+      "Real-time emotion labeling in live conversation",
     );
     await expect(page.locator(".title-row p")).toHaveText(
-      "Click to see it in action!",
+      "OpenAI’s Realtime API transcribes your conversation, and Jev labels the emotions present over time.",
     );
     await expect(page.locator(".title-row p")).toHaveCSS("font-weight", "400");
     await expect(page.locator(".transcript h2")).toHaveText("Transcript");
@@ -34,8 +34,10 @@ for (const width of [1280, 390, 320]) {
     await page.getByRole("tab", { name: "Ribbons" }).click();
     await expect(page.locator(".ribbons i")).toHaveCount(2);
     await page.click("#inspect");
-    await expect(page.getByRole("dialog")).toContainText("Shared excerpt");
-    await expect(page.getByRole("dialog")).toContainText("Exact Jev questions");
+    await expect(page.getByRole("dialog")).toContainText("Text Jev analyzed");
+    await expect(page.getByRole("dialog")).not.toContainText(
+      "Exact Jev questions",
+    );
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "How it works" }).click();
     await expect(page.getByRole("dialog").locator("li")).toHaveCount(4);
@@ -245,12 +247,17 @@ test("dictate, rewind, replay and revisit the example without losing the transcr
       page.getByRole("dialog").locator("section p").first(),
     ).toHaveText(jump);
     await expect(page.getByRole("dialog")).toContainText("+84 pp");
-    const previousExcerpt = page
-      .getByRole("dialog")
-      .locator("section details")
-      .first();
-    await previousExcerpt.locator("summary").click();
-    await expect(previousExcerpt.locator("p")).toHaveText(early);
+    const inspector = page.getByRole("dialog");
+    await expect(inspector.locator("mark")).toHaveText("I'm scared.");
+    await expect(inspector.locator("tbody tr")).toHaveCount(6);
+    await inspector
+      .getByRole("button", { name: "Inspect previous reading" })
+      .click();
+    await expect(inspector.locator("section p").first()).toHaveText(early);
+    await inspector
+      .getByRole("button", { name: "Inspect next reading" })
+      .click();
+    await expect(inspector.locator("section p").first()).toHaveText(jump);
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Live", exact: true }).click();
     await expect(page.locator("[data-future]")).toHaveCount(0);
