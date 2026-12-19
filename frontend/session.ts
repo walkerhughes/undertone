@@ -16,19 +16,20 @@ type Score = {
 };
 export type Reading = Record<"short" | "long", Score>;
 export type Point = Reading & { time: number };
-export type Cue = { time: number; end: number; version: number };
-export type Snapshot = Reading & Cue;
+type Cue = { time: number; end: number; version: number };
+type Snapshot = Reading & Cue;
 export type Transcript = {
   versions: string[];
   points: Snapshot[];
   words: Cue[];
 };
+const pad = (n: number) => String(n).padStart(2, "0");
 export const clock = (time: number) => {
   const tenths = Math.floor(time * 10);
   return (
-    number(Math.floor(tenths / 600)) +
+    pad(Math.floor(tenths / 600)) +
     ":" +
-    number(Math.floor(tenths / 10) % 60) +
+    pad(Math.floor(tenths / 10) % 60) +
     "." +
     (tenths % 10)
   );
@@ -42,7 +43,6 @@ export const colors: Record<Emotion, string> = {
   surprise: "#d64294",
 };
 export const percent = (v: number) => Math.round(v * 100) + "%";
-export const number = (n: number) => String(n).padStart(2, "0");
 export const lane = (emotion: Emotion) =>
   (100 * (emotions.indexOf(emotion) + 0.5)) / emotions.length;
 

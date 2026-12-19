@@ -74,7 +74,7 @@ export function useDictation() {
   }, [phase]);
 
   function toggle() {
-    if (!available) return location.assign("http://127.0.0.1:5173/#dictation");
+    if (!available) return location.assign("http://127.0.0.1:5173/");
     if (stop.current) return stop.current();
     started.current = performance.now();
     let fresh = true;

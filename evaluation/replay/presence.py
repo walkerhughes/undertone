@@ -1,4 +1,4 @@
-"""Record the six independent Jev questions for the scripted replay."""
+"""Record six Jev probabilities per window for each line of the script."""
 
 import asyncio
 import json

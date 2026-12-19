@@ -379,7 +379,7 @@ test("live words stay grey until Jev scores the matching revision", async ({
     send = (data) => socket.send(JSON.stringify(data));
     send({ text: "Great,", revision: 1 });
   });
-  await page.goto(origin + "/#dictation");
+  await page.goto(origin + "/");
   await page.getByRole("button", { name: "Start dictation" }).click();
   const speech = page.locator("#speech");
   const pending = speech.locator("[data-pending]");

@@ -4,7 +4,7 @@ type Start = { visitor: string; time: number };
 export function reserve(history: Start[], visitor: string, now: number) {
   const recent = history.filter(({ time }) => time > now - 24 * hour);
   if (recent.length >= 60)
-    return "Daily live demo limit reached. You can still explore Demo.";
+    return "Daily dictation limit reached. You can still replay the example.";
   const personal = recent.filter(
     (start) => start.visitor === visitor && start.time > now - hour,
   );

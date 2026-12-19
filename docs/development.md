@@ -14,10 +14,10 @@ and research scripts live in `evaluation/` and are independent of deployment.
 | `src/Transcription.ts` | Own the scoped OpenAI connection and translate provider events into transcript updates. |
 | `src/Socket.ts` | Adapt browser and provider WebSockets to bounded Effect queues. |
 | `src/Jev.ts` | Validate twelve Noul answers from one shared excerpt. |
-| `alchemy.run.ts` | Define the Cloudflare Worker, Durable Object, secrets and remote Alchemy state. |
+| `alchemy.run.ts` | Define the Cloudflare Worker, Durable Objects, secrets and remote Alchemy state. |
 | `src/jev.json` | Share the model, emotion labels, context length and Experiment E prompts with Python. |
 | `src/Limits.ts` | Set rolling admission limits for live sessions. |
-| `evaluation/` | Run prefix probes, compare windows and generate the probability replay. |
+| `evaluation/` | Run prefix probes, compare windows and reproduce the scripted evaluation. |
 | `evaluation/replay/fixtures/` | Store archived Jev responses for offline experiments and regression tests. |
 | `frontend/intro.json` | Supply the default transcript, word timings and probabilities for playback. |
 | `frontend/` | Render transcription, playback, charts and the inspector. |
@@ -37,10 +37,11 @@ Pushes to `main` run checks for the paths that changed. Publishing is off
 by default. Leave the GitHub Actions repository variable `UNDERTONE_AUTO_DEPLOY`
 unset for manual releases. Keep provider Git auto-deployments disconnected.
 
-For a manual release from this checkout, configure the values below in the
-shell. Run `npm ci && npm run check && npm test && npm run deploy` at the repository root
+The existing Worker was deployed manually with Wrangler. Before switching it to Alchemy, verify access to the Cloudflare state store and reconcile the existing resources with the stack.
+
+For a manual Alchemy release, configure the Worker values below in the shell. Run `npm ci && npm run check && npm test && npm run deploy` at the repository root
 to deploy with Alchemy. Use the resulting WebSocket URL for `VITE_LIVE_URL`.
-Build the frontend with `npm ci && npm run build` in `frontend/`. Publish only
+Set `VITE_LIVE_URL` before running `npm ci && npm run build` in `frontend/`. Publish only
 the built `dist/index.html` to the intended Vercel project. Keep all provider
 secrets on the Worker.
 
@@ -58,7 +59,7 @@ Live dictation allows three starts per IP in a rolling hour and 60 across all
 visitors in a rolling 24 hours. A single Limits Durable Object stores the last
 60 admitted starts with opaque network identifiers. Cancelled and failed starts
 count too. Only accepted sessions open a paid connection. The Worker commits
-after 60 seconds or 1,200 frames of audio, whichever comes first. The demo
+after 60 seconds or 1,200 frames of audio, whichever comes first. The example
 uses saved predictions and remains available when limits are reached.
 
 ## Reading the charts
@@ -71,8 +72,8 @@ uses saved predictions and remains available when limits are reached.
 
 ## Standalone demo
 
-Run `npm ci && npm run build` in `frontend/` and open `dist/index.html` directly. The file includes the recorded readings and fonts.
+With `VITE_LIVE_URL` unset, run `npm ci && npm run build` in `frontend/` and open `dist/index.html` directly. The file includes the intro readings and fonts. **Open dictation** links to the local dev server.
 
-### UI components
+### Updating the introduction
 
-The React interface uses Vercel Geist Sans and Geist Mono, the [Vercel AI Elements Transcription component](https://github.com/vercel/ai-elements/blob/main/packages/elements/src/transcription.tsx) adapted to locally typed segments, and [shadcn/ui](https://ui.shadcn.com/) controls.
+In the local Vite dev server, finish a dictation and select **Export** before reloading. Review the downloaded JSON before replacing `frontend/intro.json`. It includes transcript revisions, timing and Jev readings. The entire file ships with the frontend.

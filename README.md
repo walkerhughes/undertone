@@ -2,7 +2,7 @@
 
 Undertone shows how emotion expressed in words changes as you speak. **Current** follows what the latest words express. **Sustained** tracks emotions that persist or recur. Both use up to 80 recent words.
 
-> Great, another delay. Wait, that gives us time to make the connection!
+[Try the live app](https://undertone-jev.vercel.app/). The example plays automatically at 1.5× using saved Jev readings.
 
 ![Undertone showing Current and Sustained emotion probabilities alongside the transcript](docs/undertone-demo.png)
 
@@ -46,7 +46,7 @@ Each reading uses one Jev request. When you stop recording, OpenAI’s final tra
 
 ## Try the demo
 
-With Node.js 24 and npm, run the following from the repository root. The demo uses recorded predictions and needs no API keys.
+To run the example locally without API keys, start in the repository root with Node.js 24 and npm.
 
 ```sh
 cd frontend
@@ -67,8 +67,8 @@ npm ci
 npm run dev
 ```
 
-Open [Live Dictation](http://127.0.0.1:5173/#dictation) and select **Start dictation**. Each recording ends after 60 seconds. The Worker allows three starts per IP per hour and 60 total per rolling 24 hours.
+Select **Start dictation** on the same page and allow microphone access. Each recording ends after 60 seconds. The Worker allows three starts per IP per hour and 60 total per rolling 24 hours.
 
-Live mode sends audio to OpenAI and up to 80 recent words to TypeSafe. Both APIs incur charges. Reloading clears the transcript. Python is optional and used only for offline experiments and evaluation.
+Live mode sends audio to OpenAI and up to 80 recent words to TypeSafe. Both APIs incur charges. Reloading clears the transcript from the page. The Worker stores start times and opaque network identifiers for rate limiting. Python is optional and used only for evaluation.
 
 [Development and deployment](docs/development.md) · [Emotion benchmark](evaluation/README.md) · [Context experiments](docs/experiments.md)
