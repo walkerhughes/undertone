@@ -8,7 +8,7 @@ for (const width of [1280, 390, 320]) {
       "Real-time emotion labeling in live conversation",
     );
     await expect(page.locator(".title-row p")).toHaveText(
-      "OpenAI’s Realtime API transcribes your conversation, and Jev labels the emotions present over time.",
+      "OpenAI’s Realtime API transcribes your conversation while Jev labels the emotions present as you speak.",
     );
     await expect(page.locator(".title-row p")).toHaveCSS("font-weight", "400");
     await expect(page.locator(".transcript h2")).toHaveText("Transcript");

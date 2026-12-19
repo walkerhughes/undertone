@@ -64,8 +64,8 @@ function App() {
       <main className="shell">
         <div className="title-row">
           <p>
-            OpenAI’s Realtime API transcribes your conversation, and Jev labels
-            the emotions present over time.
+            OpenAI’s Realtime API transcribes your conversation while Jev labels
+            the emotions present as you speak.
           </p>
           <Tooltip>
             <TooltipTrigger asChild>
