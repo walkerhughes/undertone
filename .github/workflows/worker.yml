@@ -1,5 +1,15 @@
 name: Worker
 on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Review or adopt the existing Undertone Worker
+        type: choice
+        required: true
+        default: plan-adoption
+        options:
+          - plan-adoption
+          - adopt
   pull_request:
     paths:
       - 'src/**'
@@ -14,10 +24,10 @@ on:
     paths:
       - 'src/**'
       - '!src/**/*.test.ts'
+      - '!src/**/*.md'
       - 'alchemy.run.ts'
       - 'package*.json'
       - 'tsconfig.json'
-      - 'wrangler.jsonc'
       - '.github/workflows/worker.yml'
 
 permissions:
@@ -40,9 +50,13 @@ jobs:
       - run: npm ci
       - run: npm run check && npm test
       - run: npx wrangler deploy --dry-run
-      - name: Deploy with Alchemy
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.UNDERTONE_AUTO_DEPLOY == 'true'
+      - name: Run Alchemy
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          ((github.event_name == 'push' && vars.DEPLOY_WORKER == 'true') ||
+           (github.event_name == 'workflow_dispatch' && vars.DEPLOY_WORKER != 'true'))
         env:
+          OPERATION: ${{ inputs.operation }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           APP_ORIGIN: ${{ vars.APP_ORIGIN }}
@@ -52,4 +66,9 @@ jobs:
           set -eu
           : "${CLOUDFLARE_ACCOUNT_ID:?}" "${CLOUDFLARE_API_TOKEN:?}" "${OPENAI_API_KEY:?}" "${TYPESAFE_API_KEY:?}"
           [[ "$APP_ORIGIN" =~ ^https://[a-zA-Z0-9.-]+$ ]]
-          npm run deploy
+          case "$OPERATION" in
+            plan-adoption) npx alchemy plan --stage prod --adopt --no-input ;;
+            adopt) npm run deploy -- --adopt ;;
+            "") npm run deploy ;;
+            *) exit 1 ;;
+          esac

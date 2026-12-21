@@ -33,25 +33,22 @@ For Python evaluation tests, run `uv run --project evaluation --locked python -m
 
 ## Deployment
 
-Pushes to `main` run checks for the paths that changed. Publishing is off
-by default. Leave the GitHub Actions repository variable `UNDERTONE_AUTO_DEPLOY`
-unset for manual releases. Keep provider Git auto-deployments disconnected.
+Pull requests run checks. Pushes and merges to `main` publish only the affected service after its checks pass. Keep provider Git auto-deployments disconnected to avoid duplicate releases.
 
-The existing Worker was deployed manually with Wrangler. Before switching it to Alchemy, verify access to the Cloudflare state store and reconcile the existing resources with the stack.
+| Changes | Release | Repository switch |
+| --- | --- | --- |
+| Frontend code, assets, dependencies or workflow | Tested static build on Vercel | `DEPLOY_FRONTEND` |
+| Worker code, root dependencies, TypeScript config, Alchemy stack or Worker workflow | Alchemy stage `prod` on Cloudflare | `DEPLOY_WORKER` |
+| Documentation, evaluations, tests or local Wrangler config alone | None | |
 
-For a manual Alchemy release, configure the Worker values below in the shell. Run `npm ci && npm run check && npm test && npm run deploy` at the repository root
-to deploy with Alchemy. Use the resulting WebSocket URL for `VITE_LIVE_URL`.
-Set `VITE_LIVE_URL` before running `npm ci && npm run build` in `frontend/`. Publish only
-the built `dist/index.html` to the intended Vercel project. Keep all provider
-secrets on the Worker.
-
-To opt into automatic releases later, set `UNDERTONE_AUTO_DEPLOY` to `true`
-after configuring both projects. Only matching pushes to `main` can publish.
+Set each switch to `true` in GitHub Actions repository variables to enable publishing. Remove it to pause that service. Configure these values first.
 
 | Workflow | GitHub Actions variables | GitHub Actions secrets |
 | --- | --- | --- |
 | Frontend | `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `VITE_LIVE_URL` | `VERCEL_TOKEN` |
 | Worker | `CLOUDFLARE_ACCOUNT_ID`, `APP_ORIGIN` | `CLOUDFLARE_API_TOKEN`, `OPENAI_API_KEY`, `TYPESAFE_API_KEY` |
+
+For an existing Wrangler deployment, leave `DEPLOY_WORKER` off during the one-time migration. Run **Worker** manually on `main` with `plan-adoption`. Check the production account, Worker name, and existing `SESSIONS` and `LIMITS` classes before running `adopt` on the same commit. Verify both namespace IDs are unchanged before enabling automatic releases. Normal pushes never use `--adopt`.
 
 Use the exact HTTPS production origin without a trailing slash for `APP_ORIGIN`
 and `wss://undertone-api.<subdomain>.workers.dev/live` for `VITE_LIVE_URL`.
