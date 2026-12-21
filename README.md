@@ -10,37 +10,7 @@ Undertone shows how emotion expressed in words changes as you speak. **Current**
 
 The React frontend uses Vite, Tailwind CSS, shadcn/ui and Motion. A Cloudflare Worker runs the TypeScript backend with Effect. A Durable Object checks session limits before another handles the `/live` WebSocket. Transcription and classification run concurrently, so words appear while Jev is still scoring them.
 
-```mermaid
-sequenceDiagram
-    actor User
-    participant UI as Browser (React)
-    participant API as Dictation (Durable Object)
-    participant STT as OpenAI Realtime
-    participant Jev as TypeSafe Jev
-
-    User->>UI: Speak into the microphone
-    par Live transcription
-        loop While recording
-            UI->>API: Stream 50 ms audio chunks
-            API->>STT: Forward audio
-            STT-->>API: Transcript changes
-            API-->>UI: Updated text and revision number
-            UI->>UI: Show new words in light grey
-        end
-    and Emotion classification
-        loop When new text is available
-            Note over API: Group partial updates for 250 ms
-            API->>Jev: Last 80 words with 12 Noul questions
-            Jev-->>API: Six probabilities each for Current and Sustained
-            alt Revision still current
-                API-->>UI: Probabilities and revision number
-                UI->>UI: Turn scored words black and update rankings
-            else Newer text arrived
-                API->>API: Discard stale predictions
-            end
-        end
-    end
-```
+![React on Vercel connects over WebSocket to a Cloudflare Worker. A rate limiter controls access, and a dictation session connects to OpenAI Realtime and TypeSafe Jev.](docs/architecture.svg)
 
 Each reading uses one Jev request. When you stop recording, OpenAI’s final transcript replaces the draft. The server sends the final predictions before marking the session complete.
 

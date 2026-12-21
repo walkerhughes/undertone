@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310">
+<title>Undertone system architecture</title>
+<defs><marker id="tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#434343" stroke-width="1.2" stroke-linejoin="round"/></marker></defs>
+<rect width="1000" height="310" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#202020">
+<rect x="12" y="14" width="176" height="282" rx="16" fill="#fafafa" stroke="#a3a3a3" stroke-dasharray="5 5"/><text x="100" y="48" font-size="17" font-weight="bold">Vercel</text><rect x="322" y="14" width="322" height="282" rx="16" fill="#fafafa" stroke="#a3a3a3" stroke-dasharray="5 5"/><text x="483" y="48" font-size="17" font-weight="bold">Cloudflare</text><rect x="808" y="14" width="180" height="282" rx="16" fill="#fafafa" stroke="#a3a3a3" stroke-dasharray="5 5"/><text x="898" y="48" font-size="17" font-weight="bold">AI services</text>
+<g fill="none" stroke="#434343" stroke-width="1.5" stroke-linecap="round">
+<path d="M438 171 H481 M460 171 V252 H481"/>
+<path d="M176 171H334" marker-start="url(#tip)" marker-end="url(#tip)"/><path d="M631 159 H655 Q662 159 662 148 V121 Q662 110 677 110 H821" marker-start="url(#tip)" marker-end="url(#tip)"/><path d="M631 183 H655 Q662 183 662 194 V221 Q662 232 677 232 H821" marker-start="url(#tip)" marker-end="url(#tip)"/>
+</g>
+<rect x="27" y="143" width="146" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.45"/><text x="100" y="176" font-size="16">React frontend</text><rect x="338" y="143" width="100" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.45"/><text x="388" y="176" font-size="16">Worker</text><rect x="481" y="224" width="146" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.45"/><text x="554" y="257" font-size="16">Rate limiter</text><rect x="481" y="143" width="146" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.45"/><text x="554" y="176" font-size="16">Dictation session</text><rect x="823" y="82" width="150" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.45"/><text x="898" y="115" font-size="16">OpenAI Realtime</text><rect x="823" y="204" width="150" height="56" rx="9" fill="white" stroke="#333" stroke-width="1.45"/><text x="898" y="237" font-size="16">TypeSafe Jev</text>
+<g font-size="15" fill="#484848"><text x="255" y="157">WebSocket</text><text x="740" y="96">Audio / transcript</text><text x="740" y="218">Text / probabilities</text></g></g></svg>
