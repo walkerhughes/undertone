@@ -26,7 +26,7 @@ export function Help() {
           <span className="hidden sm:inline">How it works</span>
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>How it works</DialogTitle>
         </DialogHeader>
@@ -51,7 +51,24 @@ export function Help() {
             </li>
           </ul>
         </DialogDescription>
-        <p className="text-sm">Have fun!</p>
+        <section className="space-y-2 border-t pt-4">
+          <h3>How did Jev perform?</h3>
+          <p className="text-sm leading-6">
+            I benchmarked Jev’s <strong>Current</strong> scores against human
+            labels on 300 comments from Google’s{" "}
+            <a
+              href="https://github.com/google-research/google-research/tree/master/goemotions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              GoEmotions dataset
+            </a>
+            . Across six emotions, the pooled ROC AUC was <strong>0.889</strong>.
+            Jev generally ranked human-labeled emotions higher, though
+            probability calibration remains an open question.
+          </p>
+        </section>
       </DialogContent>
     </Dialog>
   );
