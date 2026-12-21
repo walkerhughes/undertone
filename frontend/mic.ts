@@ -31,10 +31,13 @@ export function dictate(
 ) {
   const socket = new WebSocket(liveUrl);
   let phase: CapturePhase = "connecting";
-  onPhase(phase, "Allow microphone access to begin.");
+  onPhase(phase, "Connecting…");
+  let opening = false;
+  let pending: (ArrayBuffer | "stop")[] | undefined = [];
   let context: AudioContext | undefined;
   let stream: MediaStream | undefined;
-  let timer = window.setTimeout(
+  let timer: number | undefined;
+  const handshake = window.setTimeout(
     () => close("Connection timed out. Try again."),
     15000,
   );
@@ -51,6 +54,8 @@ export function dictate(
   }
   function close(message: string) {
     if (phase === "finished") return;
+    clearTimeout(handshake);
+    pending = undefined;
     transition("finished", message);
     release();
     socket.close();
@@ -60,6 +65,18 @@ export function dictate(
     close("Stopped");
   }
 
+  // Keep the first words local until the Worker confirms OpenAI is ready.
+  function send(frame: ArrayBuffer | "stop") {
+    if (pending) {
+      // 15 seconds of 50 ms frames, even if the timeout is throttled.
+      if (pending.length >= 300 && frame !== "stop")
+        return close("Connection timed out. Try again.");
+      pending.push(frame);
+    } else if (socket.readyState === WebSocket.OPEN) {
+      socket.send(frame);
+    }
+  }
+
   function stop() {
     if (phase === "connecting") return close("Cancelled");
     if (phase !== "listening") return;
@@ -67,7 +84,7 @@ export function dictate(
     // Flush the last two PCM chunks before committing the audio turn.
     timer = window.setTimeout(() => {
       release();
-      if (socket.readyState === WebSocket.OPEN) socket.send("stop");
+      send("stop");
       timer = window.setTimeout(
         () => close("Final transcript timed out."),
         22000,
@@ -95,8 +112,7 @@ export function dictate(
     if (phase !== "connecting") return;
     const node = new AudioWorkletNode(audio, "pcm");
     node.port.onmessage = (event) => {
-      if (audio.state === "running" && socket.readyState === WebSocket.OPEN)
-        socket.send(event.data.buffer);
+      if (audio.state === "running") send(event.data.buffer);
     };
     audio
       .createMediaStreamSource(input)
@@ -107,16 +123,10 @@ export function dictate(
     timer = window.setTimeout(stop, 60_000);
   }
 
-  window.addEventListener("pagehide", leave);
-  socket.onclose = () => close("Disconnected. Please try again.");
-  socket.onmessage = async (event) => {
-    if (phase === "finished") return;
-    const data = JSON.parse(event.data);
-    if (data.error) return close(data.error);
-    if (data.done) return close("Dictation complete");
-    if (!data.ready) return onUpdate(data);
-    if (phase !== "connecting") return;
-    clearTimeout(timer);
+  async function startMicrophone() {
+    if (opening || phase !== "connecting") return;
+    opening = true;
+    onPhase(phase, "Opening microphone…");
     try {
       await openMicrophone();
     } catch (error) {
@@ -126,6 +136,30 @@ export function dictate(
           : "Could not open the microphone. Check your input device.",
       );
     }
+  }
+
+  window.addEventListener("pagehide", leave);
+  socket.onclose = () => close("Disconnected. Please try again.");
+  socket.onmessage = (event) => {
+    if (phase === "finished") return;
+    const data = JSON.parse(event.data);
+    if (data.error) return close(data.error);
+    if (data.done) return close("Dictation complete");
+    if (!data.ready) return onUpdate(data);
+    if (!pending) return;
+    clearTimeout(handshake);
+    for (const frame of pending) socket.send(frame);
+    pending = undefined;
+    void startMicrophone();
   };
+
+  // Only overlap capture with the handshake if no permission prompt is needed.
+  // Unsupported browsers and first-time visitors wait for admission.
+  navigator.permissions
+    ?.query({ name: "microphone" as PermissionName })
+    .then(({ state }) => {
+      if (state === "granted") void startMicrophone();
+    })
+    .catch(() => {});
   return stop;
 }

@@ -57,6 +57,7 @@ export function useDictation() {
     message: string;
   }>({ phase: "idle", message: "" });
   const [capture, dispatch] = useReducer(transcript, empty);
+  const [awaitingText, setAwaitingText] = useState(false);
   const [elapsed, setElapsed] = useState(0);
 
   const stop = useRef<(() => void) | undefined>(undefined);
@@ -82,17 +83,21 @@ export function useDictation() {
       (next, message) => {
         if (next === "listening") {
           started.current = performance.now();
-          dispatch("reset");
-          fresh = false;
+          // Keep the last transcript recoverable if admission fails.
+          setAwaitingText(true);
           setElapsed(0);
         }
-        if (next === "finished") stop.current = undefined;
+        if (next === "finished") {
+          setAwaitingText(false);
+          stop.current = undefined;
+        }
         setStatus({ phase: next, message });
       },
       (update) => {
         const time = (performance.now() - started.current) / 1000;
         if (fresh) {
           dispatch("reset");
+          setAwaitingText(false);
           fresh = false;
         }
         setElapsed(time);
@@ -103,7 +108,7 @@ export function useDictation() {
   return {
     phase,
     message,
-    capture,
+    capture: awaitingText ? empty : capture,
     elapsed,
     recording,
     available,

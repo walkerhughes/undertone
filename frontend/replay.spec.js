@@ -312,6 +312,68 @@ test("dictate, rewind, replay and revisit the example without losing the transcr
   }
 });
 
+test("a granted mic buffers speech and stop until ready, and discards rejected audio", async () => {
+  const browser = await chromium.launch({
+    args: [
+      "--use-fake-ui-for-media-stream",
+      "--use-fake-device-for-media-stream",
+    ],
+  });
+  try {
+    const page = await browser.newPage({ permissions: ["microphone"] });
+    const origin = "http://127.0.0.1:5173";
+    await page.route(origin + "/", (route) =>
+      route.fulfill({ path: "dist/index.html", contentType: "text/html" }),
+    );
+    await page.addInitScript(() => {
+      const devices = navigator.mediaDevices;
+      const get = devices.getUserMedia.bind(devices);
+      devices.getUserMedia = async (options) => {
+        const stream = await get(options);
+        window.track = stream.getAudioTracks()[0];
+        return stream;
+      };
+    });
+    let server;
+    const received = [];
+    await page.routeWebSocket("ws://127.0.0.1:8787/live", (socket) => {
+      server = socket;
+      socket.onMessage((frame) => received.push(frame));
+    });
+    await page.goto(origin);
+    const mic = page.locator("#mic");
+    await mic.click();
+    await expect(mic).toHaveText("Stop dictation");
+    // Stop before the handshake, after the worklet has captured several frames.
+    await expect(page.locator(".counter")).not.toHaveText("00:00.0");
+    await mic.click();
+    const trackState = () => page.evaluate(() => window.track.readyState);
+    await expect.poll(trackState).toBe("ended");
+    expect(received).toEqual([]);
+    server.send(JSON.stringify({ ready: true }));
+    await expect.poll(() => received.at(-1) === "stop").toBe(true);
+    expect(received.length).toBeGreaterThan(3);
+    expect(received.slice(0, -1).every((frame) => frame.length === 2400)).toBe(
+      true,
+    );
+    server.send(JSON.stringify({ text: "First words", revision: 1 }));
+    server.send(JSON.stringify({ done: true }));
+    await expect(mic).toHaveText("New dictation");
+    received.length = 0;
+    const first = server;
+    await mic.click();
+    await expect(mic).toHaveText("Stop dictation");
+    await expect.poll(() => server !== first).toBe(true);
+    server.send(JSON.stringify({ error: "Session limit reached." }));
+    await expect(page.getByRole("status")).toHaveText("Session limit reached.");
+    await expect.poll(trackState).toBe("ended");
+    expect(received).toEqual([]);
+    await expect(page.locator("#speech")).toHaveText("First words");
+  } finally {
+    await browser.close();
+  }
+});
+
 test("cancel while connecting, then retry after a server error", async ({
   page,
 }) => {
