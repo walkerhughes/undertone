@@ -49,6 +49,44 @@ function ranked(points: Point[], window: "short" | "long", index: number) {
   });
 }
 
+const chartViews = [
+  { value: "lines", label: "Time series", icon: ChartSpline },
+  { value: "ribbons", label: "Ribbons", icon: Waves },
+];
+
+function ChartViewToggle({ view }: { view: string }) {
+  const [keyboardFocus, setKeyboardFocus] = useState(true);
+  return (
+    <TabsList
+      aria-label="Chart view"
+      className="grid grid-cols-2"
+      onPointerDownCapture={() => setKeyboardFocus(false)}
+      onKeyDownCapture={() => setKeyboardFocus(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setKeyboardFocus(true);
+      }}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none col-start-1 row-start-1 size-full rounded-md bg-background shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.33,0,0.17,1)]"
+        style={{ transform: view === "ribbons" ? "translateX(100%)" : "none" }}
+      />
+      {chartViews.map(({ value, label, icon: Icon }) => (
+        <TabsTrigger
+          key={value}
+          value={value}
+          className={`row-start-1 border-0 bg-transparent! shadow-none! transition-colors focus-visible:ring-0 focus-visible:outline-none underline-offset-4 ${keyboardFocus ? "focus-visible:underline" : ""}`}
+          style={{ gridColumn: value === "lines" ? 1 : 2 }}
+        >
+          <Icon />
+          {label}
+        </TabsTrigger>
+      ))}
+    </TabsList>
+  );
+}
+
 export const Charts = memo(function Charts({
   points,
   elapsed,
@@ -103,16 +141,7 @@ export const Charts = memo(function Charts({
     <Tabs value={view} onValueChange={setView} className="panel charts">
       <div className="panel-heading">
         <h2>Probabilities</h2>
-        <TabsList aria-label="Chart view">
-          <TabsTrigger value="lines">
-            <ChartSpline />
-            Time series
-          </TabsTrigger>
-          <TabsTrigger value="ribbons">
-            <Waves />
-            Ribbons
-          </TabsTrigger>
-        </TabsList>
+        <ChartViewToggle view={view} />
       </div>
       <TabsContent value={view} key={view} className="windows">
         {(["short", "long"] as const).map((w) => (
