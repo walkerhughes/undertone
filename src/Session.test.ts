@@ -1,9 +1,23 @@
-import { expect, test } from "bun:test";
+import { afterEach, expect, mock, spyOn, test } from "bun:test";
 import { Deferred, Effect, Fiber, Layer, Queue } from "effect";
 import { Jev, JevError } from "./Jev";
+import { audioFrame, observe, rateLimited } from "./Metrics";
 import { session } from "./Session";
 import type { Frame, SessionError } from "./Socket";
 import { Transcription, type TranscriptEvent } from "./Transcription";
+
+afterEach(() => mock.restore());
+
+function captureLogs() {
+  const log = spyOn(console, "log").mockImplementation(() => {});
+  return log.mock.calls;
+}
+
+test("admission rejections log only the event", async () => {
+  const logs = captureLogs();
+  await Effect.runPromise(rateLimited);
+  expect(logs).toEqual([[{ event: "dictation_limited" }]]);
+});
 
 function reading(state: string) {
   const result = {
@@ -16,6 +30,7 @@ function reading(state: string) {
 }
 
 test("coalesces revisions and ignores a late prediction after correction", async () => {
+  const logs = captureLogs();
   const calls: string[] = [];
   const updates: object[] = [];
   await Effect.runPromise(
@@ -54,6 +69,21 @@ test("coalesces revisions and ignores a late prediction after correction", async
       yield* Fiber.join(fiber);
     }).pipe(Effect.timeout("3 seconds")),
   );
+  expect(logs).toEqual([
+    [{ event: "dictation_started" }],
+    [{ event: "dictation_ready", ready_ms: expect.any(Number) }],
+    [{ event: "first_transcript", first_transcript_ms: expect.any(Number) }],
+    [{ event: "jev_response", jev_ms: 1, stale: true }],
+    [{ event: "jev_response", jev_ms: 1, stale: false }],
+    [{
+      event: "dictation_finished",
+      outcome: "completed",
+      duration_ms: expect.any(Number),
+      audio_seconds: 0,
+      jev_requests: 2,
+      stale_predictions: 1,
+    }],
+  ]);
   expect(calls).toEqual(["first draft", "corrected"]);
   expect(updates).toEqual([
     { ready: true },
@@ -66,6 +96,7 @@ test("coalesces revisions and ignores a late prediction after correction", async
 });
 
 test("one minute commits once and delivers the last reading without a stop frame", async () => {
+  const logs = captureLogs();
   let frames = 0;
   let commits = 0;
   const updates: object[] = [];
@@ -100,12 +131,14 @@ test("one minute commits once and delivers the last reading without a stop frame
       );
     }).pipe(Effect.scoped, Effect.timeout("3 seconds")),
   );
+  expect(logs.at(-1)?.[0]).toMatchObject({ audio_seconds: 60 });
   expect(frames).toBe(1200);
   expect(commits).toBe(1);
   expect(updates.at(-1)).toEqual({ done: true });
 });
 
 test("a short recording closes the scoped connection without committing", async () => {
+  const logs = captureLogs();
   let closed = false;
   let bytes = 0;
   const live = Layer.mergeAll(
@@ -138,11 +171,17 @@ test("a short recording closes the scoped connection without committing", async 
     }).pipe(Effect.provide(live), Effect.scoped, Effect.timeout("1 second")),
   );
   expect(error.message).toBe("Recording too short. Please try again.");
+  expect(logs.at(-1)?.[0]).toMatchObject({
+    outcome: "interrupted",
+    audio_seconds: 0.05,
+    jev_requests: 0,
+  });
   expect(bytes).toBe(2400);
   expect(closed).toBe(true);
 });
 
 test("a failed final prediction cannot signal completion", async () => {
+  const logs = captureLogs();
   const updates: object[] = [];
   const live = Layer.mergeAll(
     Layer.succeed(Transcription, {
@@ -160,6 +199,50 @@ test("a failed final prediction cannot signal completion", async () => {
       return yield* Effect.flip(session(input, (event) => updates.push(event)));
     }).pipe(Effect.provide(live), Effect.scoped, Effect.timeout("1 second")),
   );
+  expect(logs).toEqual([
+    [{ event: "dictation_started" }],
+    [{ event: "first_transcript", first_transcript_ms: expect.any(Number) }],
+    [{
+      event: "dictation_finished",
+      outcome: "interrupted",
+      duration_ms: expect.any(Number),
+      audio_seconds: 0,
+      jev_requests: 1,
+      stale_predictions: 0,
+    }],
+  ]);
   expect(error.message).toContain("Jev classification failed");
   expect(updates).toEqual([{ revision: 1, text: "What a relief." }]);
+});
+
+test("connection errors never reach telemetry", async () => {
+  const logs = captureLogs();
+  const live = Layer.mergeAll(
+    Layer.succeed(Transcription, { connect: Effect.die("private provider detail") }),
+    Layer.succeed(Jev, { classify: () => Effect.never }),
+  );
+  await Effect.runPromiseExit(
+    Effect.gen(function* () {
+      const input = yield* Queue.bounded<Frame, SessionError>(1);
+      yield* session(input, () => {});
+    }).pipe(Effect.provide(live), Effect.scoped),
+  );
+  expect(logs).toHaveLength(2);
+  expect(logs[1][0]).toMatchObject({ outcome: "interrupted", jev_requests: 0 });
+  expect(JSON.stringify(logs)).not.toContain("private provider detail");
+});
+
+test("concurrent sessions isolate counters and suppress unrelated logs", async () => {
+  const logs = captureLogs();
+  const run = observe(Effect.gen(function* () {
+    yield* audioFrame;
+    yield* Effect.yieldNow;
+    yield* Effect.logInfo("private message").pipe(
+      Effect.annotateLogs({ transcript: "private annotation" }),
+    );
+  }));
+  await Effect.runPromise(Effect.all([run, run], { concurrency: 2 }));
+  expect(logs).toHaveLength(4);
+  expect(logs.filter(([row]) => row.audio_seconds === 0.05)).toHaveLength(2);
+  expect(JSON.stringify(logs)).not.toContain("private");
 });

@@ -1,3 +1,4 @@
+import { rateLimited } from "./Metrics";
 import { reserve } from "./Limits";
 import { DurableObject } from "cloudflare:workers";
 import { Cause, Effect, Layer } from "effect";
@@ -31,6 +32,7 @@ export default {
     const limits = env.LIMITS.getByName("live");
     const error = await limits.admit(env.LIMITS.idFromName(ip).toString());
     if (error) {
+      await Effect.runPromise(rateLimited);
       // Browsers hide HTTP error bodies on a rejected WebSocket handshake.
       const [client, server] = Object.values(new WebSocketPair());
       server.accept();

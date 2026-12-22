@@ -11,6 +11,7 @@ and research scripts live in `evaluation/` and are independent of deployment.
 | --- | --- |
 | `src/index.ts` | Check the origin and route each WebSocket to a new Durable Object. |
 | `src/Session.ts` | Coordinate audio and revisions, and discard stale predictions. |
+| `src/Metrics.ts` | Emit content-free live dictation metrics. |
 | `src/Transcription.ts` | Own the scoped OpenAI connection and translate provider events into transcript updates. |
 | `src/Socket.ts` | Adapt browser and provider WebSockets to bounded Effect queues. |
 | `src/Jev.ts` | Validate twelve Noul answers from one shared excerpt. |
@@ -58,6 +59,32 @@ visitors in a rolling 24 hours. A single Limits Durable Object stores the last
 count too. Only accepted sessions open a paid connection. The Worker commits
 after 60 seconds or 1,200 frames of audio, whichever comes first. The example
 uses saved predictions and remains available when limits are reached.
+
+## Live metrics
+
+Open **Workers & Pages → undertone-api → Observability** in Cloudflare.
+In [Query Builder](https://developers.cloudflare.com/workers/observability/query-builder/),
+filter by the Worker and the `event` below. Replaying the example never calls the Worker.
+
+| Question | Event | Calculation |
+| --- | --- | --- |
+| How often do people start or hit a limit? | `dictation_started`, `dictation_limited` | Count grouped by `event` |
+| How many sessions finish? | `dictation_finished` | Count grouped by `outcome` |
+| How quickly is transcription ready? | `dictation_ready` | P50 and P95 of `ready_ms` |
+| How long until the first words? | `first_transcript` | P50 and P95 of `first_transcript_ms` |
+| How fast is Jev? | `jev_response` | P50, P95 and P99 of `jev_ms` |
+| How often do results arrive too late? | `jev_response` | Count grouped by `stale` |
+| How much did people use? | `dictation_finished` | Sum `audio_seconds`, `jev_requests` and `stale_predictions`, and inspect P50 of `duration_ms` |
+
+Timings start in the session Durable Object. First transcript time includes silence
+before speech. Jev latency covers successful requests, including discarded responses.
+Interrupted sessions include disconnects and failures. A killed Worker may never
+emit a finish event. Audio forwarded and Jev attempts are usage estimates, not invoices.
+
+Alchemy disables automatic invocation logs and traces and requests query string
+redaction. Custom events contain only fixed labels, timings, counts and flags.
+Never log audio, transcripts, predictions, errors, headers or visitor IDs.
+Cloudflare can attach platform metadata to logs.
 
 ## Reading the charts
 

@@ -1,4 +1,5 @@
 import { Effect, Option, Queue } from "effect";
+import * as Metrics from "./Metrics";
 import { Jev } from "./Jev";
 import { failure, type Frame, type SessionError } from "./Socket";
 import { Transcription, type Connection } from "./Transcription";
@@ -17,6 +18,7 @@ const audio = Effect.fnUntraced(function* (
       if (typeof frame === "string" || frame.byteLength !== 2400)
         return yield* failure("Expected 50 ms of mono PCM16 audio.");
       yield* connection.append(frame);
+      yield* Metrics.audioFrame;
       if (++count === 1200) break;
       frame = yield* Queue.take(frames);
     }
@@ -43,10 +45,12 @@ export const session = Effect.fn("dictation")(function* (
     while (true) {
       const event = yield* connection.next;
       if ("ready" in event) {
+        yield* Metrics.ready;
         notify(event);
         continue;
       }
       const update = { revision: ++revision, text: event.text };
+      if (revision === 1) yield* Metrics.firstTranscript;
       notify(update);
       yield* Queue.offer(pending, { ...update, final: event.final });
       if (event.final) return yield* Effect.never;
@@ -59,6 +63,7 @@ export const session = Effect.fn("dictation")(function* (
         yield* Effect.sleep("250 millis");
         current = Option.getOrElse(yield* Queue.poll(pending), () => current);
       }
+      yield* Metrics.jevRequest;
       const result = yield* jev
         .classify(current.text)
         .pipe(
@@ -66,7 +71,9 @@ export const session = Effect.fn("dictation")(function* (
             failure("Jev classification failed. Try again."),
           ),
         );
-      if (current.revision !== revision) continue;
+      const stale = current.revision !== revision;
+      yield* Metrics.prediction(result.short.latency_ms, stale);
+      if (stale) continue;
       notify({ revision, ...result });
       if (current.final) return;
     }
@@ -76,4 +83,4 @@ export const session = Effect.fn("dictation")(function* (
     Effect.raceFirst(read, score),
   );
   notify({ done: true });
-});
+}, Metrics.observe);

@@ -14,6 +14,18 @@ export default Alchemy.Stack(
       main: "./src/index.ts",
       compatibility: { date: "2026-06-01" },
       workersDev: true,
+      observability: {
+        enabled: true,
+        headSamplingRate: 1,
+        redactQueryString: true,
+        logs: {
+          enabled: true,
+          invocationLogs: false,
+          headSamplingRate: 1,
+          persist: true,
+        },
+        traces: { enabled: false },
+      },
       env: {
         SESSIONS: Cloudflare.DurableObject("Dictation"),
         APP_ORIGIN: yield* Config.String("APP_ORIGIN"),
