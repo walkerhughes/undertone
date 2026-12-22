@@ -65,8 +65,8 @@ export function Help() {
               GoEmotions dataset
             </a>
             . Across six emotions, the pooled ROC AUC was <strong>0.889</strong>.
-            Jev generally ranked human-labeled emotions higher, though
-            probability calibration remains an open question.
+            Jev performed well at distinguishing between emotions, though its
+            predictions tended to be overconfident.
           </p>
         </section>
       </DialogContent>
