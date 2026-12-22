@@ -25,7 +25,7 @@ export default {
       request.method !== "GET" ||
       request.headers.get("Upgrade")?.toLowerCase() !== "websocket"
     )
-      return new Response(null, { status: 426 });
+      return new Response("A WebSocket connection is required.", { status: 426 });
     const ip = request.headers.get("CF-Connecting-IP");
     if (!ip) return new Response(null, { status: 403 });
     const limits = env.LIMITS.getByName("live");
