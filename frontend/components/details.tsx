@@ -46,8 +46,8 @@ export function Help() {
               individual words change the predictions.
             </li>
             <li>
-              Check out the <strong>Biggest jumps</strong> to find the moments
-              when predictions changed most.
+              Open <strong>Biggest jumps</strong> to find the moments when
+              predictions changed most.
             </li>
           </ul>
         </DialogDescription>
